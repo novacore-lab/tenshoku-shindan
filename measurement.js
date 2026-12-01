@@ -63,7 +63,8 @@
       const u = new URL(a.getAttribute('href'),location.href);
       if (u.hostname === 'px.a8.net' && u.pathname === '/svt/ejp') {
         const mat = (u.searchParams.get('a8mat') || '').split(/[ +]/);
-        return {network:'a8',program:a.dataset.program || programMap[mat[2]] || clean(mat[2],'other')};
+        const material = a.closest('[data-a8-material]');
+        return {network:'a8',program:a.dataset.program || material?.dataset.program || programMap[mat[2]] || clean(mat[2],'other')};
       }
       if (page === 'inshoku' && /^(?:www\.)?rentracks\.jp$/.test(u.hostname) && u.pathname === '/adx/r.html') {
         return {network:'rentracks',program:clean(a.dataset.program,'foodslabo')};
@@ -72,8 +73,12 @@
     } catch (_) {}
     return null;
   }
+  function explicitPlacement(a) {
+    return a.dataset.cta || a.closest('[data-a8-material]')?.dataset.cta;
+  }
   function ctaId(a) {
-    if (a.dataset.cta) return clean(a.dataset.cta,'cta');
+    const placement = explicitPlacement(a);
+    if (placement) return clean(placement,'cta');
     if (a.closest('.sticky-cta')) return 'sticky';
     const area = a.closest('#result') || document.querySelector('main') || document.body;
     const links = Array.from(area.querySelectorAll('a')).filter(x=>affiliate(x));
@@ -82,7 +87,7 @@
   }
   function decorate(a) {
     const info = affiliate(a);
-    if (!info) return;
+    if (!info || (info.network === 'a8' && a.closest('[data-a8-material]'))) return;
     a.rel = Array.from(new Set((a.rel || '').split(/\s+/).filter(Boolean).concat(['sponsored','nofollow']))).join(' ');
     if (info.network !== 'a8' || disabled) return;
     // Preserve the issued a8mat bytes (including literal '+'); append only A8's documented id1-id5.
@@ -98,7 +103,36 @@
     });
     if (a.getAttribute('href') !== href) a.setAttribute('href',href);
   }
-  function scan(){document.querySelectorAll('a').forEach(decorate);}
+  const measuredPlacements = new Set(['homeItk','earlyConsult','resultConsult','stickyConsult']);
+  const seenPlacements = new Set();
+  const observedLinks = new WeakSet();
+  function recordPlacement(a, info) {
+    const id = ctaId(a);
+    if (!measuredPlacements.has(id) || seenPlacements.has(id)) return;
+    seenPlacements.add(id);
+    event('affiliate_cta_view',{network:info.network,program_id:info.program,cta_id:id});
+  }
+  const placementObserver = !disabled && typeof IntersectionObserver === 'function' ? new IntersectionObserver(entries=>{
+    for (const entry of entries) {
+      if (!entry.isIntersecting || entry.intersectionRatio < .5) continue;
+      const info = affiliate(entry.target);
+      if (info) recordPlacement(entry.target, info);
+      placementObserver.unobserve(entry.target);
+    }
+  },{threshold:.5}) : null;
+  function scan() {
+    document.querySelectorAll('a').forEach(a=>{
+      decorate(a);
+      if (!placementObserver || !measuredPlacements.has(explicitPlacement(a)) || observedLinks.has(a) || !affiliate(a)) return;
+      observedLinks.add(a);
+      placementObserver.observe(a);
+    });
+  }
+  function recordClick(a, info) {
+    decorate(a);
+    recordPlacement(a, info);
+    event('affiliate_click',{network:info.network,program_id:info.program,cta_id:ctaId(a),transport_type:'beacon'});
+  }
   scan();
   new MutationObserver(scan).observe(document.body,{childList:true,subtree:true});
   let started = false;
@@ -110,10 +144,10 @@
     if (e.target.closest('.restart')) started = false;
     const a = e.target.closest('a'); if (!a) return;
     const info = affiliate(a);
-    if (info) {decorate(a);event('affiliate_click',{network:info.network,program_id:info.program,cta_id:ctaId(a),transport_type:'beacon'});}
+    if (info) recordClick(a, info);
     else if (a.origin === location.origin && /\.html$/.test(a.pathname)) event('internal_click',{destination_id:clean(a.pathname.split('/').pop().replace(/\.html$/,''),'page'),cta_id:clean(a.dataset.cta,'navigation')});
   },true);
-  document.addEventListener('auxclick',function(e){if(e.button!==1)return;const a=e.target.closest('a');if(!a)return;const info=affiliate(a);if(info){decorate(a);event('affiliate_click',{network:info.network,program_id:info.program,cta_id:ctaId(a),transport_type:'beacon'});}},true);
+  document.addEventListener('auxclick',function(e){if(e.button!==1)return;const a=e.target.closest('a');if(!a)return;const info=affiliate(a);if(info)recordClick(a, info);},true);
   const result=document.getElementById('result');
   let completed=false;
   if(result)new MutationObserver(function(){
