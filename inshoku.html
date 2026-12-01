@@ -218,6 +218,13 @@ footer{background:var(--nk)}
   .assure span{font-size:11.5px;color:var(--muted);border:1px solid var(--hair);border-radius:999px;padding:3px 10px}
   .hero-assure{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin-top:16px}
   .hero-assure span{font-size:11.5px;font-weight:600;letter-spacing:.02em;color:#fff;background:rgba(255,255,255,.06);border:1px solid color-mix(in srgb,var(--acc-lift) 45%,#fff);border-radius:999px;padding:5px 11px}
+  .front-consult{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 16px;margin:0 0 16px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+  .front-consult[hidden]{display:none}
+  .front-consult small{display:block;color:var(--muted);font-size:12px}
+  .front-consult strong{display:block;font-size:15px}
+  .front-consult a{flex:none;padding:8px 12px;border:1px solid var(--accent-dark);border-radius:8px;color:var(--accent-dark);font-size:14px;font-weight:800;text-decoration:none}
+  .front-consult a:focus-visible{outline:3px solid var(--accent-dark);outline-offset:3px}
+  @media(max-width:480px){.front-consult{align-items:stretch;flex-direction:column;gap:7px}.front-consult a{text-align:center}}
   .jump-service{display:block;margin:14px auto 2px;background:none;border:none;color:var(--accent-dark);font-weight:800;font-size:14px;cursor:pointer;font-family:inherit;text-decoration:underline;text-underline-offset:3px}
   .sticky-cta{position:fixed;left:0;right:0;bottom:0;z-index:900;display:flex;align-items:center;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:var(--nk);border-top:1px solid var(--accent);box-shadow:0 -8px 24px rgba(8,10,16,.35);transform:translateY(125%);transition:transform .22s ease}
   body.show-sticky .sticky-cta{transform:translateY(0)}
@@ -225,7 +232,7 @@ footer{background:var(--nk)}
   .sc-tag{flex:none;font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--acc-lift);border:1px solid color-mix(in srgb,var(--acc-lift) 55%,#fff);border-radius:6px;padding:5px 9px}
   .sc-btn{flex:1;min-height:52px;display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:800;font-size:15px;color:#fff;text-decoration:none;background:linear-gradient(180deg,var(--accent),var(--accent-dark));border-radius:12px;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 8px 18px -8px var(--glow)}
 </style>
-<script defer src="measurement.js"></script>
+<script defer src="measurement.js?v=20261202"></script>
 </head>
 <body>
 <div class="pr-bar">本ページはプロモーション（アフィリエイト広告）を含みます</div>
@@ -236,6 +243,10 @@ footer{background:var(--nk)}
   <p>4つの質問に答えるだけ。あなたが飲食で身につけた武器を言語化し、転職を成功させる具体的なアドバイスまでお届けします。</p>
 </div></header>
 <main class="wrap">
+  <aside class="front-consult" id="front-consult" aria-label="飲食の転職相談" hidden>
+    <div><small>広告・フーズラボ</small><strong>飲食で次の職場を探したい方へ</strong></div>
+    <a id="front-consult-link" data-program="foodslabo" data-cta="earlyConsult" rel="sponsored nofollow">フーズラボの無料相談を見る</a>
+  </aside>
   <div class="progress" id="progress"></div>
   <div id="quiz"></div>
   <div class="loading" id="loading"><div class="spinner"></div><p style="font-weight:700">あなたの強みと“次の一手”を診断中…</p></div>
@@ -299,13 +310,13 @@ const ADV_EXP={
 let current=0;const answers=[];
 const progress=document.getElementById('progress'),quiz=document.getElementById('quiz');
 function renderProgress(){progress.innerHTML='';QUESTIONS.forEach((_,i)=>{const d=document.createElement('div');d.className='dot'+(i<current?' done':i===current?' active':'');progress.appendChild(d);});}
-function renderQuestion(){renderProgress();const q=QUESTIONS[current];quiz.innerHTML='';const card=document.createElement('div');card.className='q-card';card.innerHTML='<div class="q-step">'+q.step+' / '+QUESTIONS.length+'問</div><div class="q-text">'+q.text+'</div>';const opts=document.createElement('div');opts.className='opts';q.opts.forEach(o=>{const b=document.createElement('button');b.className='opt';b.innerHTML='<span class="ic">'+o.ic+'</span><span>'+o.label+'</span>';b.onclick=()=>{answers[current]=o.v;current++;(current<QUESTIONS.length)?renderQuestion():finish();};opts.appendChild(b);});card.appendChild(opts);if(current>0){const back=document.createElement('button');back.className='back';back.textContent='← 前の質問に戻る';back.onclick=()=>{current--;renderQuestion();};card.appendChild(back);}quiz.appendChild(card);document.getElementById('progress').scrollIntoView({behavior:'smooth',block:'start'});}
+function renderQuestion(scroll=true){document.getElementById('front-consult').hidden=current!==0;renderProgress();const q=QUESTIONS[current];quiz.innerHTML='';const card=document.createElement('div');card.className='q-card';card.innerHTML='<div class="q-step">'+q.step+' / '+QUESTIONS.length+'問</div><div class="q-text">'+q.text+'</div>';const opts=document.createElement('div');opts.className='opts';q.opts.forEach(o=>{const b=document.createElement('button');b.className='opt';b.innerHTML='<span class="ic">'+o.ic+'</span><span>'+o.label+'</span>';b.onclick=()=>{answers[current]=o.v;current++;(current<QUESTIONS.length)?renderQuestion():finish();};opts.appendChild(b);});card.appendChild(opts);if(current>0){const back=document.createElement('button');back.className='back';back.textContent='← 前の質問に戻る';back.onclick=()=>{current--;renderQuestion();};card.appendChild(back);}quiz.appendChild(card);if(scroll)document.getElementById('progress').scrollIntoView({behavior:'smooth',block:'start'});}
 function finish(){renderProgress();quiz.innerHTML='';document.getElementById('loading').classList.add('show');setTimeout(showResult,1500);}
 const SERVICES={
  foods:{logo:'🍴',name:'フーズラボ・エージェント',tag:'飲食・外食業界専門の転職エージェント',
    feat:['飲食出身の転職を熟知。あなたの強みを正しく言葉にしてくれる','表に出ない非公開求人から、好条件の飲食の職場を提案','店長・キャリアアップ志向の求人もしっかり後押し','面接対策・条件交渉まで代行してくれるので安心'],
    url:'http://www.rentracks.jp/adx/r.html?idx=0.57954.382823.3623.5462&dna=77604',
-   sub:'https://px.a8.net/svt/ejp?a8mat=3TDA1J+2DQFW2+3TJY+BXB8Z',subLabel:'まずは60秒・無料登録だけしておく',
+   sub:'https://px.a8.net/svt/ejp?a8mat=3TDA1J+2DQFW2+3TJY+BXB8Z',subLabel:'登録ページで手順を確認する',
    cta:'無料でキャリア相談してみる →'},
  miidas:{logo:'🔎',name:'ミイダス',tag:'適職・市場価値がわかる（利用企業44万社以上）',
    feat:['あなたの市場価値・適正年収を無料で診断できる','コンピテンシー診断で「向いている仕事」が見つかる','飲食の経験を評価した“異業種”からのオファーが届く','書類選考なしの面接確約オファーのチャンスも'],
@@ -313,7 +324,7 @@ const SERVICES={
    cta:'無料で適職・市場価値を診断する →'}
 };
 function adviceHTML(a){const items=[ADV_MOTIVE[a[0]],ADV_DIR[a[2]],ADV_EXP[a[3]]].filter(Boolean);return items.map(x=>'<div class="advice-item"><span class="ic">'+x.ic+'</span><div><b>'+x.t+'</b><span>'+x.s+'</span></div></div>').join('');}
-function cardHTML(key){const s=SERVICES[key];return '<div class="card"><div class="card-top"><div class="card-logo">'+s.logo+'</div><div class="card-tt"><b>'+s.name+'</b><span>'+s.tag+'</span></div></div><div class="card-body"><ul class="feat">'+s.feat.map(f=>'<li>'+f+'</li>').join('')+'</ul><a href="'+s.url+'" class="cta">'+s.cta+'</a>'+(s.sub?'<a href="'+s.sub+'" class="cta-sub">▶ '+s.subLabel+'</a>':'')+'<p class="note">登録・相談・利用はすべて無料です</p></div></div>';}
+function cardHTML(key){const s=SERVICES[key];return '<div class="card"><div class="card-top"><div class="card-logo">'+s.logo+'</div><div class="card-tt"><b>'+s.name+'</b><span>'+s.tag+'</span></div></div><div class="card-body"><ul class="feat">'+s.feat.map(f=>'<li>'+f+'</li>').join('')+'</ul><a href="'+s.url+'" class="cta"'+(key==='foods'?' data-program="foodslabo" data-cta="resultConsult"':'')+'>'+s.cta+'</a>'+(s.sub?'<a href="'+s.sub+'" class="cta-sub">▶ '+s.subLabel+'</a>':'')+'<p class="note">登録・相談・利用はすべて無料です</p></div></div>';}
 function showResult(){document.getElementById('loading').classList.remove('show');const st=STRENGTH[answers[1]]||STRENGTH.people;const dir=answers[2];const res=document.getElementById('result');
  let lead,sub,cards;
  if(dir==='in'){lead='強みが言語化できた“今”が、いちばん動きやすいタイミングです。';sub='飲食を知り尽くしたプロが、あなたの強みを活かせる職場探しを無料でサポートします。';cards=cardHTML('foods');}
@@ -331,7 +342,8 @@ function showResult(){document.getElementById('loading').classList.remove('show'
   '<div style="font-weight:800;font-size:16px;margin:30px 0 5px">🗂️ どの業界でも“定番”の総合サービス</div>'+'<div style="font-size:12.5px;color:var(--muted);margin-bottom:14px">求人の多くは一般に公開されていません。登録しておくほど、出会える選択肢が増えます（すべて無料）。</div>'+'<a href="https://t.afi-b.com/visit.php?a=r6873w-6276811K&p=3919027v" style="display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 15px;text-decoration:none;color:var(--ink);margin-bottom:10px"><span style="font-size:13.8px"><b>リクナビNEXT</b><br><span style="color:var(--muted);font-size:12px">求人数トップクラス。まず登録して市場を把握</span></span><span style="color:var(--accent);font-weight:800;font-size:18px">→</span></a>'+'<a href="https://t.afi-b.com/visit.php?a=968723-W528197J&p=3919027v" style="display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 15px;text-decoration:none;color:var(--ink);margin-bottom:10px"><span style="font-size:13.8px"><b>リクルートエージェント</b><br><span style="color:var(--muted);font-size:12px">非公開25万件以上＋公開約75万件。選考・交渉も代行</span></span><span style="color:var(--accent);font-weight:800;font-size:18px">→</span></a>'+'<a href="https://t.afi-b.com/visit.php?a=u9385W-K317675N&p=3919027v" style="display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 15px;text-decoration:none;color:var(--ink);margin-bottom:10px"><span style="font-size:13.8px"><b>リクルートダイレクトスカウト</b><br><span style="color:var(--muted);font-size:12px">登録して待つだけ。企業から直接スカウトが届く</span></span><span style="color:var(--accent);font-weight:800;font-size:18px">→</span></a>'+'<a href="https://t.afi-b.com/visit.php?a=X14973i-e488671W&p=3919027v" style="display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 15px;text-decoration:none;color:var(--ink);margin-bottom:10px"><span style="font-size:13.8px"><b>転職AGENT Navi</b><br><span style="color:var(--muted);font-size:12px">10万件以上の求人・300人超から相性の良い担当を紹介</span></span><span style="color:var(--accent);font-weight:800;font-size:18px">→</span></a>'+'<div style="text-align:center;font-weight:700;font-size:13.5px;color:var(--muted);margin:26px 0 12px">▼ あわせて使いたい｜応募前の企業リサーチ・選考対策に</div>'+'<div class="card"><div class="card-top"><div class="card-logo">💼</div><div class="card-tt"><b>ワンキャリア転職</b><span>企業の年収・口コミ・選考対策がわかる転職サイト</span></div></div><div class="card-body"><ul class="feat"><li>気になる企業の「リアルな年収・社員クチコミ」を無料でチェックできる</li><li>実際の「選考体験談」で面接・選考の対策ができる</li><li>その企業への／からのキャリアパスがわかる</li><li>応募前の企業研究にぴったり。登録は無料</li></ul><a href="https://px.a8.net/svt/ejp?a8mat=4B650G+75SV4A+5O7E+BY642" class="cta">無料で企業のクチコミ・年収を見る →</a><p class="note">登録・利用はすべて無料です</p></div></div>'+'<button class="restart" onclick="restart()">↺ もう一度診断する</button>';
  res.classList.add('show');window.scrollTo({top:0,behavior:'smooth'});}
 function restart(){current=0;answers.length=0;document.getElementById('result').classList.remove('show');renderQuestion();}
-renderQuestion();
+document.getElementById('front-consult-link').setAttribute('href',SERVICES.foods.url);
+renderQuestion(false);
 </script>
 <script>
 /* cro-cvr */
@@ -372,7 +384,7 @@ renderQuestion();
     if(tb&&!result.querySelector('.jump-service')){var j=document.createElement('button');j.type='button';j.className='jump-service';j.textContent='▶ あなたに合うサービスを今すぐ見る';j.addEventListener('click',function(){var c=result.querySelector('.card');if(c)c.scrollIntoView({behavior:'smooth',block:'start'});});tb.insertAdjacentElement('afterend',j);}
     var primary=null,cs=result.querySelectorAll('.card');
     for(var p=0;p<cs.length;p++){primary=firstCta(cs[p]);if(primary)break;}
-    if(primary){btn.setAttribute('href',primary.getAttribute('href'));btn.textContent=(primary.textContent||'無料で見てみる').replace(/\s+/g,' ').trim();primaryEl=primary;lastSticky=null;updateSticky();}
+    if(primary){btn.setAttribute('href',primary.getAttribute('href'));btn.dataset.program=primary.dataset.program||'';btn.dataset.cta=primary.dataset.cta==='resultConsult'?'stickyConsult':'sticky';btn.textContent=(primary.textContent||'無料で見てみる').replace(/\s+/g,' ').trim();primaryEl=primary;lastSticky=null;updateSticky();}
     else{primaryEl=null;sticky(false);}
   }
   new MutationObserver(function(){decorate();}).observe(result,{attributes:true,attributeFilter:['class']});

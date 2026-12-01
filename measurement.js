@@ -65,6 +65,9 @@
         const mat = (u.searchParams.get('a8mat') || '').split(/[ +]/);
         return {network:'a8',program:a.dataset.program || programMap[mat[2]] || clean(mat[2],'other')};
       }
+      if (page === 'inshoku' && /^(?:www\.)?rentracks\.jp$/.test(u.hostname) && u.pathname === '/adx/r.html') {
+        return {network:'rentracks',program:clean(a.dataset.program,'foodslabo')};
+      }
       if (u.hostname === 't.afi-b.com') return {network:'afb',program:a.dataset.program || clean((u.searchParams.get('a') || '').replace(/[^a-z0-9]/gi,''),'other')};
     } catch (_) {}
     return null;
