@@ -286,6 +286,13 @@ function finish(){renderProgress();quiz.innerHTML='';document.getElementById('lo
 function adviceHTML(a){const items=[ADV_FOCUS[a[1]],ADV_STATE[a[2]]].filter(Boolean);return items.map(x=>'<div class="advice-item"><span class="ic">'+x.ic+'</span><div><b>'+x.t+'</b><span>'+x.s+'</span></div></div>').join('');}
 function fullCard(key){const s=SERVICES[key];return '<div class="card"><div class="card-top"><div class="card-logo">'+s.logo+'</div><div class="card-tt"><b>'+s.name+'</b><span>'+s.tag+'</span></div></div><div class="card-body"><ul class="feat">'+s.feat.map(f=>'<li>'+f+'</li>').join('')+'</ul><a href="'+s.url+'" class="cta" target="_self">'+s.cta+'</a><p class="note">登録・相談・利用はすべて無料です</p></div></div>';}
 function miniCard(key){const s=SERVICES[key];const st='display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 15px;text-decoration:none;color:var(--ink);margin-bottom:10px';return '<a href="'+s.url+'" style="'+st+'"><span style="font-size:13.8px"><b>'+s.name+'</b><br><span style="color:var(--muted);font-size:12px">'+s.line+'</span></span><span style="color:var(--accent);font-weight:800;font-size:18px">→</span></a>';}
+function undecidedConsultation() {
+  return `<div class="strength">
+    <span class="tag">応募するか迷っている方へ</span>
+    <p>働き方を見直したい20〜34歳の方は、無料のオンライン面談で、今の仕事で変えたいことから相談できます。</p>
+    <p><a href="careerconsultation.html#karinavi" data-cta="dainiConsultationGuide">面談の準備と予約方法を見る（PR）</a></p>
+  </div>`;
+}
 function showResult(){document.getElementById('loading').classList.remove('show');const sel=answers[0];const s=SERVICES[sel]||SERVICES.ragent;const others=ORDER.filter(k=>k!==sel);const res=document.getElementById('result');
  res.innerHTML=
   '<div class="type-box"><div class="lead">あなたに合う進め方は</div><div class="type-name">'+s.type+'</div><div class="type-desc">経歴よりも「これから」を見てくれる求人は確実にあります。若さと素直さは立派な武器。まずは自分に合う進め方を知ることから始めましょう。</div></div>'+
@@ -293,6 +300,7 @@ function showResult(){document.getElementById('loading').classList.remove('show'
   '<div class="strength"><span class="tag">伸びしろ・ポテンシャル</span><p>未経験歓迎・人柄重視の求人は数多くあります。大切なのは、一人で抱え込まず、始めやすいサービスから動き出すこと。まずは適職を知り、あなたを応援してくれる相手を見つけましょう。</p></div>'+
   '<div class="block-label">🧭 あなたへのアドバイス<span class="ln"></span></div>'+
   '<div class="advice">'+adviceHTML(answers)+'</div>'+
+  (answers[2] === 'undecided' ? undecidedConsultation() : '')+
   '<div class="funnel-lead">まずは、あなたに合うこの1社から。</div>'+
   '<div class="funnel-sub">登録も相談もすべて無料。今の仕事を続けながら情報を集めるだけでも大丈夫です。</div>'+
   fullCard(sel)+

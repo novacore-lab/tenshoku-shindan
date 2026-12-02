@@ -125,6 +125,9 @@
   }
   function ctaId(a) {
     const placement = explicitPlacement(a);
+    if (page === 'careerconsultation' && placement === 'consultationOffer' && sameSite(ref) && ref.pathname === ROOT + 'daini.html') {
+      return 'dainiConsultationOffer';
+    }
     const fromRestaurantGuide = ref?.origin === location.origin && ref.pathname === ROOT + 'inshoku-working-hours.html';
     const fromTokyoGuide = ref?.origin === location.origin && ref.pathname === ROOT + 'inshoku-tokyo.html';
     if (page === 'inshoku-shift-check' && placement === 'shiftCheckItk') {
@@ -166,7 +169,7 @@
   }
   const measuredPlacements = new Set([
     'homeItk', 'quizEarlyItk', 'quizResultItk', 'guideItk', 'shiftCheckItk', 'shiftCheckHours', 'shiftCheckTokyo', 'tokyoGuideItk', 'tokyoDirectItk', 'svGuideItk', 'firstJobItk', 'guideFoods', 'svGuideFoods', 'firstJobFoods', 'earlyConsult', 'resultRegionFoods', 'resultConsult', 'stickyConsult',
-    'articleTop', 'articleBottom', 'consultationOffer', 'quizResearchOffer', 'quizPrimaryMiidas', 'quizCompareMiidas',
+    'articleTop', 'articleBottom', 'consultationOffer', 'dainiConsultationOffer', 'quizResearchOffer', 'quizPrimaryMiidas', 'quizCompareMiidas',
   ]);
   const seenPlacements = new Set();
   const observedLinks = new WeakSet();
