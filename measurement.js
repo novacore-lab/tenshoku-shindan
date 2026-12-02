@@ -14,11 +14,12 @@
   try { disabled = localStorage.getItem(OPT) === '1'; } catch (_) {}
   let ref = null;
   try { ref = new URL(document.referrer); } catch (_) {}
+  const sameSite = url => url?.origin === location.origin && url.pathname.startsWith(ROOT);
   try {
     const old = JSON.parse(sessionStorage.getItem(KEY));
-    if (old && now - old.time < 1800000 && (!ref || ref.origin === location.origin)) attribution = old;
+    if (old && now - old.time < 1800000 && (!ref || sameSite(ref))) attribution = old;
   } catch (_) {}
-  if (ref && ref.origin !== location.origin) {
+  if (ref && !sameSite(ref)) {
     const fromGoogleSearch = /^(www\.)?google\.(com|co\.jp)$/.test(ref.hostname);
     const fromX = /^(www\.)?(t\.co|x\.com|twitter\.com)$/.test(ref.hostname);
     attribution = {source:fromGoogleSearch ? 'google' : fromX ? 'x' : 'referral',medium:fromGoogleSearch ? 'organic' : 'referral',campaign:'none',post:'none',time:now};
@@ -43,6 +44,25 @@
   }
   attribution.time = now;
   try { if (!disabled) sessionStorage.setItem(KEY, JSON.stringify(attribution)); } catch (_) {}
+  const campaignParams = {
+    utm_source:attribution.source, utm_medium:attribution.medium,
+    utm_campaign:attribution.campaign, utm_content:attribution.post,
+  };
+  const restaurantPaths = new Set(['', 'index.html', 'inshoku.html', 'inshoku-tokyo.html', 'inshoku-working-hours.html', 'inshoku-sv-career.html']);
+  const carryRestaurantPost = !disabled && restaurantPaths.has(location.pathname.slice(ROOT.length)) && location.pathname.startsWith(ROOT) &&
+    attribution.source === 'x' && attribution.medium === 'social' && /^(?:daily\d{4}(?:0[1-9]|1[0-2])|test\d{6})$/.test(attribution.campaign) && /^p\d{1,20}$/.test(attribution.post);
+  function carryPostToArticle(a) {
+    if (!carryRestaurantPost) return;
+    const href = a.getAttribute('href');
+    if (!href) return;
+    let url;
+    try { url = new URL(href, location.href); } catch (_) { return; }
+    if (!sameSite(url) || url.pathname === location.pathname || !restaurantPaths.has(url.pathname.slice(ROOT.length))) return;
+    const names = Object.keys(campaignParams);
+    if (names.some(name => url.searchParams.has(name))) return;
+    for (const name of names) url.searchParams.set(name, campaignParams[name]);
+    a.setAttribute('href', url.pathname + url.search + url.hash);
+  }
   const context = {article_id:articleId(page),traffic_source:attribution.source,
     traffic_medium:attribution.medium,campaign_id:attribution.campaign,post_id:attribution.post};
   const live = location.hostname === 'novacore-lab.github.io' && location.pathname.startsWith(ROOT);
@@ -52,10 +72,7 @@
   if (live && !disabled) {
     const safeUrl = new URL(location.origin + location.pathname);
     if (['x','note'].includes(attribution.source) || attribution.source === 'google' && attribution.medium === 'cpc') {
-      safeUrl.searchParams.set('utm_source', attribution.source);
-      safeUrl.searchParams.set('utm_medium', attribution.medium);
-      safeUrl.searchParams.set('utm_campaign', attribution.campaign);
-      safeUrl.searchParams.set('utm_content', attribution.post);
+      for (const [name, value] of Object.entries(campaignParams)) safeUrl.searchParams.set(name, value);
     }
     gtag('js', new Date());
     gtag('config', MID, Object.assign({},context,{page_location:safeUrl.href,page_referrer:ref ? ref.origin : '',
@@ -154,6 +171,7 @@
   },{threshold:.5}) : null;
   function scan() {
     document.querySelectorAll('a').forEach(a=>{
+      carryPostToArticle(a);
       decorate(a);
       if (!placementObserver || !measuredPlacements.has(explicitPlacement(a)) || observedLinks.has(a) || !affiliate(a)) return;
       observedLinks.add(a);
