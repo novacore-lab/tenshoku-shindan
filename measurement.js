@@ -105,6 +105,7 @@
     'inshoku-first-job': { cta: 'firstJobItk', reportPage: 'inshokuFirstJob' },
   }[page];
   const foodsConsultationPages = new Set(['inshoku', 'inshoku-working-hours', 'inshoku-sv-career', 'inshoku-first-job']);
+  const afbQuizPage = new Map([['daini', 'secondcareer'], ['sanjudai', 'earlythirties']]).get(page);
   function affiliate(a) {
     try {
       const u = new URL(a.getAttribute('href'),location.href);
@@ -158,7 +159,20 @@
       (itkPlacement.cta === placement || itkPlacement.resultCta === placement);
     if (issuedMaterial && !trackItk) return;
     if (!issuedMaterial) a.rel = Array.from(new Set((a.rel || '').split(/\s+/).filter(Boolean).concat(['sponsored','nofollow']))).join(' ');
-    if (info.network !== 'a8' || disabled) return;
+    if (disabled) return;
+    if (info.network === 'afb' && afbQuizPage) {
+      const href = a.getAttribute('href');
+      const url = new URL(href, location.href);
+      if (url.origin !== 'https://t.afi-b.com' || url.pathname !== '/visit.php' ||
+          !url.searchParams.get('a') || !url.searchParams.get('p') ||
+          Array.from(url.searchParams.keys()).some(key => /^id[1-5]$/.test(key))) return;
+      const hashAt = href.indexOf('#');
+      const base = hashAt < 0 ? href : href.slice(0, hashAt);
+      const fragment = hashAt < 0 ? '' : href.slice(hashAt);
+      a.setAttribute('href', `${base}&id1=jobquiz&id2=${afbQuizPage}${fragment}`);
+      return;
+    }
+    if (info.network !== 'a8') return;
     // Preserve the issued a8mat bytes (including literal '+'); append only A8's documented id1-id5.
     let href = a.getAttribute('href');
     const a8Page = trackItk ? itkPlacement.reportPage : clean(page,'page');
