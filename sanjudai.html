@@ -6,6 +6,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet">
 <title>30代の転職成功ルート診断｜市場価値・活かせる経験・進め方がすべてわかる</title>
 <meta name="description" content="12の質問に答えるだけ。今のあなたの転職の緊急度・活かせる経験・不足しがちな点・回答から考えられる進め方まで、無料で診断します。">
+<link rel="canonical" href="https://novacore-lab.github.io/tenshoku-shindan/sanjudai.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="30代の転職成功ルート診断｜市場価値・活かせる経験・進め方がすべてわかる">
 <meta property="og:description" content="12の質問に答えるだけ。今のあなたの転職の緊急度・活かせる経験・不足しがちな点・回答から考えられる進め方まで、無料で診断します。">
@@ -55,6 +56,12 @@
   .strength{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:14px;padding:18px 20px;box-shadow:0 3px 10px rgba(0,0,0,.03)}
   .strength p{font-size:14.5px}
   .strength .tag{display:inline-block;background:var(--accent-soft);color:var(--accent-dark);font-weight:800;font-size:13px;padding:3px 12px;border-radius:999px;margin-bottom:9px}
+  .next-step{margin-bottom:20px}
+  .next-step h2{font-size:17px}
+  .next-step ul{list-style:none;margin-top:8px}
+  .next-step a{display:block;padding:10px 0;color:var(--accent-dark);font-weight:700;line-height:1.5;text-underline-offset:3px}
+  .next-step li+li{border-top:1px solid var(--line)}
+  .next-step a:focus-visible{outline:3px solid #475569;outline-offset:3px}
   .advice{display:grid;gap:12px}
   .advice-item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:flex;gap:14px;box-shadow:0 3px 10px rgba(0,0,0,.03)}
   .advice-item .ic{font-size:23px;flex-shrink:0;margin-top:2px}
@@ -198,10 +205,10 @@ footer{background:var(--nk)}
   .type-box .type-name{color:var(--acc-lift)}
   .q-step::before{box-shadow:0 0 10px -1px var(--glow)}
 </style>
-<script defer src="measurement.js"></script>
+<script defer src="measurement.js?v=20261202-7"></script>
 </head>
 <body>
-<div class="pr-bar">本ページはプロモーション（アフィリエイト広告）を含みます</div>
+<div class="pr-bar">【PR】本ページはアフィリエイト広告を含みます</div>
 <header class="hero"><div class="wrap">
   <div class="emoji">🎯</div>
   <span class="badge">全12問・3〜5分・無料診断</span>
@@ -209,11 +216,17 @@ footer{background:var(--nk)}
   <p><b>対象：業種・職種は問いません。</b>30代で転職を本気で考えたい方へ。<br>緊急度・活かせる経験・進め方まで、12の質問でまとめて診断します。</p>
 </div></header>
 <main class="wrap">
-  <aside class="q-card" style="margin-bottom:20px"><b>応募したい企業が決まっている方へ</b><p>診断の前に、求人票・年収・口コミを比べる手順を確認できます。</p><a href="companyresearch.html" data-cta="beforequiz">応募前の企業研究チェックリストを見る →</a></aside>
+  <aside class="strength next-step" id="before-quiz-guide" aria-labelledby="before-quiz-heading">
+    <h2 id="before-quiz-heading">企業研究・転職相談を始めたい方へ</h2>
+    <ul>
+      <li><a href="companyresearch.html" data-cta="beforequiz">気になる企業の年収・口コミを調べる →</a></li>
+      <li><a href="careerconsultation.html" data-cta="beforeQuizConsult">転職の方向性を相談したい方へ（20〜34歳） →</a></li>
+    </ul>
+  </aside>
   <div class="progress" id="progress"></div>
   <div id="quiz"></div>
   <div class="loading" id="loading"><div class="spinner"></div><p style="font-weight:700">あなたの転職成功ルートを診断中…</p></div>
-  <div class="result" id="result"></div>
+  <div class="result" id="result" tabindex="-1"></div>
 </main>
 <footer><div class="wrap">
   <p class="disc">※本ページはアフィリエイトプログラムを利用しており、サービスへの登録・利用により当サイトが報酬を得る場合があります。掲載内容は各サービスの公式情報をもとに作成しています。最新・正確な情報は各公式サイトをご確認ください。診断結果は入力内容に基づく一般的な傾向のご案内であり、年収や転職の成功を保証するものではありません。</p>
@@ -363,6 +376,7 @@ const REASON={
 
 let current=0;const answers=[];
 const progress=document.getElementById('progress'),quiz=document.getElementById('quiz');
+const beforeQuizGuide=document.getElementById('before-quiz-guide');
 function renderProgress(){progress.innerHTML='';QUESTIONS.forEach((_,i)=>{const d=document.createElement('div');d.className='dot'+(i<current?' done':i===current?' active':'');progress.appendChild(d);});}
 function renderQuestion(){renderProgress();const q=QUESTIONS[current];quiz.innerHTML='';const card=document.createElement('div');card.className='q-card';card.innerHTML='<div class="q-step">'+q.step+' / '+QUESTIONS.length+'問</div><div class="q-text">'+q.text+'</div>';const opts=document.createElement('div');opts.className='opts';q.opts.forEach(o=>{const b=document.createElement('button');b.className='opt';b.innerHTML='<span class="ic">'+o.ic+'</span><span>'+o.label+'</span>';b.onclick=()=>{answers[current]=o.v;current++;(current<QUESTIONS.length)?renderQuestion():finish();};opts.appendChild(b);});card.appendChild(opts);if(current>0){const back=document.createElement('button');back.className='back';back.textContent='← 前の質問に戻る';back.onclick=()=>{current--;renderQuestion();};card.appendChild(back);}quiz.appendChild(card);document.getElementById('progress').scrollIntoView({behavior:'smooth',block:'start'});}
 function finish(){renderProgress();quiz.innerHTML='';document.getElementById('loading').classList.add('show');setTimeout(showResult,1500);}
@@ -380,7 +394,12 @@ function showResult(){
   res.innerHTML=
     '<div class="type-box"><div class="lead">あなたの転職タイプは</div><div class="type-name">'+TYPE_LABEL[strengthKey]+'</div><div class="type-desc">'+TYPE_DESC[strengthKey]+'</div></div>'+
     '<div class="block-label">🧭 今、あなたはこの段階にいます<span class="ln"></span></div>'+
-    '<div class="strength"><span class="tag">'+URGENCY_LABEL[urgency]+'</span><p>'+(MOYAMOYA[a[6]]||'')+' 転職を急ぐ必要はありません。現在の仕事と候補企業の条件を比較し、相談にかかる時間や連絡方法も確認しましょう。</p></div>'+
+    '<div class="strength"><span class="tag">'+URGENCY_LABEL[urgency]+'</span><p>'+(MOYAMOYA[a[6]]||'')+' 現在の仕事と候補企業の条件を比較し、相談にかかる時間や連絡方法も確認しましょう。</p></div>'+
+    '<section class="strength next-step" style="margin-top:16px" aria-labelledby="result-next-heading">'+
+      '<h2 id="result-next-heading">次に進むなら</h2><ul>'+
+      '<li><a href="companyresearch.html" data-cta="resultResearch">気になる企業の年収・口コミを調べる →</a></li>'+
+      '<li><a href="careerconsultation.html" data-cta="resultConsultGuide">転職の方向性を相談したい方へ（20〜34歳） →</a></li>'+
+    '</ul></section>'+
     '<div class="block-label">💼 現在の経験から狙える3つの方向<span class="ln"></span></div>'+
     '<div class="advice">'+
       '<div class="advice-item"><span class="ic">✅</span><div><b>今の経験を最も活かせる：'+jobs[0]+'</b><span>これまでの経験がそのまま評価されやすい、現実的な選択肢です。</span></div></div>'+
@@ -401,11 +420,14 @@ function showResult(){
     '<a href="'+cmp.url+'" class="cta">'+cmp.cta+'</a>'+
     '<p class="note">登録・相談はすべて無料です</p></div></div>'+
     '<div style="text-align:center;font-weight:700;font-size:13.5px;color:var(--muted);margin:26px 0 12px">▼ あわせて使いたい｜応募前の企業リサーチに</div>'+
-    '<div class="card"><div class="card-top"><div class="card-logo">💼</div><div class="card-tt"><b>ワンキャリア転職</b><span>企業の年収・口コミ・選考対策がわかる転職サイト</span></div></div><div class="card-body"><ul class="feat"><li>気になる企業の「リアルな年収・社員クチコミ」を無料でチェックできる</li><li>実際の「選考体験談」で面接・選考の対策ができる</li><li>その企業への／からのキャリアパスがわかる</li><li>応募前の企業研究にぴったり。登録は無料</li></ul><a href="https://px.a8.net/svt/ejp?a8mat=4B650G+75SV4A+5O7E+BY642" class="cta">無料で企業のクチコミ・年収を見る →</a><p class="note">登録・利用はすべて無料です</p></div></div>'+
+    '<div class="card"><div class="card-top"><div class="card-logo">💼</div><div class="card-tt"><b>ワンキャリア転職</b><span>企業の年収・口コミ・選考対策がわかる転職サイト</span></div></div><div class="card-body"><ul class="feat"><li>気になる企業の「リアルな年収・社員クチコミ」を無料でチェックできる</li><li>実際の「選考体験談」で面接・選考の対策ができる</li><li>その企業への／からのキャリアパスがわかる</li><li>応募前の企業研究にぴったり。登録は無料</li></ul><a href="https://px.a8.net/svt/ejp?a8mat=4B650G+75SV4A+5O7E+BY642" class="cta" data-program="onecareer" data-cta="quizResearchOffer">無料で企業のクチコミ・年収を見る →</a><p class="note">登録・利用はすべて無料です</p></div></div>'+
     '<button class="restart" onclick="restart()">↺ もう一度診断する</button>';
-  res.classList.add('show');window.scrollTo({top:0,behavior:'smooth'});
+  beforeQuizGuide.hidden=true;
+  res.classList.add('show');
+  res.focus({preventScroll:true});
+  res.scrollIntoView({block:'start'});
 }
-function restart(){current=0;answers.length=0;document.getElementById('result').classList.remove('show');renderQuestion();}
+function restart(){current=0;answers.length=0;beforeQuizGuide.hidden=false;document.getElementById('result').classList.remove('show');renderQuestion();}
 renderQuestion();
 </script>
 <script>
