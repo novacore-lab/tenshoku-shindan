@@ -125,8 +125,11 @@
   }
   function ctaId(a) {
     const placement = explicitPlacement(a);
-    if (page === 'careerconsultation' && placement === 'consultationOffer' && sameSite(ref) && ref.pathname === ROOT + 'daini.html') {
-      return 'dainiConsultationOffer';
+    const fromEarlyCareerQuiz = sameSite(ref) && ref.pathname === ROOT + 'daini.html';
+    if (fromEarlyCareerQuiz) {
+      if (page === 'careerconsultation' && placement === 'consultationOffer') return 'dainiConsultationOffer';
+      if (page === 'companyresearch' && placement === 'articleTop') return 'dainiResearchTop';
+      if (page === 'companyresearch' && placement === 'articleBottom') return 'dainiResearchBottom';
     }
     const fromRestaurantGuide = ref?.origin === location.origin && ref.pathname === ROOT + 'inshoku-working-hours.html';
     const fromTokyoGuide = ref?.origin === location.origin && ref.pathname === ROOT + 'inshoku-tokyo.html';
@@ -169,7 +172,7 @@
   }
   const measuredPlacements = new Set([
     'homeItk', 'quizEarlyItk', 'quizResultItk', 'guideItk', 'shiftCheckItk', 'shiftCheckHours', 'shiftCheckTokyo', 'tokyoGuideItk', 'tokyoDirectItk', 'svGuideItk', 'firstJobItk', 'guideFoods', 'svGuideFoods', 'firstJobFoods', 'earlyConsult', 'resultRegionFoods', 'resultConsult', 'stickyConsult',
-    'articleTop', 'articleBottom', 'consultationOffer', 'dainiConsultationOffer', 'quizResearchOffer', 'quizPrimaryMiidas', 'quizCompareMiidas',
+    'articleTop', 'articleBottom', 'dainiResearchTop', 'dainiResearchBottom', 'consultationOffer', 'dainiConsultationOffer', 'quizResearchOffer', 'quizPrimaryMiidas', 'quizCompareMiidas',
   ]);
   const seenPlacements = new Set();
   const observedLinks = new WeakSet();

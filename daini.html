@@ -293,6 +293,13 @@ function undecidedConsultation() {
     <p><a href="careerconsultation.html#karinavi" data-cta="dainiConsultationGuide">面談の準備と予約方法を見る（PR）</a></p>
   </div>`;
 }
+function companyResearch() {
+  return `<div class="strength">
+    <span class="tag">在職中に応募先を調べたい方へ</span>
+    <p>気になる会社が見つかったら、中途採用の体験談を応募する職種に絞って読み、面接で聞くことを一つ決めておきましょう。</p>
+    <p><a href="companyresearch.html#selection-review" data-cta="dainiResearchGuide">選考体験談の使い方を見る（PRを含む）</a></p>
+  </div>`;
+}
 function showResult(){document.getElementById('loading').classList.remove('show');const sel=answers[0];const s=SERVICES[sel]||SERVICES.ragent;const others=ORDER.filter(k=>k!==sel);const res=document.getElementById('result');
  res.innerHTML=
   '<div class="type-box"><div class="lead">あなたに合う進め方は</div><div class="type-name">'+s.type+'</div><div class="type-desc">経歴よりも「これから」を見てくれる求人は確実にあります。若さと素直さは立派な武器。まずは自分に合う進め方を知ることから始めましょう。</div></div>'+
@@ -300,6 +307,7 @@ function showResult(){document.getElementById('loading').classList.remove('show'
   '<div class="strength"><span class="tag">伸びしろ・ポテンシャル</span><p>未経験歓迎・人柄重視の求人は数多くあります。大切なのは、一人で抱え込まず、始めやすいサービスから動き出すこと。まずは適職を知り、あなたを応援してくれる相手を見つけましょう。</p></div>'+
   '<div class="block-label">🧭 あなたへのアドバイス<span class="ln"></span></div>'+
   '<div class="advice">'+adviceHTML(answers)+'</div>'+
+  (answers[2] === 'info' ? companyResearch() : '')+
   (answers[2] === 'undecided' ? undecidedConsultation() : '')+
   '<div class="funnel-lead">まずは、あなたに合うこの1社から。</div>'+
   '<div class="funnel-sub">登録も相談もすべて無料。今の仕事を続けながら情報を集めるだけでも大丈夫です。</div>'+
