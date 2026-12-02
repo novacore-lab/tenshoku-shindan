@@ -227,6 +227,8 @@ footer{background:var(--nk)}
   .front-consult a:focus-visible{outline:3px solid var(--accent-dark);outline-offset:3px}
   @media(max-width:480px){.front-consult{align-items:stretch;flex-direction:column;gap:7px}.front-consult a{text-align:center}}
   .jump-service{display:block;margin:14px auto 2px;background:none;border:none;color:var(--accent-dark);font-weight:800;font-size:14px;cursor:pointer;font-family:inherit;text-decoration:underline;text-underline-offset:3px}
+  .restaurant-guide{margin-top:18px;padding:14px 16px;background:var(--accent-soft);border-radius:12px;font-size:14px}
+  .restaurant-guide a{color:var(--accent-dark);font-weight:700;text-underline-offset:.18em}
   .sticky-cta{position:fixed;left:0;right:0;bottom:0;z-index:900;display:flex;align-items:center;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:var(--nk);border-top:1px solid var(--accent);box-shadow:0 -8px 24px rgba(8,10,16,.35);transform:translateY(125%);transition:transform .22s ease}
   body.show-sticky .sticky-cta{transform:translateY(0)}
   body.show-sticky main{padding-bottom:108px}
@@ -252,7 +254,10 @@ footer{background:var(--nk)}
   <div id="quiz"></div>
   <div class="loading" id="loading"><div class="spinner"></div><p style="font-weight:700">あなたの強みと“次の一手”を診断中…</p></div>
   <div class="result" id="result"></div>
-  <p style="margin:24px 0"><a href="inshoku-working-hours.html">飲食の求人票で退勤時間・休み・月給を比べる →</a></p>
+  <aside class="restaurant-guide" aria-label="飲食の求人を読むときに">
+    <p><a href="inshoku-working-hours.html" data-cta="quizHoursReference">飲食の求人票で退勤時間・休み・月給を比べる</a></p>
+    <p><a href="inshoku-sv-career.html" data-cta="quizSvReference">店長からSV・本部職へ進むときの求人の見方</a></p>
+  </aside>
 </main>
 <footer><div class="wrap">
   <p class="disc">※本ページはアフィリエイトプログラムを利用しており、サービスへの登録・利用により当サイトが報酬を得る場合があります。掲載内容は各サービスの公式情報をもとに作成しています。最新・正確な情報は各公式サイトをご確認ください。</p>
@@ -327,6 +332,17 @@ const SERVICES={
 };
 function adviceHTML(a){const items=[ADV_MOTIVE[a[0]],ADV_DIR[a[2]],ADV_EXP[a[3]]].filter(Boolean);return items.map(x=>'<div class="advice-item"><span class="ic">'+x.ic+'</span><div><b>'+x.t+'</b><span>'+x.s+'</span></div></div>').join('');}
 function cardHTML(key){const s=SERVICES[key];return '<div class="card"><div class="card-top"><div class="card-logo">'+s.logo+'</div><div class="card-tt"><b>'+s.name+'</b><span>'+s.tag+'</span></div></div><div class="card-body"><ul class="feat">'+s.feat.map(f=>'<li>'+f+'</li>').join('')+'</ul><a href="'+s.url+'" class="cta"'+(key==='foods'?' data-program="foodslabo" data-cta="resultConsult"':'')+'>'+s.cta+'</a>'+(s.sub?'<a href="'+s.sub+'" class="cta-sub">▶ '+s.subLabel+'</a>':'')+'<p class="note">登録・相談・利用はすべて無料です</p></div></div>';}
+function nextRestaurantGuide(answers) {
+  const [priority, strength, direction, experience] = answers;
+  if (direction === 'out') return '';
+  if (priority === 'time' || priority === 'pay') {
+    return '<p class="restaurant-guide"><a href="inshoku-working-hours.html" data-cta="resultHoursGuide">次の職場の休み・退勤時間・月給を比べる</a></p>';
+  }
+  if (strength === 'lead' || experience === 'sr') {
+    return '<p class="restaurant-guide"><a href="inshoku-sv-career.html" data-cta="resultSvGuide">店長経験を生かせるSV・本部職の求人を見るときは</a></p>';
+  }
+  return '';
+}
 function showResult(){document.getElementById('loading').classList.remove('show');const st=STRENGTH[answers[1]]||STRENGTH.people;const dir=answers[2];const res=document.getElementById('result');
  let lead,sub,cards;
  if(dir==='in'){lead='強みが言語化できた“今”が、いちばん動きやすいタイミングです。';sub='飲食を知り尽くしたプロが、あなたの強みを活かせる職場探しを無料でサポートします。';cards=cardHTML('foods');}
@@ -341,6 +357,7 @@ function showResult(){document.getElementById('loading').classList.remove('show'
   '<div class="funnel-lead">'+lead+'</div>'+
   '<div class="funnel-sub">'+sub+'</div>'+
   cards+
+  nextRestaurantGuide(answers)+
   '<div style="font-weight:800;font-size:16px;margin:30px 0 5px">🗂️ どの業界でも“定番”の総合サービス</div>'+'<div style="font-size:12.5px;color:var(--muted);margin-bottom:14px">求人の多くは一般に公開されていません。登録しておくほど、出会える選択肢が増えます（すべて無料）。</div>'+'<a href="https://t.afi-b.com/visit.php?a=r6873w-6276811K&p=3919027v" style="display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 15px;text-decoration:none;color:var(--ink);margin-bottom:10px"><span style="font-size:13.8px"><b>リクナビNEXT</b><br><span style="color:var(--muted);font-size:12px">求人数トップクラス。まず登録して市場を把握</span></span><span style="color:var(--accent);font-weight:800;font-size:18px">→</span></a>'+'<a href="https://t.afi-b.com/visit.php?a=968723-W528197J&p=3919027v" style="display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 15px;text-decoration:none;color:var(--ink);margin-bottom:10px"><span style="font-size:13.8px"><b>リクルートエージェント</b><br><span style="color:var(--muted);font-size:12px">非公開25万件以上＋公開約75万件。選考・交渉も代行</span></span><span style="color:var(--accent);font-weight:800;font-size:18px">→</span></a>'+'<a href="https://t.afi-b.com/visit.php?a=u9385W-K317675N&p=3919027v" style="display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 15px;text-decoration:none;color:var(--ink);margin-bottom:10px"><span style="font-size:13.8px"><b>リクルートダイレクトスカウト</b><br><span style="color:var(--muted);font-size:12px">登録して待つだけ。企業から直接スカウトが届く</span></span><span style="color:var(--accent);font-weight:800;font-size:18px">→</span></a>'+'<a href="https://t.afi-b.com/visit.php?a=X14973i-e488671W&p=3919027v" style="display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 15px;text-decoration:none;color:var(--ink);margin-bottom:10px"><span style="font-size:13.8px"><b>転職AGENT Navi</b><br><span style="color:var(--muted);font-size:12px">10万件以上の求人・300人超から相性の良い担当を紹介</span></span><span style="color:var(--accent);font-weight:800;font-size:18px">→</span></a>'+'<div style="text-align:center;font-weight:700;font-size:13.5px;color:var(--muted);margin:26px 0 12px">▼ あわせて使いたい｜応募前の企業リサーチ・選考対策に</div>'+'<div class="card"><div class="card-top"><div class="card-logo">💼</div><div class="card-tt"><b>ワンキャリア転職</b><span>企業の年収・口コミ・選考対策がわかる転職サイト</span></div></div><div class="card-body"><ul class="feat"><li>気になる企業の「リアルな年収・社員クチコミ」を無料でチェックできる</li><li>実際の「選考体験談」で面接・選考の対策ができる</li><li>その企業への／からのキャリアパスがわかる</li><li>応募前の企業研究にぴったり。登録は無料</li></ul><a href="https://px.a8.net/svt/ejp?a8mat=4B650G+75SV4A+5O7E+BY642" class="cta">無料で企業のクチコミ・年収を見る →</a><p class="note">登録・利用はすべて無料です</p></div></div>'+'<button class="restart" onclick="restart()">↺ もう一度診断する</button>';
  res.classList.add('show');window.scrollTo({top:0,behavior:'smooth'});}
 function restart(){current=0;answers.length=0;document.getElementById('result').classList.remove('show');renderQuestion();}
