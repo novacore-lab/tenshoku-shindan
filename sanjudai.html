@@ -205,7 +205,7 @@ footer{background:var(--nk)}
   .type-box .type-name{color:var(--acc-lift)}
   .q-step::before{box-shadow:0 0 10px -1px var(--glow)}
 </style>
-<script defer src="measurement.js?v=20261202-7"></script>
+<script defer src="measurement.js?v=20261202-9"></script>
 </head>
 <body>
 <div class="pr-bar">【PR】本ページはアフィリエイト広告を含みます</div>
@@ -240,9 +240,9 @@ const SERVICES={
  rikunabi:{name:'リクナビNEXT',logo:'🗂️',tag:'求人数トップクラスの転職サイト',
    feat:['求人数トップクラスで選択肢が広い','グッドポイント診断で自分の強みが分かる','企業からのスカウト機能もある','まず登録して市場を把握するのに最適'],
    url:'https://t.afi-b.com/visit.php?a=r6873w-6276811K&p=3919027v',cta:'無料で求人相場を見てみる →'},
- miidas:{name:'ミイダス',logo:'🔎',tag:'可能性診断で適職・市場価値がわかる',
-   feat:['コンピテンシー診断で「向いている仕事」が分かる','市場価値・適正年収を無料で診断できる','利用企業44万社以上','書類選考なしの面接確約オファーも届く'],
-   url:'https://px.a8.net/svt/ejp?a8mat=3T26WS+D5X7PM+3AW0+61RIA',cta:'無料で市場価値を診断する →'},
+ miidas:{name:'ミイダス',logo:'🔎',tag:'無料の可能性診断で仕事の特性を整理',
+   feat:['コンピテンシー診断で仕事の強みや行動の傾向を確認','働きやすい環境を考える材料を整理','バイアス診断ゲームで意思決定の傾向を確認'],
+   url:'https://px.a8.net/svt/ejp?a8mat=3T26WS+D5X7PM+3AW0+61RIA',cta:'ミイダスで仕事の特性を調べる →'},
  scout:{name:'リクルートダイレクトスカウト',logo:'📩',tag:'登録して待つスカウト型サービス',
    feat:['登録すれば企業・ヘッドハンターからスカウトが届く','ハイクラス・好条件の求人が多い','今の仕事を続けながら市場価値を確認できる','匿名で使えるので気軽に始められる'],
    url:'https://t.afi-b.com/visit.php?a=u9385W-K317675N&p=3919027v',cta:'無料でスカウトを待ってみる →'},
@@ -369,7 +369,7 @@ const MOYAMOYA={
 const REASON={
  ragent:'すでに動き出しているあなたには、非公開求人を持つプロに相談しながら進める方法が最短ルートです。自分で求人を探すより、職務経歴を整理したうえでエージェントに推薦してもらう方が、書類選考の通過率も上がりやすくなります。',
  rikunabi:'今はまだ情報収集の段階。エージェントに相談する前に、まずは自分のペースで求人の相場や選択肢の幅を把握しておくと、いざという時に迷わず動けます。',
- miidas:'方向性がまだ固まっていないあなたには、まず自分の市場価値と適性を客観的に診断することが最初の一歩です。可能性が分かれば、進むべき方向も見えてきます。',
+ miidas:'仕事選びの方向性を考えるときは、得意なことと、力を発揮しやすい環境を分けて整理すると、求人を比べやすくなります。',
  scout:'マネジメント経験があり、年収や裁量のアップを望むあなたには、自分から探すより、企業やヘッドハンターからのスカウトを待つ方が、経験を正当に評価されるオファーに出会いやすくなります。',
  agentnavi:'まだ迷っているあなたには、1社に決め打ちするより、自分に合うエージェントを比較してから選ぶ方法が向いています。'
 };
@@ -391,10 +391,18 @@ function showResult(){
   const methodKey=pickMethod(a);
   const method=SERVICES[methodKey];
   const cmp=SERVICES[PAIR[methodKey]];
+  const showMiidasFirst = methodKey === 'miidas';
+  const primaryOffer = '<div class="funnel-lead">回答から考えられる進め方</div>'+
+    '<div class="funnel-sub">'+REASON[methodKey]+'</div>'+
+    '<div class="card"><div class="card-top"><div class="card-logo">'+method.logo+'</div><div class="card-tt"><b>'+method.name+'</b><span>'+method.tag+'</span></div></div>'+
+    '<div class="card-body"><ul class="feat">'+method.feat.map(f=>'<li>'+f+'</li>').join('')+'</ul>'+
+    '<a href="'+method.url+'" class="cta"'+(showMiidasFirst ? ' data-program="miidas" data-cta="quizPrimaryMiidas"' : '')+'>'+method.cta+'</a>'+
+    '<p class="note">'+(showMiidasFirst ? '登録・診断は無料です' : '登録・相談はすべて無料です')+'</p></div></div>';
   res.innerHTML=
     '<div class="type-box"><div class="lead">あなたの転職タイプは</div><div class="type-name">'+TYPE_LABEL[strengthKey]+'</div><div class="type-desc">'+TYPE_DESC[strengthKey]+'</div></div>'+
     '<div class="block-label">🧭 今、あなたはこの段階にいます<span class="ln"></span></div>'+
     '<div class="strength"><span class="tag">'+URGENCY_LABEL[urgency]+'</span><p>'+(MOYAMOYA[a[6]]||'')+' 現在の仕事と候補企業の条件を比較し、相談にかかる時間や連絡方法も確認しましょう。</p></div>'+
+    (showMiidasFirst ? primaryOffer : '')+
     '<section class="strength next-step" style="margin-top:16px" aria-labelledby="result-next-heading">'+
       '<h2 id="result-next-heading">次に進むなら</h2><ul>'+
       '<li><a href="companyresearch.html" data-cta="resultResearch">気になる企業の年収・口コミを調べる →</a></li>'+
@@ -408,16 +416,11 @@ function showResult(){
     '</div>'+
     '<div class="block-label">⚠️ 今、不足しがちなこと<span class="ln"></span></div>'+
     '<div class="strength"><span class="tag">評価される前に整えたいポイント</span><p>'+gap+'</p></div>'+
-    '<div class="funnel-lead">回答から考えられる進め方</div>'+
-    '<div class="funnel-sub">'+REASON[methodKey]+'</div>'+
-    '<div class="card"><div class="card-top"><div class="card-logo">'+method.logo+'</div><div class="card-tt"><b>'+method.name+'</b><span>'+method.tag+'</span></div></div>'+
-    '<div class="card-body"><ul class="feat">'+method.feat.map(f=>'<li>'+f+'</li>').join('')+'</ul>'+
-    '<a href="'+method.url+'" class="cta">'+method.cta+'</a>'+
-    '<p class="note">登録・相談はすべて無料です</p></div></div>'+
+    (showMiidasFirst ? '' : primaryOffer)+
     '<div style="text-align:center;font-weight:700;font-size:13.5px;color:var(--muted);margin:24px 0 12px">▼ 比較したい方はこちら</div>'+
     '<div class="card"><div class="card-top"><div class="card-logo">'+cmp.logo+'</div><div class="card-tt"><b>'+cmp.name+'</b><span>'+cmp.tag+'</span></div></div>'+
     '<div class="card-body"><ul class="feat">'+cmp.feat.slice(0,2).map(f=>'<li>'+f+'</li>').join('')+'</ul>'+
-    '<a href="'+cmp.url+'" class="cta">'+cmp.cta+'</a>'+
+    '<a href="'+cmp.url+'" class="cta"'+(cmp === SERVICES.miidas ? ' data-program="miidas" data-cta="quizCompareMiidas"' : '')+'>'+cmp.cta+'</a>'+
     '<p class="note">登録・相談はすべて無料です</p></div></div>'+
     '<div style="text-align:center;font-weight:700;font-size:13.5px;color:var(--muted);margin:26px 0 12px">▼ あわせて使いたい｜応募前の企業リサーチに</div>'+
     '<div class="card"><div class="card-top"><div class="card-logo">💼</div><div class="card-tt"><b>ワンキャリア転職</b><span>企業の年収・口コミ・選考対策がわかる転職サイト</span></div></div><div class="card-body"><ul class="feat"><li>気になる企業の「リアルな年収・社員クチコミ」を無料でチェックできる</li><li>実際の「選考体験談」で面接・選考の対策ができる</li><li>その企業への／からのキャリアパスがわかる</li><li>応募前の企業研究にぴったり。登録は無料</li></ul><a href="https://px.a8.net/svt/ejp?a8mat=4B650G+75SV4A+5O7E+BY642" class="cta" data-program="onecareer" data-cta="quizResearchOffer">無料で企業のクチコミ・年収を見る →</a><p class="note">登録・利用はすべて無料です</p></div></div>'+

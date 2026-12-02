@@ -118,7 +118,7 @@
   }
   const measuredPlacements = new Set([
     'homeItk', 'earlyConsult', 'resultConsult', 'stickyConsult',
-    'articleTop', 'articleBottom', 'consultationOffer', 'quizResearchOffer',
+    'articleTop', 'articleBottom', 'consultationOffer', 'quizResearchOffer', 'quizPrimaryMiidas', 'quizCompareMiidas',
   ]);
   const seenPlacements = new Set();
   const observedLinks = new WeakSet();
