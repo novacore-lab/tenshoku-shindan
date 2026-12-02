@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, follow">
+  <meta name="description" content="飲食店の求人票を見ながら、シフトの終了時刻、片づけ、通勤時間から帰宅時刻を試算。面接で聞ける確認例も掲載しています。">
+  <title>飲食の転職で何時に帰れるか試算する｜転職タイプ診断</title>
+  <link rel="canonical" href="https://novacore-lab.github.io/tenshoku-shindan/inshoku-shift-check.html">
+  <link rel="stylesheet" href="guide.css?v=20261202-2">
+  <script defer src="measurement.js?v=20261203-8"></script>
+  <style>
+    .shift-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: .75rem; }
+    .shift-fields label { display: grid; gap: .25rem; font-weight: 600; }
+    .shift-fields input { width: 100%; min-height: 44px; padding: .35rem .5rem; border: 1px solid #829a92; border-radius: .35rem; font: inherit; color: var(--ink); }
+    .shift-fields input:focus-visible, form button:focus-visible { outline: 3px solid #cb7c20; outline-offset: 4px; }
+    form button { min-height: 44px; border: 0; font: inherit; cursor: pointer; }
+    form button:disabled { background: #64716b; cursor: default; }
+    .shift-help { font-size: .9rem; }
+    .shift-result { margin-block: .65rem; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <h1>飲食の求人票から帰宅時刻を試算する</h1>
+      <p>シフトが終わってから、片づけや着替えに何分かかるか。家までの時間も入れて、勤務先を比べるときの目安を出せます。</p>
+    </div>
+  </header>
+  <main class="wrap">
+    <p class="tag">【PR】このページはアフィリエイトリンクを含みます。</p>
+    <section aria-labelledby="shift-calculation">
+      <h2 id="shift-calculation">シフト終了から帰宅までを計算する</h2>
+      <form id="shift-form">
+        <p class="shift-help" id="shift-help">表示は例です。片づけまでシフトに含まれる場合は、追加時間を0分にします。深夜のシフトは、勤務が終わる日の時刻で入力してください。</p>
+        <div class="shift-fields" aria-describedby="shift-help">
+          <label>シフト表の終了時刻<input id="shift-end" type="time" step="60" value="22:30" required></label>
+          <label>片づけ・着替えの追加時間（分）<input id="shift-extra" type="number" min="0" step="1" value="30" required></label>
+          <label>職場から自宅まで（分）<input id="shift-commute" type="number" min="0" step="1" value="35" required></label>
+        </div>
+        <p><button type="submit" class="button" disabled>帰宅時刻を試算する</button></p>
+        <p id="shift-result" class="shift-result" role="status" aria-atomic="true"></p>
+      </form>
+      <noscript><p>例として、22時30分にシフトが終わり、片づけに30分、帰宅に35分かかると、退勤は23時、帰宅は23時35分です。</p></noscript>
+    </section>
+    <section aria-labelledby="shift-questions">
+      <h2 id="shift-questions">面接では、忙しい日のシフト例も聞く</h2>
+      <ul>
+        <li>「この終業時刻は、締め作業と着替えを終えてお店を出る時刻ですか？」</li>
+        <li>「金曜・土曜の遅番は、普段より何分くらい後ろにずれますか？」</li>
+        <li>「遅番の翌日に早番になることはありますか？」</li>
+      </ul>
+      <p>終電が気になるなら、自宅までの代わりに駅までの分数を入れ、出発時刻と照らし合わせてください。入社前には面接で聞いた勤務時間、休憩、休日を書面で確認します。 <a href="https://www.hellowork.mhlw.go.jp/enterprise/ent_inputmethod03.html">ハローワークの求人情報の入力例</a></p>
+    </section>
+    <aside id="consult" class="consult" aria-labelledby="consult-title">
+      <h2 id="consult-title">希望する退勤時刻から飲食の求人を相談する</h2>
+      <p>東京・神奈川・千葉・埼玉にお住まいの方は、飲食専門のitkに希望勤務地・退勤時刻・休日を無料で相談できます。申込み後は担当者から連絡があり、紹介された求人に応募するかは自分で決められます。</p>
+      <div data-a8-material data-program="itk" data-cta="shiftCheckItk">
+        <p class="tag">【PR】itkの無料転職支援</p>
+        <a class="button" href="https://px.a8.net/svt/ejp?a8mat=4B684F+94NG3U+3JBM+64C3M" rel="nofollow">itkの転職支援サービスはこちら</a>
+        <img border="0" width="1" height="1" src="https://www15.a8.net/0.gif?a8mat=4B684F+94NG3U+3JBM+64C3M" alt="">
+      </div>
+    </aside>
+  </main>
+  <footer class="wrap"><p>運営：転職のススメ／転職タイプ診断 · <a href="privacy.html">アクセス解析・広告について</a></p></footer>
+  <script>
+    (() => {
+      const form = document.getElementById('shift-form');
+      const end = document.getElementById('shift-end');
+      const extra = document.getElementById('shift-extra');
+      const commute = document.getElementById('shift-commute');
+      const result = document.getElementById('shift-result');
+
+      function clock(total) {
+        const day = Math.floor(total / 1440);
+        const hour = Math.floor(total % 1440 / 60);
+        const minute = total % 60;
+        const date = day === 0 ? '' : day === 1 ? '翌日' : `${day}日後の`;
+        return `${date}${hour}時${String(minute).padStart(2, '0')}分`;
+      }
+
+      form.addEventListener('input', () => { result.textContent = ''; });
+      form.addEventListener('submit', event => {
+        event.preventDefault();
+        const [hour, minute] = end.value.split(':').map(Number);
+        const departure = hour * 60 + minute + extra.valueAsNumber;
+        const arrival = departure + commute.valueAsNumber;
+        if (!form.checkValidity() || !Number.isSafeInteger(departure) || !Number.isSafeInteger(arrival)) {
+          result.textContent = '終了時刻と、追加・通勤時間を確認してください。';
+          return;
+        }
+        result.textContent = `お店を出る目安は${clock(departure)}、到着の目安は${clock(arrival)}です。`;
+      });
+      form.querySelector('button').disabled = false;
+    })();
+  </script>
+</body>
+</html>

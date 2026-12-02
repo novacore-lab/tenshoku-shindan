@@ -15,7 +15,7 @@
   let ref = null;
   try { ref = new URL(document.referrer); } catch (_) {}
   const sameSite = url => url?.origin === location.origin && url.pathname.startsWith(ROOT);
-  const restaurantPaths = new Set(['', 'index.html', 'inshoku.html', 'inshoku-tokyo.html', 'inshoku-working-hours.html', 'inshoku-sv-career.html', 'inshoku-first-job.html']);
+  const restaurantPaths = new Set(['', 'index.html', 'inshoku.html', 'inshoku-tokyo.html', 'inshoku-working-hours.html', 'inshoku-shift-check.html', 'inshoku-sv-career.html', 'inshoku-first-job.html']);
   const isRestaurantPath = url => sameSite(url) && restaurantPaths.has(url.pathname.slice(ROOT.length));
   const isRestaurantCampaign = campaign => /^itk\d{4}(0[1-9]|1[0-2])$/.test(campaign);
   const isPilotAd = content => /^ad[1-9]\d{0,3}$/.test(content);
@@ -35,7 +35,7 @@
   const content = params.get('utm_content') || '';
   const companyResearchPilot = page === 'companyresearch' && /^test\d{4}(0[1-9]|1[0-2])$/.test(campaign);
   const restaurantGuidePilot = isRestaurantCampaign(campaign) && isRestaurantPath(location) &&
-    (page === 'inshoku-working-hours' || isRestaurantPath(ref));
+    (page === 'inshoku-working-hours' || page === 'inshoku-shift-check' || isRestaurantPath(ref));
   if (source === 'google' && medium === 'cpc' && (companyResearchPilot || restaurantGuidePilot)) {
     attribution = {source, medium, campaign, post:isPilotAd(content) ? content : 'none', time:now};
   } else if (['x','twitter','note'].includes(source)) {
@@ -99,6 +99,7 @@
     index: { cta: 'homeItk', reportPage: 'index' },
     inshoku: { cta: 'quizEarlyItk', resultCta: 'quizResultItk', reportPage: 'inshoku' },
     'inshoku-working-hours': { cta: 'guideItk', reportPage: 'inshokuWorkingHours' },
+    'inshoku-shift-check': { cta: 'shiftCheckItk', reportPage: 'inshokuShiftCheck' },
     'inshoku-tokyo': { cta: 'tokyoDirectItk', reportPage: 'inshokuTokyo' },
     'inshoku-sv-career': { cta: 'svGuideItk', reportPage: 'inshokuSvCareer' },
     'inshoku-first-job': { cta: 'firstJobItk', reportPage: 'inshokuFirstJob' },
@@ -160,7 +161,7 @@
     if (a.getAttribute('href') !== href) a.setAttribute('href',href);
   }
   const measuredPlacements = new Set([
-    'homeItk', 'quizEarlyItk', 'quizResultItk', 'guideItk', 'tokyoGuideItk', 'tokyoDirectItk', 'svGuideItk', 'firstJobItk', 'guideFoods', 'svGuideFoods', 'firstJobFoods', 'earlyConsult', 'resultRegionFoods', 'resultConsult', 'stickyConsult',
+    'homeItk', 'quizEarlyItk', 'quizResultItk', 'guideItk', 'shiftCheckItk', 'tokyoGuideItk', 'tokyoDirectItk', 'svGuideItk', 'firstJobItk', 'guideFoods', 'svGuideFoods', 'firstJobFoods', 'earlyConsult', 'resultRegionFoods', 'resultConsult', 'stickyConsult',
     'articleTop', 'articleBottom', 'consultationOffer', 'quizResearchOffer', 'quizPrimaryMiidas', 'quizCompareMiidas',
   ]);
   const seenPlacements = new Set();
