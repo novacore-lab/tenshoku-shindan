@@ -20,6 +20,11 @@ main { padding-block: 1rem 2rem; }
 main section { padding-block: .75rem; border-bottom: 1px solid var(--line); }
 main section > p { margin: .55rem 0; }
 .question { padding: .75rem 1rem; border-left: .22rem solid var(--accent); background: #e8f2ef; }
+#annual-holidays { margin: 1rem 0 .4rem; font-size: 1.08rem; }
+.holiday-table { width: 100%; margin: .8rem 0; border-collapse: collapse; background: #fff; }
+.holiday-table caption { text-align: start; font-size: .875rem; }
+.holiday-table th, .holiday-table td { padding: .35rem .65rem; border: 1px solid var(--line); text-align: start; }
+.holiday-table thead { background: #e8f2ef; }
 .consult { margin-block: 1.75rem; padding: 1.25rem; border: 1px solid var(--line); border-radius: .75rem; background: #fff; }
 .consult h2, .tag { margin-top: 0; }
 .offers { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 1.25rem; }
