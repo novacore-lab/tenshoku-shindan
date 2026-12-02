@@ -127,6 +127,10 @@
     const placement = explicitPlacement(a);
     const fromRestaurantGuide = ref?.origin === location.origin && ref.pathname === ROOT + 'inshoku-working-hours.html';
     const fromTokyoGuide = ref?.origin === location.origin && ref.pathname === ROOT + 'inshoku-tokyo.html';
+    if (page === 'inshoku-shift-check' && placement === 'shiftCheckItk') {
+      if (fromRestaurantGuide) return 'shiftCheckHours';
+      if (fromTokyoGuide) return 'shiftCheckTokyo';
+    }
     if (page === 'inshoku-working-hours' && placement === 'guideItk' && fromTokyoGuide) return 'tokyoGuideItk';
     if (page === 'index' && placement === 'homeItk' && fromRestaurantGuide) return 'guideItk';
     if (placement) return clean(placement,'cta');
@@ -161,7 +165,7 @@
     if (a.getAttribute('href') !== href) a.setAttribute('href',href);
   }
   const measuredPlacements = new Set([
-    'homeItk', 'quizEarlyItk', 'quizResultItk', 'guideItk', 'shiftCheckItk', 'tokyoGuideItk', 'tokyoDirectItk', 'svGuideItk', 'firstJobItk', 'guideFoods', 'svGuideFoods', 'firstJobFoods', 'earlyConsult', 'resultRegionFoods', 'resultConsult', 'stickyConsult',
+    'homeItk', 'quizEarlyItk', 'quizResultItk', 'guideItk', 'shiftCheckItk', 'shiftCheckHours', 'shiftCheckTokyo', 'tokyoGuideItk', 'tokyoDirectItk', 'svGuideItk', 'firstJobItk', 'guideFoods', 'svGuideFoods', 'firstJobFoods', 'earlyConsult', 'resultRegionFoods', 'resultConsult', 'stickyConsult',
     'articleTop', 'articleBottom', 'consultationOffer', 'quizResearchOffer', 'quizPrimaryMiidas', 'quizCompareMiidas',
   ]);
   const seenPlacements = new Set();
