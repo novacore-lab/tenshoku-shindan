@@ -124,15 +124,20 @@
   function explicitPlacement(a) {
     return a.dataset.cta || a.closest('[data-a8-material]')?.dataset.cta;
   }
+  const consultationQuizPlacements = new Map([
+    ['daini.html', 'dainiConsultationOffer'],
+    ['hanbai.html', 'hanbaiConsultationOffer'],
+    ['sanjudai.html', 'sanjudaiConsultationOffer'],
+  ]);
   function ctaId(a) {
     const placement = explicitPlacement(a);
-    const fromEarlyCareerQuiz = sameSite(ref) && ref.pathname === ROOT + 'daini.html';
-    const fromRetailQuiz = sameSite(ref) && ref.pathname === ROOT + 'hanbai.html';
-    if (fromRetailQuiz && page === 'careerconsultation' && placement === 'consultationOffer') return 'hanbaiConsultationOffer';
-    if (fromEarlyCareerQuiz) {
-      if (page === 'careerconsultation' && placement === 'consultationOffer') return 'dainiConsultationOffer';
-      if (page === 'companyresearch' && placement === 'articleTop') return 'dainiResearchTop';
-      if (page === 'companyresearch' && placement === 'articleBottom') return 'dainiResearchBottom';
+    const previousPage = sameSite(ref) ? ref.pathname.slice(ROOT.length) : '';
+    if (page === 'careerconsultation' && placement === 'consultationOffer') {
+      return consultationQuizPlacements.get(previousPage) || placement;
+    }
+    if (page === 'companyresearch' && previousPage === 'daini.html') {
+      if (placement === 'articleTop') return 'dainiResearchTop';
+      if (placement === 'articleBottom') return 'dainiResearchBottom';
     }
     const fromRestaurantGuide = ref?.origin === location.origin && ref.pathname === ROOT + 'inshoku-working-hours.html';
     const fromTokyoGuide = ref?.origin === location.origin && ref.pathname === ROOT + 'inshoku-tokyo.html';
@@ -189,7 +194,7 @@
   }
   const measuredPlacements = new Set([
     'homeItk', 'quizEarlyItk', 'quizResultItk', 'guideItk', 'shiftCheckItk', 'shiftCheckHours', 'shiftCheckTokyo', 'tokyoGuideItk', 'tokyoDirectItk', 'svGuideItk', 'firstJobItk', 'guideFoods', 'quizGuideFoods', 'svGuideFoods', 'firstJobFoods', 'earlyConsult', 'resultRegionFoods', 'resultConsult', 'stickyConsult',
-    'articleTop', 'articleBottom', 'dainiResearchTop', 'dainiResearchBottom', 'consultationOffer', 'dainiConsultationOffer', 'hanbaiConsultationOffer', 'quizResearchOffer', 'quizPrimaryMiidas', 'quizCompareMiidas',
+    'articleTop', 'articleBottom', 'dainiResearchTop', 'dainiResearchBottom', 'consultationOffer', 'dainiConsultationOffer', 'hanbaiConsultationOffer', 'sanjudaiConsultationOffer', 'quizResearchOffer', 'quizPrimaryMiidas', 'quizCompareMiidas',
   ]);
   const seenPlacements = new Set();
   const observedLinks = new WeakSet();
