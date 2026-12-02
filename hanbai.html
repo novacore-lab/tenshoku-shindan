@@ -10,6 +10,7 @@
 <meta property="og:title" content="販売・接客からの転職 タイプ診断｜あなたに合う進め方">
 <meta property="og:description" content="3つの質問に答えるだけ。販売・接客のあなたに、進め方に合った転職サービスを無料で診断。土日休み・年収アップ・異業種への転職に。">
 <meta property="og:url" content="https://novacore-lab.github.io/tenshoku-shindan/hanbai.html">
+<link rel="canonical" href="https://novacore-lab.github.io/tenshoku-shindan/hanbai.html">
 <meta property="og:image" content="https://novacore-lab.github.io/tenshoku-shindan/ogp.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="販売・接客からの転職 タイプ診断｜あなたに合う進め方">
@@ -219,7 +220,7 @@ footer{background:var(--nk)}
   .sc-tag{flex:none;font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--acc-lift);border:1px solid color-mix(in srgb,var(--acc-lift) 55%,#fff);border-radius:6px;padding:5px 9px}
   .sc-btn{flex:1;min-height:52px;display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:800;font-size:15px;color:#fff;text-decoration:none;background:linear-gradient(180deg,var(--accent),var(--accent-dark));border-radius:12px;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 8px 18px -8px var(--glow)}
 </style>
-<script defer src="measurement.js"></script>
+<script defer src="measurement.js?v=20261203-13"></script>
 </head>
 <body>
 <div class="pr-bar">本ページはプロモーション（アフィリエイト広告）を含みます</div>
@@ -295,12 +296,16 @@ function adviceHTML(a){const items=[ADV_FOCUS[a[1]],ADV_STATE[a[2]]].filter(Bool
 function fullCard(key){const s=SERVICES[key];return '<div class="card"><div class="card-top"><div class="card-logo">'+s.logo+'</div><div class="card-tt"><b>'+s.name+'</b><span>'+s.tag+'</span></div></div><div class="card-body"><ul class="feat">'+s.feat.map(f=>'<li>'+f+'</li>').join('')+'</ul><a href="'+s.url+'" class="cta" target="_self">'+s.cta+'</a><p class="note">登録・相談・利用はすべて無料です</p></div></div>';}
 function miniCard(key){const s=SERVICES[key];const st='display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 15px;text-decoration:none;color:var(--ink);margin-bottom:10px';return '<a href="'+s.url+'" style="'+st+'"><span style="font-size:13.8px"><b>'+s.name+'</b><br><span style="color:var(--muted);font-size:12px">'+s.line+'</span></span><span style="color:var(--accent);font-weight:800;font-size:18px">→</span></a>';}
 function showResult(){document.getElementById('loading').classList.remove('show');const sel=answers[0];const s=SERVICES[sel]||SERVICES.ragent;const others=ORDER.filter(k=>k!==sel);const res=document.getElementById('result');
+ const transitionGuide = answers[1] === 'new' && answers[2] !== 'soon'
+   ? '<div class="strength"><span class="tag">接客経験を活かして仕事を変えたい方へ</span><p>お客様の要望を聞き取った場面を一つ思い出してみてください。営業の求人をどう比べるか、面談でその経験をどう伝えるかを確認できます。</p><p><a href="careerconsultation.html#customer-service" data-cta="hanbaiConsultationGuide">接客から営業へ。相談前に確認すること（PRを含む）</a></p></div>'
+   : '';
  res.innerHTML=
   '<div class="type-box"><div class="lead">あなたに合う進め方は</div><div class="type-name">'+s.type+'</div><div class="type-desc">お客様と向き合って磨いた対人力・提案力は、営業・カスタマーサクセス・事務など多くの仕事で通用します。進め方に合ったサービスから動きましょう。</div></div>'+
   '<div class="block-label">🧭 転職は「情報量」で決まる<span class="ln"></span></div>'+
   '<div class="strength"><span class="tag">接客で磨いた「対人力」</span><p>相手の様子を読み、その場で提案し、クレームにも対応してきた経験は、人と関わる多くの仕事で「即戦力」として評価されます。まずは自分に合う求人と市場価値を知ることから始めましょう。</p></div>'+
   '<div class="block-label">🧭 あなたへのアドバイス<span class="ln"></span></div>'+
   '<div class="advice">'+adviceHTML(answers)+'</div>'+
+  transitionGuide+
   '<div class="funnel-lead">まずは、あなたに合うこの1社から。</div>'+
   '<div class="funnel-sub">登録も相談もすべて無料。今の仕事を続けながら情報を集めるだけでも大丈夫です。</div>'+
   fullCard(sel)+

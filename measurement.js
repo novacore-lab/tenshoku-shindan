@@ -126,6 +126,8 @@
   function ctaId(a) {
     const placement = explicitPlacement(a);
     const fromEarlyCareerQuiz = sameSite(ref) && ref.pathname === ROOT + 'daini.html';
+    const fromRetailQuiz = sameSite(ref) && ref.pathname === ROOT + 'hanbai.html';
+    if (fromRetailQuiz && page === 'careerconsultation' && placement === 'consultationOffer') return 'hanbaiConsultationOffer';
     if (fromEarlyCareerQuiz) {
       if (page === 'careerconsultation' && placement === 'consultationOffer') return 'dainiConsultationOffer';
       if (page === 'companyresearch' && placement === 'articleTop') return 'dainiResearchTop';
@@ -172,7 +174,7 @@
   }
   const measuredPlacements = new Set([
     'homeItk', 'quizEarlyItk', 'quizResultItk', 'guideItk', 'shiftCheckItk', 'shiftCheckHours', 'shiftCheckTokyo', 'tokyoGuideItk', 'tokyoDirectItk', 'svGuideItk', 'firstJobItk', 'guideFoods', 'svGuideFoods', 'firstJobFoods', 'earlyConsult', 'resultRegionFoods', 'resultConsult', 'stickyConsult',
-    'articleTop', 'articleBottom', 'dainiResearchTop', 'dainiResearchBottom', 'consultationOffer', 'dainiConsultationOffer', 'quizResearchOffer', 'quizPrimaryMiidas', 'quizCompareMiidas',
+    'articleTop', 'articleBottom', 'dainiResearchTop', 'dainiResearchBottom', 'consultationOffer', 'dainiConsultationOffer', 'hanbaiConsultationOffer', 'quizResearchOffer', 'quizPrimaryMiidas', 'quizCompareMiidas',
   ]);
   const seenPlacements = new Set();
   const observedLinks = new WeakSet();
