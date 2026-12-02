@@ -26,7 +26,9 @@
   const medium = params.get('utm_medium');
   const campaign = params.get('utm_campaign') || '';
   const content = params.get('utm_content') || '';
-  if (page === 'companyresearch' && source === 'google' && medium === 'cpc' && /^test\d{4}(0[1-9]|1[0-2])$/.test(campaign)) {
+  const companyResearchPilot = page === 'companyresearch' && /^test\d{4}(0[1-9]|1[0-2])$/.test(campaign);
+  const restaurantGuidePilot = page === 'inshoku-working-hours' && /^itk\d{4}(0[1-9]|1[0-2])$/.test(campaign);
+  if (source === 'google' && medium === 'cpc' && (companyResearchPilot || restaurantGuidePilot)) {
     attribution = {source, medium, campaign, post:/^ad[1-9]\d{0,3}$/.test(content) ? content : 'none', time:now};
   } else if (['x','twitter','note'].includes(source)) {
     const normalizedSource = source === 'twitter' ? 'x' : source;
