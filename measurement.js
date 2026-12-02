@@ -15,6 +15,10 @@
   let ref = null;
   try { ref = new URL(document.referrer); } catch (_) {}
   const sameSite = url => url?.origin === location.origin && url.pathname.startsWith(ROOT);
+  const restaurantPaths = new Set(['', 'index.html', 'inshoku.html', 'inshoku-tokyo.html', 'inshoku-working-hours.html', 'inshoku-sv-career.html']);
+  const isRestaurantPath = url => sameSite(url) && restaurantPaths.has(url.pathname.slice(ROOT.length));
+  const isRestaurantCampaign = campaign => /^itk\d{4}(0[1-9]|1[0-2])$/.test(campaign);
+  const isPilotAd = content => /^ad[1-9]\d{0,3}$/.test(content);
   try {
     const old = JSON.parse(sessionStorage.getItem(KEY));
     if (old && now - old.time < 1800000 && (!ref || sameSite(ref))) attribution = old;
@@ -30,9 +34,10 @@
   const campaign = params.get('utm_campaign') || '';
   const content = params.get('utm_content') || '';
   const companyResearchPilot = page === 'companyresearch' && /^test\d{4}(0[1-9]|1[0-2])$/.test(campaign);
-  const restaurantGuidePilot = page === 'inshoku-working-hours' && /^itk\d{4}(0[1-9]|1[0-2])$/.test(campaign);
+  const restaurantGuidePilot = isRestaurantCampaign(campaign) && isRestaurantPath(location) &&
+    (page === 'inshoku-working-hours' || isRestaurantPath(ref));
   if (source === 'google' && medium === 'cpc' && (companyResearchPilot || restaurantGuidePilot)) {
-    attribution = {source, medium, campaign, post:/^ad[1-9]\d{0,3}$/.test(content) ? content : 'none', time:now};
+    attribution = {source, medium, campaign, post:isPilotAd(content) ? content : 'none', time:now};
   } else if (['x','twitter','note'].includes(source)) {
     const normalizedSource = source === 'twitter' ? 'x' : source;
     const regularXCampaign = normalizedSource === 'x' && /^daily\d{4}(0[1-9]|1[0-2])$/.test(campaign);
@@ -48,16 +53,18 @@
     utm_source:attribution.source, utm_medium:attribution.medium,
     utm_campaign:attribution.campaign, utm_content:attribution.post,
   };
-  const restaurantPaths = new Set(['', 'index.html', 'inshoku.html', 'inshoku-tokyo.html', 'inshoku-working-hours.html', 'inshoku-sv-career.html']);
-  const carryRestaurantPost = !disabled && restaurantPaths.has(location.pathname.slice(ROOT.length)) && location.pathname.startsWith(ROOT) &&
-    attribution.source === 'x' && attribution.medium === 'social' && /^(?:daily\d{4}(?:0[1-9]|1[0-2])|test\d{6})$/.test(attribution.campaign) && /^p\d{1,20}$/.test(attribution.post);
-  function carryPostToArticle(a) {
-    if (!carryRestaurantPost) return;
+  const restaurantSocialPost = attribution.source === 'x' && attribution.medium === 'social' &&
+    /^(?:daily\d{4}(?:0[1-9]|1[0-2])|test\d{6})$/.test(attribution.campaign) && /^p\d{1,20}$/.test(attribution.post);
+  const restaurantSearchAd = attribution.source === 'google' && attribution.medium === 'cpc' &&
+    isRestaurantCampaign(attribution.campaign) && isPilotAd(attribution.post);
+  const carryRestaurantAttribution = !disabled && isRestaurantPath(location) && (restaurantSocialPost || restaurantSearchAd);
+  function carryAttributionToArticle(a) {
+    if (!carryRestaurantAttribution) return;
     const href = a.getAttribute('href');
     if (!href) return;
     let url;
     try { url = new URL(href, location.href); } catch (_) { return; }
-    if (!sameSite(url) || url.pathname === location.pathname || !restaurantPaths.has(url.pathname.slice(ROOT.length))) return;
+    if (!isRestaurantPath(url) || url.pathname === location.pathname) return;
     const names = Object.keys(campaignParams);
     if (names.some(name => url.searchParams.has(name))) return;
     for (const name of names) url.searchParams.set(name, campaignParams[name]);
@@ -173,7 +180,7 @@
   },{threshold:.5}) : null;
   function scan() {
     document.querySelectorAll('a').forEach(a=>{
-      carryPostToArticle(a);
+      carryAttributionToArticle(a);
       decorate(a);
       if (!placementObserver || !measuredPlacements.has(explicitPlacement(a)) || observedLinks.has(a) || !affiliate(a)) return;
       observedLinks.add(a);
