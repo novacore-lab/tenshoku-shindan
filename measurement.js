@@ -23,14 +23,17 @@
   }
   // Only planned campaign tokens are accepted; never copy arbitrary URLs or quiz answers.
   const source = params.get('utm_source');
-  if (['x','twitter','note'].includes(source)) {
+  const medium = params.get('utm_medium');
+  const campaign = params.get('utm_campaign') || '';
+  const content = params.get('utm_content') || '';
+  if (page === 'companyresearch' && source === 'google' && medium === 'cpc' && /^test\d{4}(0[1-9]|1[0-2])$/.test(campaign)) {
+    attribution = {source, medium, campaign, post:/^ad[1-9]\d{0,3}$/.test(content) ? content : 'none', time:now};
+  } else if (['x','twitter','note'].includes(source)) {
     const normalizedSource = source === 'twitter' ? 'x' : source;
-    const campaign = params.get('utm_campaign') || '';
-    const content = params.get('utm_content') || '';
     const regularXCampaign = normalizedSource === 'x' && /^daily\d{4}(0[1-9]|1[0-2])$/.test(campaign);
     const post = normalizedSource === 'x' && /^\d{1,20}$/.test(content) ? 'p' + content : content;
     attribution = {source:normalizedSource,
-      medium:['social','paidSocial'].includes(params.get('utm_medium')) ? params.get('utm_medium') : 'social',
+      medium:['social','paidSocial'].includes(medium) ? medium : 'social',
       campaign:/^test\d{6}$/.test(campaign) || regularXCampaign ? campaign : 'none',
       post:/^(p\d{1,20}|profile|pinned)$/.test(post) ? post : 'none',time:now};
   }
@@ -44,7 +47,7 @@
   window.gtag = gtag;
   if (live && !disabled) {
     const safeUrl = new URL(location.origin + location.pathname);
-    if (attribution.source === 'x' || attribution.source === 'note') {
+    if (['x','note','google'].includes(attribution.source)) {
       safeUrl.searchParams.set('utm_source', attribution.source);
       safeUrl.searchParams.set('utm_medium', attribution.medium);
       safeUrl.searchParams.set('utm_campaign', attribution.campaign);
