@@ -296,8 +296,11 @@ function adviceHTML(a){const items=[ADV_FOCUS[a[1]],ADV_STATE[a[2]]].filter(Bool
 function fullCard(key){const s=SERVICES[key];return '<div class="card"><div class="card-top"><div class="card-logo">'+s.logo+'</div><div class="card-tt"><b>'+s.name+'</b><span>'+s.tag+'</span></div></div><div class="card-body"><ul class="feat">'+s.feat.map(f=>'<li>'+f+'</li>').join('')+'</ul><a href="'+s.url+'" class="cta" target="_self">'+s.cta+'</a><p class="note">登録・相談・利用はすべて無料です</p></div></div>';}
 function miniCard(key){const s=SERVICES[key];const st='display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 15px;text-decoration:none;color:var(--ink);margin-bottom:10px';return '<a href="'+s.url+'" style="'+st+'"><span style="font-size:13.8px"><b>'+s.name+'</b><br><span style="color:var(--muted);font-size:12px">'+s.line+'</span></span><span style="color:var(--accent);font-weight:800;font-size:18px">→</span></a>';}
 function showResult(){document.getElementById('loading').classList.remove('show');const sel=answers[0];const s=SERVICES[sel]||SERVICES.ragent;const others=ORDER.filter(k=>k!==sel);const res=document.getElementById('result');
+ const consultationGuide = answers[2] === 'undecided'
+   ? '<p>20〜34歳で、次の仕事を一人で絞りきれない方は、接客経験を活かせる仕事を無料で相談できます。</p><p><a href="careerconsultation.html#karinavi" data-cta="hanbaiConsultationGuide">キャリナビの無料相談の予約手順を見る（PR）</a></p>'
+   : '<p>まずは営業や問い合わせ対応の仕事を比べ、今の経験をどう活かせるか考えてみてください。</p><p><a href="careerconsultation.html#customer-service" data-cta="hanbaiConsultationGuide">接客経験を活かせる仕事の比べ方（PRを含む）</a></p>';
  const transitionGuide = answers[1] === 'new' && answers[2] !== 'soon'
-   ? '<div class="strength"><span class="tag">接客経験を活かして仕事を変えたい方へ</span><p>お客様の要望を聞き取った場面を一つ思い出してみてください。営業の求人をどう比べるか、面談でその経験をどう伝えるかを確認できます。</p><p><a href="careerconsultation.html#customer-service" data-cta="hanbaiConsultationGuide">接客から営業へ。相談前に確認すること（PRを含む）</a></p></div>'
+   ? '<div class="strength"><span class="tag">接客経験を活かして仕事を変えたい方へ</span>' + consultationGuide + '</div>'
    : '';
  res.innerHTML=
   '<div class="type-box"><div class="lead">あなたに合う進め方は</div><div class="type-name">'+s.type+'</div><div class="type-desc">お客様と向き合って磨いた対人力・提案力は、営業・カスタマーサクセス・事務など多くの仕事で通用します。進め方に合ったサービスから動きましょう。</div></div>'+
