@@ -4,16 +4,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, follow">
-  <meta name="description" content="飲食店の求人票を見ながら、シフトの終了時刻、片づけ、通勤時間から帰宅時刻を試算。面接で聞ける確認例も掲載しています。">
-  <title>飲食の転職で何時に帰れるか試算する｜転職タイプ診断</title>
+  <meta name="description" content="飲食店の求人票を見ながら、シフトの終了時刻、片づけ、通勤時間から帰宅時刻と終電までの余裕を試算。面接で聞ける確認例も掲載しています。">
+  <title>飲食の転職で帰宅時刻と終電を試算する｜転職タイプ診断</title>
   <link rel="canonical" href="https://novacore-lab.github.io/tenshoku-shindan/inshoku-shift-check.html">
   <link rel="stylesheet" href="guide.css?v=20261202-2">
   <script defer src="measurement.js?v=20261203-10"></script>
   <style>
     .shift-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: .75rem; }
     .shift-fields label { display: grid; gap: .25rem; font-weight: 600; }
-    .shift-fields input { width: 100%; min-height: 44px; padding: .35rem .5rem; border: 1px solid #829a92; border-radius: .35rem; font: inherit; color: var(--ink); }
-    .shift-fields input:focus-visible, form button:focus-visible { outline: 3px solid #cb7c20; outline-offset: 4px; }
+    .shift-fields :is(input, select) { width: 100%; min-height: 44px; padding: .35rem .5rem; border: 1px solid #829a92; border-radius: .35rem; font: inherit; color: var(--ink); }
+    .shift-fields :is(input, select):focus-visible, form button:focus-visible { outline: 3px solid #cb7c20; outline-offset: 4px; }
+    .shift-train { min-width: 0; margin: 1rem 0; padding: .75rem; border: 1px solid #829a92; border-radius: .4rem; }
+    .shift-train legend { padding-inline: .35rem; font-weight: 700; }
+    .shift-train p { margin-top: 0; }
     form button { min-height: 44px; border: 0; font: inherit; cursor: pointer; }
     form button:disabled { background: #64716b; cursor: default; }
     .shift-help { font-size: .9rem; }
@@ -23,8 +26,8 @@
 <body>
   <header class="hero">
     <div class="wrap">
-      <h1>飲食の求人票から帰宅時刻を試算する</h1>
-      <p>シフトが終わってから、片づけや着替えに何分かかるか。家までの時間も入れて、勤務先を比べるときの目安を出せます。</p>
+      <h1>飲食の求人票から帰宅時刻と終電を試算する</h1>
+      <p>シフトの後に片づけや着替えにかかる時間も入れて、帰宅時刻を比べられます。終電で帰りたい方は、ホームに着いてから発車まで何分あるかも試算できます。</p>
     </div>
   </header>
   <main class="wrap">
@@ -38,6 +41,19 @@
           <label>片づけ・着替えの追加時間（分）<input id="shift-extra" type="number" min="0" step="1" value="30" required></label>
           <label>職場から自宅まで（分）<input id="shift-commute" type="number" min="0" step="1" value="35" required></label>
         </div>
+        <fieldset class="shift-train" id="last-train" aria-describedby="train-help">
+          <legend>終電までの余裕も試算する（任意）</legend>
+          <p class="shift-help" id="train-help">乗りたい電車の発車時刻と、お店を出てホームに着くまでの時間を入れます。終電の日付は、上に入力したシフト終了日を基準に選びます。</p>
+          <div class="shift-fields">
+            <label>お店の出口からホームまで（分）<input id="shift-platform" type="number" min="0" step="1"></label>
+            <label>終電の発車時刻<input id="shift-train-time" type="time" step="60"></label>
+            <label>終電が発車する日<select id="shift-train-day">
+              <option value="0">シフト終了と同じ日</option>
+              <option value="1">シフト終了の翌日</option>
+              <option value="-1">シフト終了の前日</option>
+            </select></label>
+          </div>
+        </fieldset>
         <p><button type="submit" class="button" disabled>帰宅時刻を試算する</button></p>
         <p id="shift-result" class="shift-result" role="status" aria-atomic="true"></p>
       </form>
@@ -60,7 +76,8 @@
         <li>「金曜・土曜の遅番は、普段より何分くらい後ろにずれますか？」</li>
         <li>「遅番の翌日に早番になることはありますか？」</li>
       </ul>
-      <p>終電が気になるなら、自宅までの代わりに駅までの分数を入れ、出発時刻と照らし合わせてください。入社前には面接で聞いた勤務時間、休憩、休日を書面で確認します。 <a href="https://www.hellowork.mhlw.go.jp/enterprise/ent_inputmethod03.html">ハローワークの求人情報の入力例</a></p>
+      <p>「終電考慮」とある求人でも、金曜や繁忙日に誰が締め作業を引き継ぐかを聞いておきましょう。試算には乗り換えや遅延を含めていません。実際に使う曜日の時刻表と、乗り換え先の終電も確認してください。</p>
+      <p>入社前には面接で聞いた勤務時間、休憩、休日を書面で確認します。 <a href="https://www.hellowork.mhlw.go.jp/enterprise/ent_inputmethod03.html">ハローワークの求人情報の入力例</a></p>
     </section>
   </main>
   <footer class="wrap"><p>運営：転職のススメ／転職タイプ診断 · <a href="privacy.html">アクセス解析・広告について</a></p></footer>
@@ -70,7 +87,15 @@
       const end = document.getElementById('shift-end');
       const extra = document.getElementById('shift-extra');
       const commute = document.getElementById('shift-commute');
+      const platform = document.getElementById('shift-platform');
+      const train = document.getElementById('shift-train-time');
+      const trainDay = document.getElementById('shift-train-day');
       const result = document.getElementById('shift-result');
+
+      function minutes(value) {
+        const [hour, minute] = value.split(':').map(Number);
+        return hour * 60 + minute;
+      }
 
       function clock(total) {
         const day = Math.floor(total / 1440);
@@ -83,14 +108,26 @@
       form.addEventListener('input', () => { result.textContent = ''; });
       form.addEventListener('submit', event => {
         event.preventDefault();
-        const [hour, minute] = end.value.split(':').map(Number);
-        const departure = hour * 60 + minute + extra.valueAsNumber;
+        const departure = minutes(end.value) + extra.valueAsNumber;
         const arrival = departure + commute.valueAsNumber;
         if (!form.checkValidity() || !Number.isSafeInteger(departure) || !Number.isSafeInteger(arrival)) {
           result.textContent = '終了時刻と、追加・通勤時間を確認してください。';
           return;
         }
-        result.textContent = `お店を出る目安は${clock(departure)}、到着の目安は${clock(arrival)}です。`;
+        const home = `お店を出る目安は${clock(departure)}、到着の目安は${clock(arrival)}です。`;
+        const comparingTrain = Boolean(platform.value || train.value);
+        if (!comparingTrain) {
+          result.textContent = home;
+        } else {
+          const stationArrival = departure + platform.valueAsNumber;
+          const margin = minutes(train.value) + 1440 * Number(trainDay.value) - stationArrival;
+          if (!platform.value || !train.value || !Number.isSafeInteger(stationArrival) || !Number.isSafeInteger(margin)) {
+            result.textContent = `${home} 終電との比較には、ホームまでの分数と発車時刻を両方入れてください。`;
+            return;
+          }
+          const trainResult = margin > 0 ? `終電まで${margin}分あります。` : margin === 0 ? '終電と同時刻で、乗車の余裕はありません。' : `終電の発車より${-margin}分遅い見込みです。`;
+          result.textContent = `${home} ホームに着く目安は${clock(stationArrival)}。${trainResult}`;
+        }
         document.dispatchEvent(new Event('shift-calculated'));
       });
       form.querySelector('button').disabled = false;
