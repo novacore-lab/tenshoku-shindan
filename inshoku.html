@@ -245,7 +245,7 @@ footer{background:var(--nk)}
   <div class="emoji">🍴</div>
   <span class="badge">かんたん4問・無料診断</span>
   <h1>飲食で培ったあなたの<span class="big">“強み”診断</span></h1>
-  <p>4つの質問に答えるだけ。あなたが飲食で身につけた武器を言語化し、転職を成功させる具体的なアドバイスまでお届けします。</p>
+  <p>4つの質問で、得意なことと、求人や面接で次に確認することを整理できます。初めて飲食の正社員を目指す方にも使えます。</p>
 </div></header>
 <main class="wrap" id="start-consult">
   <aside class="front-consult" id="front-consult" aria-label="飲食の転職相談">
@@ -282,19 +282,20 @@ const QUESTIONS=[
    {ic:'⏰',label:'休みや労働時間を改善したい',v:'time'},
    {ic:'🧭',label:'将来が不安。長く働ける道に進みたい',v:'future'},
    {ic:'😣',label:'人間関係・職場の雰囲気を変えたい',v:'human'}]},
- {step:'Q2',text:'あなたが現場でいちばん力を発揮できるのは？',opts:[
+ {step:'Q2',text:'仕事で、どんな場面なら力を発揮しやすいですか？',opts:[
    {ic:'🤝',label:'お客様と接する・場を和ませる',v:'people'},
    {ic:'📋',label:'仕込みや管理を正確に・丁寧にこなす',v:'process'},
    {ic:'👑',label:'スタッフをまとめ、現場を回す',v:'lead'},
    {ic:'💡',label:'メニューや販促を工夫する',v:'create'}]},
  {step:'Q3',text:'転職の方向性は、どちらに近い？',opts:[
-   {ic:'🍽️',label:'飲食の中で、もっと良い職場へ',v:'in'},
-   {ic:'🚀',label:'飲食以外の異業種に挑戦したい',v:'out'},
+   {ic:'🍽️',label:'飲食の仕事を探したい',v:'in'},
+   {ic:'🚀',label:'飲食以外の仕事を探したい',v:'out'},
    {ic:'🤔',label:'まだ決めていない／相談して決めたい',v:'undecided'}]},
- {step:'Q4',text:'飲食での経験年数は？',opts:[
-   {ic:'🌱',label:'3年未満',v:'jr'},
-   {ic:'💪',label:'3〜7年',v:'mid'},
-   {ic:'👑',label:'7年以上・店長/マネージャー経験あり',v:'sr'}]}
+ {step:'Q4',text:'飲食での経験に近いものは？',opts:[
+   {ic:'🌱',label:'飲食の正社員経験なし（未経験・アルバイトなど）',v:'first'},
+   {ic:'🍽️',label:'正社員で3年未満',v:'jr'},
+   {ic:'💪',label:'正社員で3年以上7年未満',v:'mid'},
+   {ic:'👑',label:'正社員で7年以上、または店長・マネージャー経験あり',v:'sr'}]}
 ];
 
 const STRENGTH={
@@ -310,7 +311,7 @@ const STRENGTH={
 
 // アドバイス（回答ごとに出し分け）
 const ADV_MOTIVE={
- pay:{ic:'💰',t:'年収を上げたいなら「数字」で語る',s:'「売上を前年比◯％アップ」「客単価を◯円改善」など、成果を数字で書くだけで評価が一段上がります。今のうちにメモしておきましょう。'},
+ pay:{ic:'💰',t:'希望の給与と、任されてきた仕事を整理する',s:'希望する給与とその理由を整理しましょう。経験を説明するときは、担当件数や忙しい時間帯の動き方など、実際に話せる例を用意しておくと伝わりやすくなります。'},
  time:{ic:'⏰',t:'働き方は「譲れない条件」を先に決める',s:'土日休み・残業◯時間以内など、ゆずれない条件を最初にハッキリさせると、入ってから後悔しない転職ができます。'},
  future:{ic:'🧭',t:'まずは自分の「市場価値」を知る',s:'あなたの経験がどんな職種で求められているかを知るだけでも、進む道がぐっと見えてきます。早めの情報収集が安心につながります。'},
  human:{ic:'🤝',t:'職場の「中の雰囲気」を事前に確かめる',s:'「入ってみたら違った」を防ぐには、内部事情に詳しいプロ経由で職場の実態を聞いておくのが安全です。'}
@@ -323,7 +324,8 @@ const ADV_DIR={
 const ADV_EXP={
  sr:{ic:'👑',t:'店長・マネジメント経験は最大の武器',s:'7年以上・管理職の経験は、どの業界でも「人とお金を動かせる人」として高く評価されます。自信を持って前面に出しましょう。'},
  mid:{ic:'💪',t:'今が動きやすいベストタイミング',s:'3〜7年は即戦力ゾーン。第二新卒より経験があり、ベテランより柔軟、と両方の良さを持てる貴重な時期です。'},
- jr:{ic:'🌱',t:'若さとポテンシャルは立派な強み',s:'経験が浅くても、未経験歓迎の求人はたくさんあります。早く動くほど選べる道が広がります。'}
+ jr:{ic:'🌱',t:'任されてきた仕事を一つ具体的に伝える',s:'接客・調理・仕込みなど、何をどの時間帯に担当したかを整理すると、経験の浅い段階でも応募先へ説明しやすくなります。'},
+ first:{ic:'🌱',t:'初めての仕事は教わり方を確認する',s:'研修の有無に加え、最初の1週間に任される仕事、教えてくれる人、試用期間中の条件を聞いてみましょう。'}
 };
 
 let current=0;const answers=[];
@@ -347,6 +349,9 @@ function cardHTML(key){const s=SERVICES[key];return '<div class="card"><div clas
 function nextRestaurantGuide(answers) {
   const [priority, strength, direction, experience] = answers;
   if (direction === 'out') return '';
+  if (experience === 'first') {
+    return '<p class="restaurant-guide"><a href="inshoku-first-job.html#training" data-cta="resultFirstJobGuide">初めて飲食の正社員を探すときの面接質問を見る</a></p>';
+  }
   if (priority === 'time' || priority === 'pay') {
     return '<p class="restaurant-guide"><a href="inshoku-working-hours.html" data-cta="resultHoursGuide">次の職場の休み・退勤時間・月給を比べる</a></p>';
   }
@@ -368,21 +373,25 @@ function showRegionalConsultation(result) {
   slot.replaceWith(panel);
 }
 function showResult(){document.getElementById('loading').classList.remove('show');const st=STRENGTH[answers[1]]||STRENGTH.people;const dir=answers[2];const res=document.getElementById('result');
+ const first=answers[3]==='first';
+ const intro=first?'選んだ得意なことを、応募先でどんな仕事に活かせるか考えてみましょう。':'飲食での経験から得た強みを、応募先でどんな仕事に活かせるか考えてみましょう。';
+ const strengthTag=first&&answers[1]==='lead'?'チームをまとめる力':st.tag;
+ const strengthText=first?'これまでの仕事や学校生活で、この力を使った場面を一つ思い出してください。面接では、何が起きて自分がどう動いたかを伝えると、得意なことが伝わりやすくなります。':st.text;
  let lead,sub,cards;
  if(dir==='in'){lead='強みが言語化できた“今”が、いちばん動きやすいタイミングです。';sub='飲食を知り尽くしたプロが、あなたの強みを活かせる職場探しを無料でサポートします。';cards=cardHTML('foods');}
- else if(dir==='out'){lead='異業種への第一歩は「自分がどの業界で求められるか」を知ることから。';sub='無料の適職診断で、飲食で培った力が活きる“意外な道”が見えてきます。';cards=cardHTML('miidas');}
+ else if(dir==='out'){lead='異業種への第一歩は「自分がどの業界で求められるか」を知ることから。';sub='無料の適職診断で、得意なことを活かせる職種を考えてみましょう。';cards=cardHTML('miidas');}
  else{lead='残る道も、出る道も。両方を見比べてから決めましょう。';sub='飲食でのキャリアアップと、異業種への適職診断。どちらも無料で試せます。';cards=cardHTML('foods')+'<div class="funnel-sub" style="margin:24px 0 12px;font-weight:700">▼ 異業種も視野に入れるなら</div>'+cardHTML('miidas');}
  res.innerHTML=
-  '<div class="type-box"><div class="lead">あなたの強みタイプは</div><div class="type-name">'+st.type+'</div><div class="type-desc">飲食でのあなたの経験は、決して「飲食でしか通用しないもの」ではありません。下のあなたの強みと、次の一手のアドバイスを読んでみてください。</div></div>'+
+  '<div class="type-box"><div class="lead">あなたの強みタイプは</div><div class="type-name">'+st.type+'</div><div class="type-desc">'+intro+'</div></div>'+
   '<div class="block-label">💪 あなたの“武器”はこれ<span class="ln"></span></div>'+
-  '<div class="strength"><span class="tag">'+st.tag+'</span><p>'+st.text+'</p></div>'+
+  '<div class="strength"><span class="tag">'+strengthTag+'</span><p>'+strengthText+'</p></div>'+
   '<div class="block-label">🧭 あなたへのアドバイス<span class="ln"></span></div>'+
   '<div class="advice">'+adviceHTML(answers)+'</div>'+
   '<div class="funnel-lead">'+lead+'</div>'+
   '<div class="funnel-sub">'+sub+'</div>'+
   (dir==='out'?'':'<div data-region-consult></div>')+
-  cards+
   nextRestaurantGuide(answers)+
+  cards+
   '<div style="font-weight:800;font-size:16px;margin:30px 0 5px">🗂️ どの業界でも“定番”の総合サービス</div>'+'<div style="font-size:12.5px;color:var(--muted);margin-bottom:14px">求人の多くは一般に公開されていません。登録しておくほど、出会える選択肢が増えます（すべて無料）。</div>'+'<a href="https://t.afi-b.com/visit.php?a=r6873w-6276811K&p=3919027v" style="display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 15px;text-decoration:none;color:var(--ink);margin-bottom:10px"><span style="font-size:13.8px"><b>リクナビNEXT</b><br><span style="color:var(--muted);font-size:12px">求人数トップクラス。まず登録して市場を把握</span></span><span style="color:var(--accent);font-weight:800;font-size:18px">→</span></a>'+'<a href="https://t.afi-b.com/visit.php?a=968723-W528197J&p=3919027v" style="display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 15px;text-decoration:none;color:var(--ink);margin-bottom:10px"><span style="font-size:13.8px"><b>リクルートエージェント</b><br><span style="color:var(--muted);font-size:12px">非公開25万件以上＋公開約75万件。選考・交渉も代行</span></span><span style="color:var(--accent);font-weight:800;font-size:18px">→</span></a>'+'<a href="https://t.afi-b.com/visit.php?a=u9385W-K317675N&p=3919027v" style="display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 15px;text-decoration:none;color:var(--ink);margin-bottom:10px"><span style="font-size:13.8px"><b>リクルートダイレクトスカウト</b><br><span style="color:var(--muted);font-size:12px">登録して待つだけ。企業から直接スカウトが届く</span></span><span style="color:var(--accent);font-weight:800;font-size:18px">→</span></a>'+'<a href="https://t.afi-b.com/visit.php?a=X14973i-e488671W&p=3919027v" style="display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 15px;text-decoration:none;color:var(--ink);margin-bottom:10px"><span style="font-size:13.8px"><b>転職AGENT Navi</b><br><span style="color:var(--muted);font-size:12px">10万件以上の求人・300人超から相性の良い担当を紹介</span></span><span style="color:var(--accent);font-weight:800;font-size:18px">→</span></a>'+'<div style="text-align:center;font-weight:700;font-size:13.5px;color:var(--muted);margin:26px 0 12px">▼ あわせて使いたい｜応募前の企業リサーチ・選考対策に</div>'+'<div class="card"><div class="card-top"><div class="card-logo">💼</div><div class="card-tt"><b>ワンキャリア転職</b><span>企業の年収・口コミ・選考対策がわかる転職サイト</span></div></div><div class="card-body"><ul class="feat"><li>気になる企業の「リアルな年収・社員クチコミ」を無料でチェックできる</li><li>実際の「選考体験談」で面接・選考の対策ができる</li><li>その企業への／からのキャリアパスがわかる</li><li>応募前の企業研究にぴったり。登録は無料</li></ul><a href="https://px.a8.net/svt/ejp?a8mat=4B650G+75SV4A+5O7E+BY642" class="cta">無料で企業のクチコミ・年収を見る →</a><p class="note">登録・利用はすべて無料です</p></div></div>'+'<button class="restart" onclick="restart()">↺ もう一度診断する</button>';
  showRegionalConsultation(res);
  res.classList.add('show');window.scrollTo({top:0,behavior:'smooth'});}
