@@ -69,6 +69,11 @@
     else document.dispatchEvent(new CustomEvent('measurement-preview',{detail:{name,data}}));
   }
   const programMap = {'5O7E':'onecareer','3AW0':'miidas'};
+  const itkPlacement = {
+    index: { cta: 'homeItk', reportPage: 'index' },
+    'inshoku-working-hours': { cta: 'guideItk', reportPage: 'inshokuWorkingHours' },
+    'inshoku-sv-career': { cta: 'svGuideItk', reportPage: 'inshokuSvCareer' },
+  }[page];
   function affiliate(a) {
     try {
       const u = new URL(a.getAttribute('href'),location.href);
@@ -102,17 +107,13 @@
     const info = affiliate(a);
     if (!info) return;
     const issuedMaterial = info.network === 'a8' && a.closest('[data-a8-material]');
-    const placement = explicitPlacement(a);
-    const trackItk = issuedMaterial && info.program === 'itk' && (
-      (page === 'index' && placement === 'homeItk') ||
-      (page === 'inshoku-working-hours' && placement === 'guideItk')
-    );
+    const trackItk = issuedMaterial && info.program === 'itk' && itkPlacement && itkPlacement.cta === explicitPlacement(a);
     if (issuedMaterial && !trackItk) return;
     if (!issuedMaterial) a.rel = Array.from(new Set((a.rel || '').split(/\s+/).filter(Boolean).concat(['sponsored','nofollow']))).join(' ');
     if (info.network !== 'a8' || disabled) return;
     // Preserve the issued a8mat bytes (including literal '+'); append only A8's documented id1-id5.
     let href = a.getAttribute('href');
-    const a8Page = page === 'inshoku-working-hours' ? 'inshokuWorkingHours' : clean(page,'page');
+    const a8Page = trackItk ? itkPlacement.reportPage : clean(page,'page');
     const values = [attribution.source, attribution.post, a8Page, ctaId(a), attribution.campaign];
     values.forEach((v,i)=>{
       const key = 'id'+(i+1);
@@ -125,7 +126,7 @@
     if (a.getAttribute('href') !== href) a.setAttribute('href',href);
   }
   const measuredPlacements = new Set([
-    'homeItk', 'guideItk', 'earlyConsult', 'resultConsult', 'stickyConsult',
+    'homeItk', 'guideItk', 'svGuideItk', 'earlyConsult', 'resultConsult', 'stickyConsult',
     'articleTop', 'articleBottom', 'consultationOffer', 'quizResearchOffer', 'quizPrimaryMiidas', 'quizCompareMiidas',
   ]);
   const seenPlacements = new Set();
