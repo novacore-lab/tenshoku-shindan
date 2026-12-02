@@ -109,7 +109,10 @@
     });
     if (a.getAttribute('href') !== href) a.setAttribute('href',href);
   }
-  const measuredPlacements = new Set(['homeItk','earlyConsult','resultConsult','stickyConsult']);
+  const measuredPlacements = new Set([
+    'homeItk', 'earlyConsult', 'resultConsult', 'stickyConsult',
+    'articleTop', 'articleBottom', 'consultationOffer',
+  ]);
   const seenPlacements = new Set();
   const observedLinks = new WeakSet();
   function recordPlacement(a, info) {
