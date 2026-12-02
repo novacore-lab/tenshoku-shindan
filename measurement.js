@@ -74,6 +74,7 @@
   const itkPlacement = {
     index: { cta: 'homeItk', reportPage: 'index' },
     'inshoku-working-hours': { cta: 'guideItk', reportPage: 'inshokuWorkingHours' },
+    'inshoku-tokyo': { cta: 'tokyoDirectItk', reportPage: 'inshokuTokyo' },
     'inshoku-sv-career': { cta: 'svGuideItk', reportPage: 'inshokuSvCareer' },
   }[page];
   const foodsConsultationPages = new Set(['inshoku', 'inshoku-working-hours', 'inshoku-sv-career']);
@@ -131,7 +132,7 @@
     if (a.getAttribute('href') !== href) a.setAttribute('href',href);
   }
   const measuredPlacements = new Set([
-    'homeItk', 'guideItk', 'tokyoGuideItk', 'svGuideItk', 'guideFoods', 'svGuideFoods', 'earlyConsult', 'resultConsult', 'stickyConsult',
+    'homeItk', 'guideItk', 'tokyoGuideItk', 'tokyoDirectItk', 'svGuideItk', 'guideFoods', 'svGuideFoods', 'earlyConsult', 'resultConsult', 'stickyConsult',
     'articleTop', 'articleBottom', 'consultationOffer', 'quizResearchOffer', 'quizPrimaryMiidas', 'quizCompareMiidas',
   ]);
   const seenPlacements = new Set();
