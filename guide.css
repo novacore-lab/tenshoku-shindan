@@ -22,6 +22,11 @@ main section > p { margin: .55rem 0; }
 .question { padding: .75rem 1rem; border-left: .22rem solid var(--accent); background: #e8f2ef; }
 .consult { margin-block: 1.75rem; padding: 1.25rem; border: 1px solid var(--line); border-radius: .75rem; background: #fff; }
 .consult h2, .tag { margin-top: 0; }
+.offers { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 1.25rem; }
+.offers > div { display: flex; flex-direction: column; align-items: flex-start; padding: .85rem; background: var(--paper); }
+.offers h3 { margin: 0; font-size: 1.05rem; }
+.offers p { margin: .4rem 0 1rem; }
+.offers .button { margin-top: auto; }
 .tag { font-size: .875rem; font-weight: 700; }
 .button { display: inline-block; padding: .65rem 1rem; border-radius: .45rem; background: var(--accent); color: #fff; font-weight: 700; }
 footer { padding-bottom: 1.25rem; font-size: .875rem; }
