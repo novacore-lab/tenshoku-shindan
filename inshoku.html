@@ -227,6 +227,9 @@ footer{background:var(--nk)}
   .front-consult-links p{margin:0 0 4px;font-size:13px;color:var(--muted)}
   .front-consult a{display:block;padding:8px 12px;border:1px solid var(--accent-dark);border-radius:8px;color:var(--accent-dark);font-size:14px;font-weight:800;text-align:center;text-decoration:none}
   .front-consult a:focus-visible{outline:3px solid var(--accent-dark);outline-offset:3px}
+  .result:focus-visible{outline:3px solid var(--accent-dark);outline-offset:4px}
+  .related-services{margin-top:18px;padding:6px 14px 12px;border:1px solid var(--line);border-radius:10px;background:#fff}
+  .related-services summary{padding:12px 0;color:var(--ink);font-size:14px;font-weight:700;cursor:pointer}
   @media(max-width:480px){.front-consult-links{grid-template-columns:1fr}}
   .jump-service{display:block;margin:14px auto 2px;background:none;border:none;color:var(--accent-dark);font-weight:800;font-size:14px;cursor:pointer;font-family:inherit;text-decoration:underline;text-underline-offset:3px}
   .restaurant-guide{margin-top:18px;padding:14px 16px;background:var(--accent-soft);border-radius:12px;font-size:14px}
@@ -249,14 +252,14 @@ footer{background:var(--nk)}
 </div></header>
 <main class="wrap" id="start-consult">
   <aside class="front-consult" id="front-consult" aria-label="飲食の転職相談">
-    <small>【PR】飲食の転職相談</small><strong>働きたい地域から、無料の相談先を選ぶ</strong>
+    <small>【PR】飲食の転職相談</small><strong>お住まいと希望勤務地から、無料の相談先を選ぶ</strong>
     <div class="front-consult-links">
       <div data-a8-material data-program="itk" data-cta="quizEarlyItk">
-        <p>東京・神奈川・千葉・埼玉で探す方</p>
+        <p>東京・神奈川・千葉・埼玉にお住まいで、この4都県で探す方</p>
         <a href="https://px.a8.net/svt/ejp?a8mat=4B684F+94NG3U+3JBM+64C3M" rel="nofollow">itkの転職支援サービスはこちら</a> <img border="0" width="1" height="1" src="https://www15.a8.net/0.gif?a8mat=4B684F+94NG3U+3JBM+64C3M" alt="">
       </div>
       <div>
-        <p>北海道・関西・九州なども含めて探す方</p>
+        <p>この4都県の外にお住まいの方、北海道・関西・九州なども含めて探す方</p>
         <a id="front-consult-link" data-program="foodslabo" data-cta="earlyConsult" href="https://www.rentracks.jp/adx/r.html?idx=0.57954.382823.3623.5462&amp;dna=77604" rel="sponsored nofollow">フーズラボの無料相談を見る</a>
         <p><a href="inshoku-working-hours.html#foodslabo-consult" data-cta="quizFoodsProcess">申込みの手順を確認する</a></p>
       </div>
@@ -265,7 +268,7 @@ footer{background:var(--nk)}
   <div class="progress" id="progress"></div>
   <div id="quiz"></div>
   <div class="loading" id="loading"><div class="spinner"></div><p style="font-weight:700">あなたの強みと“次の一手”を診断中…</p></div>
-  <div class="result" id="result"></div>
+  <div class="result" id="result" role="region" aria-label="診断結果" tabindex="-1"></div>
   <aside class="restaurant-guide" aria-label="飲食の求人を読むときに">
     <p><a href="inshoku-working-hours.html" data-cta="quizHoursReference">飲食の求人票で退勤時間・休み・月給を比べる</a></p>
     <p><a href="inshoku-sv-career.html" data-cta="quizSvReference">店長からSV・本部職へ進むときの求人の見方</a></p>
@@ -334,19 +337,16 @@ const progress=document.getElementById('progress'),quiz=document.getElementById(
 function renderProgress(){progress.innerHTML='';QUESTIONS.forEach((_,i)=>{const d=document.createElement('div');d.className='dot'+(i<current?' done':i===current?' active':'');progress.appendChild(d);});}
 function renderQuestion(scroll=true){document.getElementById('front-consult').hidden=current!==0;renderProgress();const q=QUESTIONS[current];quiz.innerHTML='';const card=document.createElement('div');card.className='q-card';card.innerHTML='<div class="q-step">'+q.step+' / '+QUESTIONS.length+'問</div><div class="q-text">'+q.text+'</div>';const opts=document.createElement('div');opts.className='opts';q.opts.forEach(o=>{const b=document.createElement('button');b.className='opt';b.innerHTML='<span class="ic">'+o.ic+'</span><span>'+o.label+'</span>';b.onclick=()=>{answers[current]=o.v;current++;(current<QUESTIONS.length)?renderQuestion():finish();};opts.appendChild(b);});card.appendChild(opts);if(current>0){const back=document.createElement('button');back.className='back';back.textContent='← 前の質問に戻る';back.onclick=()=>{current--;renderQuestion();};card.appendChild(back);}quiz.appendChild(card);if(scroll)document.getElementById('progress').scrollIntoView({behavior:'smooth',block:'start'});}
 function finish(){renderProgress();quiz.innerHTML='';document.getElementById('loading').classList.add('show');setTimeout(showResult,1500);}
-const SERVICES={
- foods:{logo:'🍴',name:'フーズラボ・エージェント',tag:'飲食・外食業界専門の転職エージェント',
-   feat:['飲食出身の転職を熟知。あなたの強みを正しく言葉にしてくれる','表に出ない非公開求人から、好条件の飲食の職場を提案','店長・キャリアアップ志向の求人もしっかり後押し','面接対策・条件交渉まで代行してくれるので安心'],
-   url:'https://www.rentracks.jp/adx/r.html?idx=0.57954.382823.3623.5462&dna=77604',
-   sub:'https://px.a8.net/svt/ejp?a8mat=3TDA1J+2DQFW2+3TJY+BXB8Z',subLabel:'登録ページで手順を確認する',
-   cta:'無料でキャリア相談してみる →'},
- miidas:{logo:'🔎',name:'ミイダス',tag:'適職・市場価値がわかる（利用企業44万社以上）',
-   feat:['あなたの市場価値・適正年収を無料で診断できる','コンピテンシー診断で「向いている仕事」が見つかる','飲食の経験を評価した“異業種”からのオファーが届く','書類選考なしの面接確約オファーのチャンスも'],
-   url:'https://px.a8.net/svt/ejp?a8mat=3T26WS+D5X7PM+3AW0+61RIA',
-   cta:'無料で適職・市場価値を診断する →'}
-};
 function adviceHTML(a){const items=[ADV_MOTIVE[a[0]],ADV_DIR[a[2]],ADV_EXP[a[3]]].filter(Boolean);return items.map(x=>'<div class="advice-item"><span class="ic">'+x.ic+'</span><div><b>'+x.t+'</b><span>'+x.s+'</span></div></div>').join('');}
-function cardHTML(key){const s=SERVICES[key];return '<div class="card"><div class="card-top"><div class="card-logo">'+s.logo+'</div><div class="card-tt"><b>'+s.name+'</b><span>'+s.tag+'</span></div></div><div class="card-body"><ul class="feat">'+s.feat.map(f=>'<li>'+f+'</li>').join('')+'</ul><a href="'+s.url+'" class="cta"'+(key==='foods'?' data-program="foodslabo" data-cta="resultConsult"':'')+'>'+s.cta+'</a>'+(s.sub?'<a href="'+s.sub+'" class="cta-sub">▶ '+s.subLabel+'</a>':'')+'<p class="note">登録・相談・利用はすべて無料です</p></div></div>';}
+function miidasCardHTML() {
+  return `<div class="card" id="result-miidas">
+    <div class="card-top"><div class="card-logo" aria-hidden="true">🔎</div><div class="card-tt"><b>ミイダス（PR）</b><span>異業種も含めて、仕事で活かせる特性を知る</span></div></div>
+    <div class="card-body">
+      <p>無料のコンピテンシー診断で、得意な働き方や自分の特性を整理できます。</p>
+      <a href="https://px.a8.net/svt/ejp?a8mat=3T26WS+D5X7PM+3AW0+61RIA" class="cta" rel="sponsored nofollow">ミイダスの無料診断を見る</a>
+    </div>
+  </div>`;
+}
 function nextRestaurantGuide(answers) {
   const [priority, strength, direction, experience] = answers;
   if (direction === 'out') return '';
@@ -378,10 +378,8 @@ function showResult(){document.getElementById('loading').classList.remove('show'
  const intro=first?'選んだ得意なことを、応募先でどんな仕事に活かせるか考えてみましょう。':'飲食での経験から得た強みを、応募先でどんな仕事に活かせるか考えてみましょう。';
  const strengthTag=first&&answers[1]==='lead'?'チームをまとめる力':st.tag;
  const strengthText=first?'これまでの仕事や学校生活で、この力を使った場面を一つ思い出してください。面接では、何が起きて自分がどう動いたかを伝えると、得意なことが伝わりやすくなります。':st.text;
- let lead,sub,cards;
- if(dir==='in'){lead='強みが言語化できた“今”が、いちばん動きやすいタイミングです。';sub='飲食を知り尽くしたプロが、あなたの強みを活かせる職場探しを無料でサポートします。';cards=cardHTML('foods');}
- else if(dir==='out'){lead='異業種への第一歩は「自分がどの業界で求められるか」を知ることから。';sub='無料の適職診断で、得意なことを活かせる職種を考えてみましょう。';cards=cardHTML('miidas');}
- else{lead='残る道も、出る道も。両方を見比べてから決めましょう。';sub='飲食でのキャリアアップと、異業種への適職診断。どちらも無料で試せます。';cards=cardHTML('foods')+'<div class="funnel-sub" style="margin:24px 0 12px;font-weight:700">▼ 異業種も視野に入れるなら</div>'+cardHTML('miidas');}
+ const lead = dir === 'out' ? '異業種で活かせる特性を調べる' : '飲食の職場を探す';
+ const otherJobs = dir === 'in' ? '' : miidasCardHTML();
  res.innerHTML=
   '<div class="type-box"><div class="lead">あなたの強みタイプは</div><div class="type-name">'+st.type+'</div><div class="type-desc">'+intro+'</div></div>'+
   '<div class="block-label">💪 あなたの“武器”はこれ<span class="ln"></span></div>'+
@@ -389,13 +387,16 @@ function showResult(){document.getElementById('loading').classList.remove('show'
   '<div class="block-label">🧭 あなたへのアドバイス<span class="ln"></span></div>'+
   '<div class="advice">'+adviceHTML(answers)+'</div>'+
   '<div class="funnel-lead">'+lead+'</div>'+
-  '<div class="funnel-sub">'+sub+'</div>'+
   (dir==='out'?'':'<div data-region-consult></div>')+
   nextRestaurantGuide(answers)+
-  cards+
-  '<div style="font-weight:800;font-size:16px;margin:30px 0 5px">🗂️ どの業界でも“定番”の総合サービス</div>'+'<div style="font-size:12.5px;color:var(--muted);margin-bottom:14px">求人の多くは一般に公開されていません。登録しておくほど、出会える選択肢が増えます（すべて無料）。</div>'+'<a href="https://t.afi-b.com/visit.php?a=r6873w-6276811K&p=3919027v" style="display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 15px;text-decoration:none;color:var(--ink);margin-bottom:10px"><span style="font-size:13.8px"><b>リクナビNEXT</b><br><span style="color:var(--muted);font-size:12px">求人数トップクラス。まず登録して市場を把握</span></span><span style="color:var(--accent);font-weight:800;font-size:18px">→</span></a>'+'<a href="https://t.afi-b.com/visit.php?a=968723-W528197J&p=3919027v" style="display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 15px;text-decoration:none;color:var(--ink);margin-bottom:10px"><span style="font-size:13.8px"><b>リクルートエージェント</b><br><span style="color:var(--muted);font-size:12px">非公開25万件以上＋公開約75万件。選考・交渉も代行</span></span><span style="color:var(--accent);font-weight:800;font-size:18px">→</span></a>'+'<a href="https://t.afi-b.com/visit.php?a=u9385W-K317675N&p=3919027v" style="display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 15px;text-decoration:none;color:var(--ink);margin-bottom:10px"><span style="font-size:13.8px"><b>リクルートダイレクトスカウト</b><br><span style="color:var(--muted);font-size:12px">登録して待つだけ。企業から直接スカウトが届く</span></span><span style="color:var(--accent);font-weight:800;font-size:18px">→</span></a>'+'<a href="https://t.afi-b.com/visit.php?a=X14973i-e488671W&p=3919027v" style="display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 15px;text-decoration:none;color:var(--ink);margin-bottom:10px"><span style="font-size:13.8px"><b>転職AGENT Navi</b><br><span style="color:var(--muted);font-size:12px">10万件以上の求人・300人超から相性の良い担当を紹介</span></span><span style="color:var(--accent);font-weight:800;font-size:18px">→</span></a>'+'<div style="text-align:center;font-weight:700;font-size:13.5px;color:var(--muted);margin:26px 0 12px">▼ あわせて使いたい｜応募前の企業リサーチ・選考対策に</div>'+'<div class="card"><div class="card-top"><div class="card-logo">💼</div><div class="card-tt"><b>ワンキャリア転職</b><span>企業の年収・口コミ・選考対策がわかる転職サイト</span></div></div><div class="card-body"><ul class="feat"><li>気になる企業の「リアルな年収・社員クチコミ」を無料でチェックできる</li><li>実際の「選考体験談」で面接・選考の対策ができる</li><li>その企業への／からのキャリアパスがわかる</li><li>応募前の企業研究にぴったり。登録は無料</li></ul><a href="https://px.a8.net/svt/ejp?a8mat=4B650G+75SV4A+5O7E+BY642" class="cta">無料で企業のクチコミ・年収を見る →</a><p class="note">登録・利用はすべて無料です</p></div></div>'+'<button class="restart" onclick="restart()">↺ もう一度診断する</button>';
+  otherJobs+
+  '<details class="related-services"><summary>ほかの転職サービス・企業研究（PR）</summary>'+
+  '<div style="font-weight:800;font-size:16px;margin:30px 0 5px">🗂️ どの業界でも“定番”の総合サービス</div>'+'<div style="font-size:12.5px;color:var(--muted);margin-bottom:14px">求人の多くは一般に公開されていません。登録しておくほど、出会える選択肢が増えます（すべて無料）。</div>'+'<a href="https://t.afi-b.com/visit.php?a=r6873w-6276811K&p=3919027v" style="display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 15px;text-decoration:none;color:var(--ink);margin-bottom:10px"><span style="font-size:13.8px"><b>リクナビNEXT</b><br><span style="color:var(--muted);font-size:12px">求人数トップクラス。まず登録して市場を把握</span></span><span style="color:var(--accent);font-weight:800;font-size:18px">→</span></a>'+'<a href="https://t.afi-b.com/visit.php?a=968723-W528197J&p=3919027v" style="display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 15px;text-decoration:none;color:var(--ink);margin-bottom:10px"><span style="font-size:13.8px"><b>リクルートエージェント</b><br><span style="color:var(--muted);font-size:12px">非公開25万件以上＋公開約75万件。選考・交渉も代行</span></span><span style="color:var(--accent);font-weight:800;font-size:18px">→</span></a>'+'<a href="https://t.afi-b.com/visit.php?a=u9385W-K317675N&p=3919027v" style="display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 15px;text-decoration:none;color:var(--ink);margin-bottom:10px"><span style="font-size:13.8px"><b>リクルートダイレクトスカウト</b><br><span style="color:var(--muted);font-size:12px">登録して待つだけ。企業から直接スカウトが届く</span></span><span style="color:var(--accent);font-weight:800;font-size:18px">→</span></a>'+'<a href="https://t.afi-b.com/visit.php?a=X14973i-e488671W&p=3919027v" style="display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 15px;text-decoration:none;color:var(--ink);margin-bottom:10px"><span style="font-size:13.8px"><b>転職AGENT Navi</b><br><span style="color:var(--muted);font-size:12px">10万件以上の求人・300人超から相性の良い担当を紹介</span></span><span style="color:var(--accent);font-weight:800;font-size:18px">→</span></a>'+'<div style="text-align:center;font-weight:700;font-size:13.5px;color:var(--muted);margin:26px 0 12px">▼ あわせて使いたい｜応募前の企業リサーチ・選考対策に</div>'+'<div class="card"><div class="card-top"><div class="card-logo">💼</div><div class="card-tt"><b>ワンキャリア転職</b><span>企業の年収・口コミ・選考対策がわかる転職サイト</span></div></div><div class="card-body"><ul class="feat"><li>気になる企業の「リアルな年収・社員クチコミ」を無料でチェックできる</li><li>実際の「選考体験談」で面接・選考の対策ができる</li><li>その企業への／からのキャリアパスがわかる</li><li>応募前の企業研究にぴったり。登録は無料</li></ul><a href="https://px.a8.net/svt/ejp?a8mat=4B650G+75SV4A+5O7E+BY642" class="cta">無料で企業のクチコミ・年収を見る →</a><p class="note">登録・利用はすべて無料です</p></div></div>'+'</details><button class="restart" onclick="restart()">↺ もう一度診断する</button>';
  showRegionalConsultation(res);
- res.classList.add('show');window.scrollTo({top:0,behavior:'smooth'});}
+ res.classList.add('show');
+ res.focus({preventScroll:true});
+ res.scrollIntoView({block:'start'});
+}
 function restart(){current=0;answers.length=0;document.getElementById('result').classList.remove('show');renderQuestion();}
 renderQuestion(false);
 </script>
@@ -422,29 +423,27 @@ renderQuestion(false);
   }
   window.addEventListener('scroll',updateSticky,{passive:true});
   window.addEventListener('resize',updateSticky,{passive:true});
-  function firstCta(card){var b=card.querySelector('.card-body');if(!b)return null;var k=b.children;for(var i=0;i<k.length;i++){if(k[i].classList&&k[i].classList.contains('cta'))return k[i];}return null;}
   function decorate(){
     if(!result.classList.contains('show')){primaryEl=null;sticky(false);return;}
-    var cards=result.querySelectorAll('.card');
-    for(var i=0;i<cards.length;i++){
-      var body=cards[i].querySelector('.card-body');if(!body)continue;
-      var cta=firstCta(cards[i]);if(!cta)continue;
-      if(i===0&&!body.querySelector('.cta-lead')){cta.insertAdjacentHTML('beforebegin','<p class="cta-lead">希望する働き方・対象条件・サポート内容を確認してから、利用するサービスを選びましょう。</p>');}
-      if(!body.querySelector('.cta-sub')){var s=document.createElement('a');s.className='cta-sub';s.setAttribute('href',cta.getAttribute('href'));s.textContent='▶ 利用条件・申し込み手順を確認する';cta.insertAdjacentElement('afterend',s);}
-      var note=body.querySelector('.note');
-      if(note&&!body.querySelector('.assure')){note.insertAdjacentHTML('beforebegin','<div class="assure"><span>無料</span><span>在職中でもOK</span><span>手順は公式サイトで確認</span></div>');note.textContent='掲載内容は各サービスの公式情報をもとに記載しています';}
-    }
-    var tb=result.querySelector('.type-box');
-    if(tb&&!result.querySelector('.jump-service')){var j=document.createElement('button');j.type='button';j.className='jump-service';j.textContent='▶ あなたに合うサービスを今すぐ見る';j.addEventListener('click',function(){var c=result.querySelector('#result-regional-consult')||result.querySelector('.card');if(c)c.scrollIntoView({behavior:'smooth',block:'start'});});tb.insertAdjacentElement('afterend',j);}
     var regional=result.querySelector('#result-regional-consult');
+    var miidas=result.querySelector('#result-miidas');
+    var shortcutTarget=regional||miidas;
+    var typeBox=result.querySelector('.type-box');
+    if(typeBox&&shortcutTarget&&!result.querySelector('.jump-service')){
+      var shortcut=document.createElement('button');
+      shortcut.type='button';
+      shortcut.className='jump-service';
+      shortcut.textContent=regional?'地域別の無料相談を見る':'異業種向けの無料診断を見る';
+      shortcut.addEventListener('click',function(){shortcutTarget.scrollIntoView({block:'start'});});
+      typeBox.insertAdjacentElement('afterend',shortcut);
+    }
     if(regional){
       btn.setAttribute('href','#result-regional-consult');
       btn.dataset.program='';btn.dataset.cta='stickyRegionConsult';btn.textContent='地域別の無料相談を見る';
       primaryEl=regional;lastSticky=null;updateSticky();return;
     }
-    var primary=null,cs=result.querySelectorAll('.card');
-    for(var p=0;p<cs.length;p++){primary=firstCta(cs[p]);if(primary)break;}
-    if(primary){btn.setAttribute('href',primary.getAttribute('href'));btn.dataset.program=primary.dataset.program||'';btn.dataset.cta=primary.dataset.cta==='resultConsult'?'stickyConsult':'sticky';btn.textContent=(primary.textContent||'無料で見てみる').replace(/\s+/g,' ').trim();primaryEl=primary;lastSticky=null;updateSticky();}
+    var primary=miidas&&miidas.querySelector('.cta');
+    if(primary){btn.setAttribute('href',primary.getAttribute('href'));btn.dataset.program='';btn.dataset.cta='sticky';btn.textContent=primary.textContent+'（PR）';primaryEl=primary;lastSticky=null;updateSticky();}
     else{primaryEl=null;sticky(false);}
   }
   new MutationObserver(function(){decorate();}).observe(result,{attributes:true,attributeFilter:['class']});
