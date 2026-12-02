@@ -87,6 +87,8 @@
   }
   function ctaId(a) {
     const placement = explicitPlacement(a);
+    const fromRestaurantGuide = ref?.origin === location.origin && ref.pathname === ROOT + 'inshoku-working-hours.html';
+    if (page === 'index' && placement === 'homeItk' && fromRestaurantGuide) return 'guideItk';
     if (placement) return clean(placement,'cta');
     if (a.closest('.sticky-cta')) return 'sticky';
     const area = a.closest('#result') || document.querySelector('main') || document.body;
@@ -104,8 +106,7 @@
     if (info.network !== 'a8' || disabled) return;
     // Preserve the issued a8mat bytes (including literal '+'); append only A8's documented id1-id5.
     let href = a.getAttribute('href');
-    const fromGuide = trackItk && ref?.origin === location.origin && ref.pathname === ROOT + 'inshoku-working-hours.html';
-    const values = [attribution.source, attribution.post, clean(page,'page'), fromGuide ? 'guideItk' : ctaId(a), attribution.campaign];
+    const values = [attribution.source, attribution.post, clean(page,'page'), ctaId(a), attribution.campaign];
     values.forEach((v,i)=>{
       const key = 'id'+(i+1);
       href = href.replace(new RegExp('([?&])'+key+'=[^&#]*','g'),'$1').replace(/[?&]$/,'').replace(/&&/g,'&');
@@ -117,7 +118,7 @@
     if (a.getAttribute('href') !== href) a.setAttribute('href',href);
   }
   const measuredPlacements = new Set([
-    'homeItk', 'earlyConsult', 'resultConsult', 'stickyConsult',
+    'homeItk', 'guideItk', 'earlyConsult', 'resultConsult', 'stickyConsult',
     'articleTop', 'articleBottom', 'consultationOffer', 'quizResearchOffer', 'quizPrimaryMiidas', 'quizCompareMiidas',
   ]);
   const seenPlacements = new Set();
