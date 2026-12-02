@@ -24,10 +24,15 @@
   // Only planned campaign tokens are accepted; never copy arbitrary URLs or quiz answers.
   const source = params.get('utm_source');
   if (['x','twitter','note'].includes(source)) {
-    attribution = {source:source === 'twitter' ? 'x' : source,
+    const normalizedSource = source === 'twitter' ? 'x' : source;
+    const campaign = params.get('utm_campaign') || '';
+    const content = params.get('utm_content') || '';
+    const regularXCampaign = normalizedSource === 'x' && /^daily\d{4}(0[1-9]|1[0-2])$/.test(campaign);
+    const post = normalizedSource === 'x' && /^\d{1,20}$/.test(content) ? 'p' + content : content;
+    attribution = {source:normalizedSource,
       medium:['social','paidSocial'].includes(params.get('utm_medium')) ? params.get('utm_medium') : 'social',
-      campaign:/^test\d{6}$/.test(params.get('utm_campaign') || '') ? params.get('utm_campaign') : 'none',
-      post:/^(p\d{1,20}|profile|pinned)$/.test(params.get('utm_content') || '') ? params.get('utm_content') : 'none',time:now};
+      campaign:/^test\d{6}$/.test(campaign) || regularXCampaign ? campaign : 'none',
+      post:/^(p\d{1,20}|profile|pinned)$/.test(post) ? post : 'none',time:now};
   }
   attribution.time = now;
   try { if (!disabled) sessionStorage.setItem(KEY, JSON.stringify(attribution)); } catch (_) {}
