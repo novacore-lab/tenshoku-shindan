@@ -90,7 +90,7 @@
   const programMap = {'5O7E':'onecareer','3AW0':'miidas'};
   const itkPlacement = {
     index: { cta: 'homeItk', reportPage: 'index' },
-    inshoku: { cta: 'quizEarlyItk', reportPage: 'inshoku' },
+    inshoku: { cta: 'quizEarlyItk', resultCta: 'quizResultItk', reportPage: 'inshoku' },
     'inshoku-working-hours': { cta: 'guideItk', reportPage: 'inshokuWorkingHours' },
     'inshoku-tokyo': { cta: 'tokyoDirectItk', reportPage: 'inshokuTokyo' },
     'inshoku-sv-career': { cta: 'svGuideItk', reportPage: 'inshokuSvCareer' },
@@ -131,7 +131,9 @@
     const info = affiliate(a);
     if (!info) return;
     const issuedMaterial = info.network === 'a8' && a.closest('[data-a8-material]');
-    const trackItk = issuedMaterial && info.program === 'itk' && itkPlacement && itkPlacement.cta === explicitPlacement(a);
+    const placement = explicitPlacement(a);
+    const trackItk = issuedMaterial && info.program === 'itk' && itkPlacement && placement &&
+      (itkPlacement.cta === placement || itkPlacement.resultCta === placement);
     if (issuedMaterial && !trackItk) return;
     if (!issuedMaterial) a.rel = Array.from(new Set((a.rel || '').split(/\s+/).filter(Boolean).concat(['sponsored','nofollow']))).join(' ');
     if (info.network !== 'a8' || disabled) return;
@@ -150,7 +152,7 @@
     if (a.getAttribute('href') !== href) a.setAttribute('href',href);
   }
   const measuredPlacements = new Set([
-    'homeItk', 'quizEarlyItk', 'guideItk', 'tokyoGuideItk', 'tokyoDirectItk', 'svGuideItk', 'guideFoods', 'svGuideFoods', 'earlyConsult', 'resultConsult', 'stickyConsult',
+    'homeItk', 'quizEarlyItk', 'quizResultItk', 'guideItk', 'tokyoGuideItk', 'tokyoDirectItk', 'svGuideItk', 'guideFoods', 'svGuideFoods', 'earlyConsult', 'resultRegionFoods', 'resultConsult', 'stickyConsult',
     'articleTop', 'articleBottom', 'consultationOffer', 'quizResearchOffer', 'quizPrimaryMiidas', 'quizCompareMiidas',
   ]);
   const seenPlacements = new Set();
