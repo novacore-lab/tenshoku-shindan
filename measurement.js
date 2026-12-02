@@ -6,6 +6,7 @@
   const OPT = 'tenshokuAnalyticsDisabled';
   const page = (location.pathname.split('/').pop() || 'index.html').replace(/\.html$/, '');
   const clean = (s, fallback) => /^[a-zA-Z0-9]{1,50}$/.test(s || '') ? s : fallback;
+  const articleId = (name) => /^[a-zA-Z0-9-]{1,50}$/.test(name) ? name : 'page';
   const params = new URLSearchParams(location.search);
   const now = Date.now();
   let attribution = {source:'direct', medium:'none', campaign:'none', post:'none', time:now};
@@ -30,7 +31,7 @@
   }
   attribution.time = now;
   try { if (!disabled) sessionStorage.setItem(KEY, JSON.stringify(attribution)); } catch (_) {}
-  const context = {article_id:clean(page,'page'),traffic_source:attribution.source,
+  const context = {article_id:articleId(page),traffic_source:attribution.source,
     traffic_medium:attribution.medium,campaign_id:attribution.campaign,post_id:attribution.post};
   const live = location.hostname === 'novacore-lab.github.io' && location.pathname.startsWith(ROOT);
   window.dataLayer = window.dataLayer || [];
@@ -145,7 +146,8 @@
     const a = e.target.closest('a'); if (!a) return;
     const info = affiliate(a);
     if (info) recordClick(a, info);
-    else if (a.origin === location.origin && /\.html$/.test(a.pathname)) event('internal_click',{destination_id:clean(a.pathname.split('/').pop().replace(/\.html$/,''),'page'),cta_id:clean(a.dataset.cta,'navigation')});
+    else if (a.origin === location.origin && /\.html$/.test(a.pathname)) event('internal_click',{destination_id:articleId(a.pathname.split('/').pop().replace(/\.html$/,'')),cta_id:clean(a.dataset.cta,'navigation')});
+    else if (a.origin === location.origin && a.pathname === ROOT && a.hash === '#itk-quick-title') event('internal_click',{destination_id:'index',cta_id:clean(a.dataset.cta,'navigation'),transport_type:'beacon'});
   },true);
   document.addEventListener('auxclick',function(e){if(e.button!==1)return;const a=e.target.closest('a');if(!a)return;const info=affiliate(a);if(info)recordClick(a, info);},true);
   const result=document.getElementById('result');
