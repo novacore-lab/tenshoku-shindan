@@ -200,6 +200,9 @@
   }
   scan();
   new MutationObserver(scan).observe(document.body,{childList:true,subtree:true});
+  if (page === 'inshoku-shift-check') {
+    document.addEventListener('shift-calculated', () => event('shift_calculator_complete'), { once:true });
+  }
   let started = false;
   document.addEventListener('click',function(e){
     if (e.target.closest('#quiz .opt')) {
