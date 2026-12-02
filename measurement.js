@@ -15,7 +15,7 @@
   let ref = null;
   try { ref = new URL(document.referrer); } catch (_) {}
   const sameSite = url => url?.origin === location.origin && url.pathname.startsWith(ROOT);
-  const restaurantPaths = new Set(['', 'index.html', 'inshoku.html', 'inshoku-tokyo.html', 'inshoku-working-hours.html', 'inshoku-sv-career.html']);
+  const restaurantPaths = new Set(['', 'index.html', 'inshoku.html', 'inshoku-tokyo.html', 'inshoku-working-hours.html', 'inshoku-sv-career.html', 'inshoku-first-job.html']);
   const isRestaurantPath = url => sameSite(url) && restaurantPaths.has(url.pathname.slice(ROOT.length));
   const isRestaurantCampaign = campaign => /^itk\d{4}(0[1-9]|1[0-2])$/.test(campaign);
   const isPilotAd = content => /^ad[1-9]\d{0,3}$/.test(content);
@@ -101,8 +101,9 @@
     'inshoku-working-hours': { cta: 'guideItk', reportPage: 'inshokuWorkingHours' },
     'inshoku-tokyo': { cta: 'tokyoDirectItk', reportPage: 'inshokuTokyo' },
     'inshoku-sv-career': { cta: 'svGuideItk', reportPage: 'inshokuSvCareer' },
+    'inshoku-first-job': { cta: 'firstJobItk', reportPage: 'inshokuFirstJob' },
   }[page];
-  const foodsConsultationPages = new Set(['inshoku', 'inshoku-working-hours', 'inshoku-sv-career']);
+  const foodsConsultationPages = new Set(['inshoku', 'inshoku-working-hours', 'inshoku-sv-career', 'inshoku-first-job']);
   function affiliate(a) {
     try {
       const u = new URL(a.getAttribute('href'),location.href);
@@ -159,7 +160,7 @@
     if (a.getAttribute('href') !== href) a.setAttribute('href',href);
   }
   const measuredPlacements = new Set([
-    'homeItk', 'quizEarlyItk', 'quizResultItk', 'guideItk', 'tokyoGuideItk', 'tokyoDirectItk', 'svGuideItk', 'guideFoods', 'svGuideFoods', 'earlyConsult', 'resultRegionFoods', 'resultConsult', 'stickyConsult',
+    'homeItk', 'quizEarlyItk', 'quizResultItk', 'guideItk', 'tokyoGuideItk', 'tokyoDirectItk', 'svGuideItk', 'firstJobItk', 'guideFoods', 'svGuideFoods', 'firstJobFoods', 'earlyConsult', 'resultRegionFoods', 'resultConsult', 'stickyConsult',
     'articleTop', 'articleBottom', 'consultationOffer', 'quizResearchOffer', 'quizPrimaryMiidas', 'quizCompareMiidas',
   ]);
   const seenPlacements = new Set();
