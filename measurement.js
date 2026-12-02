@@ -19,7 +19,9 @@
     if (old && now - old.time < 1800000 && (!ref || ref.origin === location.origin)) attribution = old;
   } catch (_) {}
   if (ref && ref.origin !== location.origin) {
-    attribution = {source:/^(www\.)?(t\.co|x\.com|twitter\.com)$/.test(ref.hostname) ? 'x' : 'referral',medium:'referral',campaign:'none',post:'none',time:now};
+    const fromGoogleSearch = /^(www\.)?google\.(com|co\.jp)$/.test(ref.hostname);
+    const fromX = /^(www\.)?(t\.co|x\.com|twitter\.com)$/.test(ref.hostname);
+    attribution = {source:fromGoogleSearch ? 'google' : fromX ? 'x' : 'referral',medium:fromGoogleSearch ? 'organic' : 'referral',campaign:'none',post:'none',time:now};
   }
   // Only planned campaign tokens are accepted; never copy arbitrary URLs or quiz answers.
   const source = params.get('utm_source');
@@ -49,7 +51,7 @@
   window.gtag = gtag;
   if (live && !disabled) {
     const safeUrl = new URL(location.origin + location.pathname);
-    if (['x','note','google'].includes(attribution.source)) {
+    if (['x','note'].includes(attribution.source) || attribution.source === 'google' && attribution.medium === 'cpc') {
       safeUrl.searchParams.set('utm_source', attribution.source);
       safeUrl.searchParams.set('utm_medium', attribution.medium);
       safeUrl.searchParams.set('utm_campaign', attribution.campaign);
