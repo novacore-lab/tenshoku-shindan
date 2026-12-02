@@ -102,13 +102,18 @@
     const info = affiliate(a);
     if (!info) return;
     const issuedMaterial = info.network === 'a8' && a.closest('[data-a8-material]');
-    const trackItk = issuedMaterial && info.program === 'itk' && page === 'index' && explicitPlacement(a) === 'homeItk';
+    const placement = explicitPlacement(a);
+    const trackItk = issuedMaterial && info.program === 'itk' && (
+      (page === 'index' && placement === 'homeItk') ||
+      (page === 'inshoku-working-hours' && placement === 'guideItk')
+    );
     if (issuedMaterial && !trackItk) return;
     if (!issuedMaterial) a.rel = Array.from(new Set((a.rel || '').split(/\s+/).filter(Boolean).concat(['sponsored','nofollow']))).join(' ');
     if (info.network !== 'a8' || disabled) return;
     // Preserve the issued a8mat bytes (including literal '+'); append only A8's documented id1-id5.
     let href = a.getAttribute('href');
-    const values = [attribution.source, attribution.post, clean(page,'page'), ctaId(a), attribution.campaign];
+    const a8Page = page === 'inshoku-working-hours' ? 'inshokuWorkingHours' : clean(page,'page');
+    const values = [attribution.source, attribution.post, a8Page, ctaId(a), attribution.campaign];
     values.forEach((v,i)=>{
       const key = 'id'+(i+1);
       href = href.replace(new RegExp('([?&])'+key+'=[^&#]*','g'),'$1').replace(/[?&]$/,'').replace(/&&/g,'&');
