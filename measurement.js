@@ -98,6 +98,8 @@
   function ctaId(a) {
     const placement = explicitPlacement(a);
     const fromRestaurantGuide = ref?.origin === location.origin && ref.pathname === ROOT + 'inshoku-working-hours.html';
+    const fromTokyoGuide = ref?.origin === location.origin && ref.pathname === ROOT + 'inshoku-tokyo.html';
+    if (page === 'inshoku-working-hours' && placement === 'guideItk' && fromTokyoGuide) return 'tokyoGuideItk';
     if (page === 'index' && placement === 'homeItk' && fromRestaurantGuide) return 'guideItk';
     if (placement) return clean(placement,'cta');
     if (a.closest('.sticky-cta')) return 'sticky';
@@ -129,7 +131,7 @@
     if (a.getAttribute('href') !== href) a.setAttribute('href',href);
   }
   const measuredPlacements = new Set([
-    'homeItk', 'guideItk', 'svGuideItk', 'guideFoods', 'svGuideFoods', 'earlyConsult', 'resultConsult', 'stickyConsult',
+    'homeItk', 'guideItk', 'tokyoGuideItk', 'svGuideItk', 'guideFoods', 'svGuideFoods', 'earlyConsult', 'resultConsult', 'stickyConsult',
     'articleTop', 'articleBottom', 'consultationOffer', 'quizResearchOffer', 'quizPrimaryMiidas', 'quizCompareMiidas',
   ]);
   const seenPlacements = new Set();
