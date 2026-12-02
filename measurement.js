@@ -74,6 +74,7 @@
     'inshoku-working-hours': { cta: 'guideItk', reportPage: 'inshokuWorkingHours' },
     'inshoku-sv-career': { cta: 'svGuideItk', reportPage: 'inshokuSvCareer' },
   }[page];
+  const foodsConsultationPages = new Set(['inshoku', 'inshoku-working-hours', 'inshoku-sv-career']);
   function affiliate(a) {
     try {
       const u = new URL(a.getAttribute('href'),location.href);
@@ -82,7 +83,7 @@
         const material = a.closest('[data-a8-material]');
         return {network:'a8',program:a.dataset.program || material?.dataset.program || programMap[mat[2]] || clean(mat[2],'other')};
       }
-      if (page === 'inshoku' && /^(?:www\.)?rentracks\.jp$/.test(u.hostname) && u.pathname === '/adx/r.html') {
+      if (foodsConsultationPages.has(page) && /^(?:www\.)?rentracks\.jp$/.test(u.hostname) && u.pathname === '/adx/r.html') {
         return {network:'rentracks',program:clean(a.dataset.program,'foodslabo')};
       }
       if (u.hostname === 't.afi-b.com') return {network:'afb',program:a.dataset.program || clean((u.searchParams.get('a') || '').replace(/[^a-z0-9]/gi,''),'other')};
@@ -126,7 +127,7 @@
     if (a.getAttribute('href') !== href) a.setAttribute('href',href);
   }
   const measuredPlacements = new Set([
-    'homeItk', 'guideItk', 'svGuideItk', 'earlyConsult', 'resultConsult', 'stickyConsult',
+    'homeItk', 'guideItk', 'svGuideItk', 'guideFoods', 'svGuideFoods', 'earlyConsult', 'resultConsult', 'stickyConsult',
     'articleTop', 'articleBottom', 'consultationOffer', 'quizResearchOffer', 'quizPrimaryMiidas', 'quizCompareMiidas',
   ]);
   const seenPlacements = new Set();
