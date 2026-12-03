@@ -100,7 +100,7 @@
     inshoku: { cta: 'quizEarlyItk', resultCta: 'quizResultItk', reportPage: 'inshoku' },
     'inshoku-working-hours': { cta: 'guideItk', reportPage: 'inshokuWorkingHours' },
     'inshoku-shift-check': { cta: 'shiftCheckItk', reportPage: 'inshokuShiftCheck' },
-    'inshoku-tokyo': { cta: 'tokyoDirectItk', reportPage: 'inshokuTokyo' },
+    'inshoku-tokyo': { cta: 'tokyoDirectItk', resultCta: 'tokyoProcessItk', reportPage: 'inshokuTokyo' },
     'inshoku-sv-career': { cta: 'svGuideItk', reportPage: 'inshokuSvCareer' },
     'inshoku-first-job': { cta: 'firstJobItk', reportPage: 'inshokuFirstJob' },
   }[page];
@@ -193,7 +193,7 @@
     if (a.getAttribute('href') !== href) a.setAttribute('href',href);
   }
   const measuredPlacements = new Set([
-    'homeItk', 'quizEarlyItk', 'quizResultItk', 'guideItk', 'shiftCheckItk', 'shiftCheckHours', 'shiftCheckTokyo', 'tokyoGuideItk', 'tokyoDirectItk', 'svGuideItk', 'firstJobItk', 'guideFoods', 'quizGuideFoods', 'svGuideFoods', 'firstJobFoods', 'earlyConsult', 'resultRegionFoods', 'resultConsult', 'stickyConsult',
+    'homeItk', 'quizEarlyItk', 'quizResultItk', 'guideItk', 'shiftCheckItk', 'shiftCheckHours', 'shiftCheckTokyo', 'tokyoGuideItk', 'tokyoDirectItk', 'tokyoProcessItk', 'svGuideItk', 'firstJobItk', 'guideFoods', 'quizGuideFoods', 'svGuideFoods', 'firstJobFoods', 'earlyConsult', 'resultRegionFoods', 'resultConsult', 'stickyConsult',
     'articleTop', 'articleBottom', 'dainiResearchTop', 'dainiResearchBottom', 'consultationOffer', 'dainiConsultationOffer', 'hanbaiConsultationOffer', 'sanjudaiConsultationOffer', 'quizResearchOffer', 'quizPrimaryMiidas', 'quizCompareMiidas',
   ]);
   const seenPlacements = new Set();
