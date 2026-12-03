@@ -72,13 +72,13 @@
       </form>
       <div id="shift-next" hidden>
         <p id="shift-target"></p>
+        <p><a href="#consult" data-cta="shiftResultConsult">この退勤条件で、地域別の無料相談先を見る（PR）</a></p>
         <div class="shift-memo">
           <label for="shift-consult-memo">担当者に伝える条件のメモ</label>
           <textarea id="shift-consult-memo" rows="4" readonly></textarea>
           <button type="button" class="button" id="shift-copy-memo">相談メモをコピー</button>
           <p id="shift-copy-status" class="shift-help" role="status"></p>
         </div>
-        <p><a href="#consult" data-cta="shiftResultConsult">この退勤条件で、地域別の無料相談先を見る（PR）</a></p>
       </div>
       <noscript><p>例として、22時30分にシフトが終わり、片づけに30分、帰宅に35分かかると、退勤は23時、帰宅は23時35分です。</p></noscript>
       <p><a href="https://x.com/intent/tweet?text=%E3%80%90PR%E3%82%92%E5%90%AB%E3%81%BF%E3%81%BE%E3%81%99%E3%80%91%E9%A3%B2%E9%A3%9F%E3%81%AE%E6%B1%82%E4%BA%BA%E3%81%A7%E3%80%8C%E7%B5%82%E9%9B%BB%E8%80%83%E6%85%AE%E3%80%8D%E3%81%8C%E6%B0%97%E3%81%AB%E3%81%AA%E3%81%A3%E3%81%9F%E3%82%89%E3%80%82%E7%89%87%E3%81%A5%E3%81%91%E3%81%A8%E7%A7%BB%E5%8B%95%E3%81%AB%E3%81%8B%E3%81%8B%E3%82%8B%E6%99%82%E9%96%93%E3%82%82%E5%85%A5%E3%82%8C%E3%81%A6%E3%80%81%E9%80%80%E5%8B%A4%E3%83%BB%E5%B8%B0%E5%AE%85%E3%81%AE%E7%9B%AE%E5%AE%89%E3%82%92%E7%84%A1%E6%96%99%E3%81%A7%E8%A9%A6%E7%AE%97%E3%81%A7%E3%81%8D%E3%81%BE%E3%81%99%E3%80%82&amp;url=https%3A%2F%2Fnovacore-lab.github.io%2Ftenshoku-shindan%2Finshoku-shift-check.html%3Futm_source%3Dx%26utm_medium%3Dsocial%26utm_campaign%3Dshiftshare%26utm_content%3Dshiftshare%23shift-calculation" data-cta="shiftShareX" target="_blank" rel="noopener">この試算ページをXで共有する</a></p>
@@ -209,6 +209,8 @@
           const margin = trainDeparture - stationArrival;
           if (!platform.value || !train.value || !Number.isSafeInteger(stationArrival) || !Number.isSafeInteger(margin)) {
             result.textContent = `${home} 終電との比較には、ホームまでの分数と発車時刻を両方入れてください。`;
+            showMemo(departure);
+            document.dispatchEvent(new Event('shift-calculated'));
             return;
           }
           const trainResult = margin > 0 ? `終電まで${margin}分あります。` : margin === 0 ? '終電と同時刻で、乗車の余裕はありません。' : `終電の発車より${-margin}分遅い見込みです。`;
