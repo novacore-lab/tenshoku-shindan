@@ -4,16 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet">
-<title>リハビリ職（PT/OT/ST）の転職 タイプ診断｜あなたに合う進め方</title>
-<meta name="description" content="3つの質問に答えるだけ。理学療法士・作業療法士・言語聴覚士のあなたに、合う進め方とおすすめ転職サービスを無料で診断します。">
+<title>リハビリ職の転職診断｜病院と訪問リハビリの働き方を比較</title>
+<meta name="description" content="理学療法士・作業療法士・言語聴覚士の転職診断。病院と訪問リハビリで比べたい担当業務、訪問件数、移動や記録の時間を確認できます。">
 <meta property="og:type" content="website">
-<meta property="og:title" content="リハビリ職（PT/OT/ST）の転職 タイプ診断｜あなたに合う進め方">
-<meta property="og:description" content="3つの質問に答えるだけ。理学療法士・作業療法士・言語聴覚士のあなたに、合う進め方とおすすめ転職サービスを無料で診断します。">
+<meta property="og:title" content="リハビリ職の転職診断｜病院と訪問リハビリの働き方を比較">
+<meta property="og:description" content="リハビリ職の転職を3問で整理。担当業務、訪問件数、移動や記録の時間を応募前に確認できます。">
 <meta property="og:url" content="https://novacore-lab.github.io/tenshoku-shindan/reha.html">
 <meta property="og:image" content="https://novacore-lab.github.io/tenshoku-shindan/ogp.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="リハビリ職（PT/OT/ST）の転職 タイプ診断｜あなたに合う進め方">
-<meta name="twitter:description" content="3つの質問に答えるだけ。理学療法士・作業療法士・言語聴覚士のあなたに、合う進め方とおすすめ転職サービスを無料で診断します。">
+<meta name="twitter:title" content="リハビリ職の転職診断｜病院と訪問リハビリの働き方を比較">
+<meta name="twitter:description" content="リハビリ職の転職を3問で整理。担当業務、訪問件数、移動や記録の時間を応募前に確認できます。">
 <meta name="twitter:image" content="https://novacore-lab.github.io/tenshoku-shindan/ogp.png">
 <style>
   :root{--accent:#7e22ce;--accent-dark:#6b21a8;--accent-soft:#faf5ff;--ink:#1e2430;--muted:#64748b;--line:#e5e9f0;--bg:#f8fafc;--card:#fff;--radius:18px;--shadow:0 10px 30px rgba(51,65,85,.13)}
@@ -218,8 +218,11 @@ footer{background:var(--nk)}
   body.show-sticky main{padding-bottom:108px}
   .sc-tag{flex:none;font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--acc-lift);border:1px solid color-mix(in srgb,var(--acc-lift) 55%,#fff);border-radius:6px;padding:5px 9px}
   .sc-btn{flex:1;min-height:52px;display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:800;font-size:15px;color:#fff;text-decoration:none;background:linear-gradient(180deg,var(--accent),var(--accent-dark));border-radius:12px;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 8px 18px -8px var(--glow)}
+  .hero-check { color: inherit; text-underline-offset: .2em; }
+  .workplace-check { margin-block: 1.5rem; }
+  .workplace-check ul { margin-block: .6rem; padding-inline-start: 1.2rem; }
 </style>
-<script defer src="measurement.js"></script>
+<script defer src="measurement.js?v=20261203-reha-consultation"></script>
 <link rel="canonical" href="https://novacore-lab.github.io/tenshoku-shindan/reha.html">
 </head>
 <body>
@@ -229,12 +232,23 @@ footer{background:var(--nk)}
   <span class="badge">かんたん3問・無料診断</span>
   <h1>リハビリ職のあなたに<span class="big">合う転職の進め方</span></h1>
   <p>給与が頭打ち・もっと裁量がほしい・別のフィールドへ——PT/OT/STのあなたのモヤモヤから、合う進め方とおすすめサービスを無料で診断します。</p>
+  <p><a class="hero-check" href="#workplace-check" data-cta="rehaWorkplaceTop">病院と訪問リハビリの働き方を比べる</a></p>
 </div></header>
 <main class="wrap">
   <div class="progress" id="progress"></div>
   <div id="quiz"></div>
   <div class="loading" id="loading"><div class="spinner"></div><p style="font-weight:700">あなたに合う進め方を診断中…</p></div>
   <div class="result" id="result"></div>
+  <section class="strength workplace-check" aria-labelledby="workplace-check">
+    <h2 id="workplace-check">病院と訪問リハビリの求人を比べるときに聞くこと</h2>
+    <p>求人票では、給与と一緒に、担当する仕事と一日の流れを確かめましょう。</p>
+    <ul>
+      <li><strong>病院</strong>。配属先の病棟、担当する患者さんの範囲、記録やカンファレンスに使う時間を確認します。</li>
+      <li><strong>訪問リハビリ</strong>。1日の訪問件数と範囲、移動手段、記録をする時間、最初に同行してもらえる期間を聞きます。</li>
+      <li><strong>共通</strong>。見学で、予定がずれた日の動きと相談先を聞き、実際に続けられる勤務時間を考えます。</li>
+    </ul>
+    <p><a href="https://www.kaigokensaku.mhlw.go.jp/care_services_guide/care_services_guide_service05.html">厚生労働省の訪問リハビリテーション事業所情報の見方</a></p>
+  </section>
 </main>
 <footer><div class="wrap">
   <p class="disc">※本ページはアフィリエイトプログラムを利用しており、サービスへの登録・利用により当サイトが報酬を得る場合があります。掲載内容は各サービスの公式情報をもとに作成しています。最新・正確な情報は各公式サイトをご確認ください。</p>
@@ -277,10 +291,10 @@ const QUESTIONS=[
    {ic:'🤔',label:'まだ迷っている／相談したい',v:'undecided'}]}
 ];
 const ADV_FOCUS={
- pay:{ic:'💰',t:'年収アップは「複数比較」で決める',s:'1社の提示額で決めず、複数のサービスで求人・条件を見比べるほど、適正な待遇を引き出せます。'},
- time:{ic:'⏰',t:'働き方は「譲れない条件」を先に決める',s:'休日・残業・勤務地など、ゆずれない条件を最初にハッキリさせると、入ってから後悔しません。'},
- skill:{ic:'🚀',t:'成長は「身につくスキル」で職場を選ぶ',s:'目先の条件だけでなく、その環境で何が身につくかを軸にすると、長期的なキャリアで差がつきます。'},
- new:{ic:'🌱',t:'未経験は「ポテンシャル採用」を狙う',s:'若さや意欲を評価してくれる求人は確実にあります。まず自分の可能性を診断で把握しておきましょう。'}
+ pay:{ic:'💰',t:'毎月の固定給と変動する手当を確認する',s:'訪問件数に応じる手当がある場合は、何件でいくらになるかを聞き、固定給とは分けて比べます。'},
+ time:{ic:'⏰',t:'予定がずれた日の仕事の終わり方を聞く',s:'移動や記録が勤務時間のどこに入るか、休日出勤の頻度も含めて勤務の流れを確認します。'},
+ skill:{ic:'🚀',t:'担当する利用者とチームの体制を確かめる',s:'担当の割り振り、他職種との連携、事例を相談できる機会を聞きます。'},
+ new:{ic:'🌱',t:'新しい分野では最初の担当までの流れを聞く',s:'見学・同行ができる期間、独りで担当するまでの目安、判断に迷ったときの連絡先を確認します。'}
 };
 const ADV_STATE={
  info:{ic:'📥',t:'在職中の「情報収集」がいちばん安全',s:'今すぐ動かなくても、登録して求人・市場価値を知っておくだけで、いざという時の選択肢が広がります。'},
@@ -296,12 +310,18 @@ function adviceHTML(a){const items=[ADV_FOCUS[a[1]],ADV_STATE[a[2]]].filter(Bool
 function fullCard(key){const s=SERVICES[key];return '<div class="card"><div class="card-top"><div class="card-logo">'+s.logo+'</div><div class="card-tt"><b>'+s.name+'</b><span>'+s.tag+'</span></div></div><div class="card-body"><ul class="feat">'+s.feat.map(f=>'<li>'+f+'</li>').join('')+'</ul><a href="'+s.url+'" class="cta" target="_self">'+s.cta+'</a><p class="note">登録・相談・利用はすべて無料です</p></div></div>';}
 function miniCard(key){const s=SERVICES[key];const st='display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 15px;text-decoration:none;color:var(--ink);margin-bottom:10px';return '<a href="'+s.url+'" style="'+st+'"><span style="font-size:13.8px"><b>'+s.name+'</b><br><span style="color:var(--muted);font-size:12px">'+s.line+'</span></span><span style="color:var(--accent);font-weight:800;font-size:18px">→</span></a>';}
 function showResult(){document.getElementById('loading').classList.remove('show');const sel=answers[0];const s=SERVICES[sel]||SERVICES.ragent;const others=ORDER.filter(k=>k!==sel);const res=document.getElementById('result');
+ const wantsConsultation=answers[2]==='undecided'&&(sel==='ragent'||sel==='agentnavi');
+ const consultation=wantsConsultation
+   ? '<aside class="strength" aria-label="職場を選ぶ前に相談したい方へ"><strong>病院を続けるか、訪問などへ移るかを整理したい方へ</strong><p>20〜34歳の方は、キャリナビの無料面談で働き方の希望を相談できます。</p><a id="context-consultation" class="cta" href="careerconsultation.html#karinavi" data-cta="rehaConsultationGuide">オンライン無料相談の予約手順を見る（PR）</a></aside>'
+   : '';
  res.innerHTML=
   '<div class="type-box"><div class="lead">あなたに合う進め方は</div><div class="type-name">'+s.type+'</div><div class="type-desc">PT/OT/STの国家資格は、病院・訪問・介護・自費・スポーツまで活躍の場が広がっています。進め方に合ったサービスから、あなたに合うフィールドを探しましょう。</div></div>'+
   '<div class="block-label">🧭 転職は「情報量」で決まる<span class="ln"></span></div>'+
   '<div class="strength"><span class="tag">専門資格 × 対人リハビリ力</span><p>評価から個別プログラムまで、対象者に合わせて支援してきた経験は、急性期・回復期・生活期・予防など多様なフィールドで求められます。まずは自分に合う職場と相場を知ることから始めましょう。</p></div>'+
   '<div class="block-label">🧭 あなたへのアドバイス<span class="ln"></span></div>'+
   '<div class="advice">'+adviceHTML(answers)+'</div>'+
+  '<p><a href="#workplace-check" data-cta="rehaWorkplaceResult">病院と訪問リハビリの求人を比べるときに聞くこと</a></p>'+
+  consultation+
   '<div class="funnel-lead">まずは、あなたに合うこの1社から。</div>'+
   '<div class="funnel-sub">登録も相談もすべて無料。今の仕事を続けながら情報を集めるだけでも大丈夫です。</div>'+
   fullCard(sel)+
@@ -326,10 +346,10 @@ renderQuestion();
   if(!result)return;
   var bar=document.createElement('div');bar.className='sticky-cta';bar.setAttribute('aria-hidden','true');
   var tag=document.createElement('span');tag.className='sc-tag';tag.textContent='無料';
-  var btn=document.createElement('a');btn.className='sc-btn';btn.setAttribute('href','#');
+  var btn=document.createElement('a');btn.className='sc-btn';btn.setAttribute('href','#');btn.tabIndex=-1;
   bar.appendChild(tag);bar.appendChild(btn);document.body.appendChild(bar);
   var primaryEl=null,lastSticky=null;
-  function sticky(on){if(lastSticky===on)return;lastSticky=on;document.body.classList[on?'add':'remove']('show-sticky');bar.setAttribute('aria-hidden',on?'false':'true');}
+  function sticky(on){if(lastSticky===on)return;lastSticky=on;document.body.classList[on?'add':'remove']('show-sticky');bar.setAttribute('aria-hidden',on?'false':'true');btn.tabIndex=on?0:-1;}
   function updateSticky(){
     if(!result.classList.contains('show')||!primaryEl){sticky(false);return;}
     var rc=primaryEl.getBoundingClientRect();
@@ -351,10 +371,10 @@ renderQuestion();
       if(note&&!body.querySelector('.assure')){note.insertAdjacentHTML('beforebegin','<div class="assure"><span>無料</span><span>在職中でもOK</span><span>手順は公式サイトで確認</span></div>');note.textContent='掲載内容は各サービスの公式情報をもとに記載しています';}
     }
     var tb=result.querySelector('.type-box');
-    if(tb&&!result.querySelector('.jump-service')){var j=document.createElement('button');j.type='button';j.className='jump-service';j.textContent='▶ あなたに合うサービスを今すぐ見る';j.addEventListener('click',function(){var c=result.querySelector('.card');if(c)c.scrollIntoView({behavior:'smooth',block:'start'});});tb.insertAdjacentElement('afterend',j);}
-    var primary=null,cs=result.querySelectorAll('.card');
-    for(var p=0;p<cs.length;p++){primary=firstCta(cs[p]);if(primary)break;}
-    if(primary){btn.setAttribute('href',primary.getAttribute('href'));btn.textContent=(primary.textContent||'無料で見てみる').replace(/\s+/g,' ').trim();primaryEl=primary;lastSticky=null;updateSticky();}
+    if(tb&&!result.querySelector('.jump-service')){var j=document.createElement('button');j.type='button';j.className='jump-service';j.textContent='あなたに合うサービスを見る';j.addEventListener('click',function(){var c=result.querySelector('#context-consultation')||result.querySelector('.card');if(c)c.scrollIntoView({behavior:'smooth',block:'start'});});tb.insertAdjacentElement('afterend',j);}
+    var primary=result.querySelector('#context-consultation'),cs=result.querySelectorAll('.card');
+    for(var p=0;!primary&&p<cs.length;p++){primary=firstCta(cs[p]);}
+    if(primary){btn.setAttribute('href',primary.getAttribute('href'));btn.dataset.cta=primary.dataset.cta||'';btn.textContent=(primary.textContent||'無料で見てみる').replace(/\s+/g,' ').trim();primaryEl=primary;lastSticky=null;updateSticky();}
     else{primaryEl=null;sticky(false);}
   }
   new MutationObserver(function(){decorate();}).observe(result,{attributes:true,attributeFilter:['class']});
