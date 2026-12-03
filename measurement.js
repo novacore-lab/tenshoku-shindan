@@ -18,10 +18,12 @@
   const restaurantPaths = new Set(['', 'index.html', 'inshoku.html', 'inshoku-tokyo.html', 'inshoku-working-hours.html', 'inshoku-shift-check.html', 'inshoku-sv-career.html', 'inshoku-first-job.html']);
   const isRestaurantPath = url => sameSite(url) && restaurantPaths.has(url.pathname.slice(ROOT.length));
   const isRestaurantCampaign = campaign => /^itk\d{4}(0[1-9]|1[0-2])$/.test(campaign);
+  const isConsultationCampaign = campaign => /^career\d{4}(0[1-9]|1[0-2])$/.test(campaign);
   const isPilotAd = content => /^ad[1-9]\d{0,3}$/.test(content);
   try {
     const old = JSON.parse(sessionStorage.getItem(KEY));
-    if (old && now - old.time < 1800000 && (!ref || sameSite(ref))) attribution = old;
+    if (old && now - old.time < 1800000 && (!ref || sameSite(ref)) &&
+        (!isConsultationCampaign(old.campaign) || page === 'careerconsultation')) attribution = old;
   } catch (_) {}
   if (ref && !sameSite(ref)) {
     const fromGoogleSearch = /^(www\.)?google\.(com|co\.jp)$/.test(ref.hostname);
@@ -34,9 +36,10 @@
   const campaign = params.get('utm_campaign') || '';
   const content = params.get('utm_content') || '';
   const companyResearchPilot = page === 'companyresearch' && /^test\d{4}(0[1-9]|1[0-2])$/.test(campaign);
+  const consultationPilot = page === 'careerconsultation' && isConsultationCampaign(campaign) && isPilotAd(content);
   const restaurantGuidePilot = isRestaurantCampaign(campaign) && isRestaurantPath(location) &&
     (page === 'inshoku-working-hours' || page === 'inshoku-shift-check' || isRestaurantPath(ref));
-  if (source === 'google' && medium === 'cpc' && (companyResearchPilot || restaurantGuidePilot)) {
+  if (source === 'google' && medium === 'cpc' && (companyResearchPilot || restaurantGuidePilot || consultationPilot)) {
     attribution = {source, medium, campaign, post:isPilotAd(content) ? content : 'none', time:now};
   } else if (['x','twitter','note'].includes(source)) {
     const normalizedSource = source === 'twitter' ? 'x' : source;
