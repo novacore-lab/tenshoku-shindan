@@ -151,6 +151,7 @@
     if (page === 'inshoku-working-hours' && placement === 'guideFoods' && sameSite(ref)) {
       if (previousPage === 'inshoku.html') return 'quizGuideFoods';
       if (previousPage === 'inshoku-first-job.html') return 'firstJobGuideFoods';
+      if (previousPage === 'inshoku-shift-check.html') return 'shiftGuideFoods';
     }
     if (page === 'inshoku-shift-check' && placement === 'shiftCheckItk') {
       if (fromRestaurantGuide) return 'shiftCheckHours';
@@ -203,7 +204,7 @@
     if (a.getAttribute('href') !== href) a.setAttribute('href',href);
   }
   const measuredPlacements = new Set([
-    'homeItk', 'quizEarlyItk', 'quizResultItk', 'guideItk', 'shiftCheckItk', 'shiftCheckHours', 'shiftCheckTokyo', 'tokyoGuideItk', 'tokyoDirectItk', 'tokyoProcessItk', 'svGuideItk', 'firstJobItk', 'guideFoods', 'quizGuideFoods', 'firstJobGuideFoods', 'svGuideFoods', 'firstJobFoods', 'earlyConsult', 'resultRegionFoods', 'resultConsult', 'stickyConsult',
+    'homeItk', 'quizEarlyItk', 'quizResultItk', 'guideItk', 'shiftCheckItk', 'shiftCheckHours', 'shiftCheckTokyo', 'tokyoGuideItk', 'tokyoDirectItk', 'tokyoProcessItk', 'svGuideItk', 'firstJobItk', 'guideFoods', 'quizGuideFoods', 'firstJobGuideFoods', 'shiftGuideFoods', 'svGuideFoods', 'firstJobFoods', 'earlyConsult', 'resultRegionFoods', 'resultConsult', 'stickyConsult',
     'articleTop', 'articleBottom', 'dainiResearchTop', 'dainiResearchBottom', 'selectionSignupOffer', 'dainiSelectionSignupOffer', 'consultationOffer', 'homeConsultationOffer', 'dainiConsultationOffer', 'hanbaiConsultationOffer', 'medicalConsultationOffer', 'sanjudaiConsultationOffer', 'quizResearchOffer', 'quizPrimaryMiidas', 'quizCompareMiidas',
   ]);
   const seenPlacements = new Set();
