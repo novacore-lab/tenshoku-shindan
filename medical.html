@@ -60,8 +60,6 @@
   .advice-item .ic{font-size:23px;flex-shrink:0;margin-top:2px}
   .advice-item b{display:block;font-size:15px;margin-bottom:2px}
   .advice-item span{font-size:13.5px;color:var(--muted)}
-  .funnel-lead{text-align:center;font-size:14.5px;font-weight:700;margin:30px 0 6px}
-  .funnel-sub{text-align:center;font-size:13px;color:var(--muted);margin-bottom:16px}
   .card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;border:1px solid var(--line)}
   .card-top{background:var(--accent-soft);padding:18px 20px;display:flex;align-items:center;gap:13px;border-bottom:1px solid var(--line)}
   .card-logo{width:50px;height:50px;border-radius:13px;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-size:25px;flex-shrink:0;box-shadow:0 4px 10px rgba(8,145,178,.25)}
@@ -93,7 +91,6 @@
   .cta:hover{transform:translateY(-2px);box-shadow:0 14px 28px rgba(16,24,40,.20)}
   .type-box{position:relative;overflow:hidden}
   .type-box::after{content:"";position:absolute;right:-44px;top:-48px;width:150px;height:150px;border-radius:50%;background:rgba(255,255,255,.08)}
-  .funnel-lead{margin-top:34px;padding-top:26px;border-top:1px dashed var(--line)}
   footer{background:linear-gradient(180deg,var(--ink),#0b1220)}
 
   /* pro-polish: プロ仕上げ（色は不変・質感のみ向上） */
@@ -186,7 +183,6 @@
 .advice-item{border-radius:10px}
 
 /* ファネル区切り：破線→accentヘアラインの実線 ------------------------------ */
-.funnel-lead{border-top:1px solid var(--hair)}
 
 /* サービスカード：黒ヘッダーの採用カード（card-tt白上書きが必須） ---------- */
 .card{border-radius:10px;border:1px solid color-mix(in srgb,var(--ink) 12%,var(--line))}
@@ -199,7 +195,6 @@
 /* CTA：唯一のベタaccent＝金彩の一撃（主役ボタンとして際立たせる） ---------- */
 .cta{border-radius:12px;letter-spacing:.03em;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 12px 22px -10px var(--glow)}
 .cta:hover{transform:translateY(-2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 18px 30px -10px var(--glow)}
-.cta-sub{border-radius:10px}
 
 .note{color:color-mix(in srgb,var(--muted) 90%,#000);letter-spacing:.02em}
 .restart{border-radius:8px;border-color:var(--line)}
@@ -208,18 +203,20 @@ footer{background:var(--nk)}
   /* cro-cvr: コンバージョン最適化レイヤー（追従CTA/安心チップ/摩擦低減） */
   .cta{min-height:56px;display:flex;align-items:center;justify-content:center}
   .cta-lead{text-align:center;font-size:13px;font-weight:700;color:var(--accent-dark);margin:0 0 11px;line-height:1.65}
-  .assure{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:11px}
-  .assure span{font-size:11.5px;color:var(--muted);border:1px solid var(--hair);border-radius:999px;padding:3px 10px}
   .hero-assure{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin-top:16px}
   .hero-assure span{font-size:11.5px;font-weight:600;letter-spacing:.02em;color:#fff;background:rgba(255,255,255,.06);border:1px solid color-mix(in srgb,var(--acc-lift) 45%,#fff);border-radius:999px;padding:5px 11px}
-  .jump-service{display:block;margin:14px auto 2px;background:none;border:none;color:var(--accent-dark);font-weight:800;font-size:14px;cursor:pointer;font-family:inherit;text-decoration:underline;text-underline-offset:3px}
   .sticky-cta{position:fixed;left:0;right:0;bottom:0;z-index:900;display:flex;align-items:center;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:var(--nk);border-top:1px solid var(--accent);box-shadow:0 -8px 24px rgba(8,10,16,.35);transform:translateY(125%);transition:transform .22s ease}
   body.show-sticky .sticky-cta{transform:translateY(0)}
   body.show-sticky main{padding-bottom:108px}
   .sc-tag{flex:none;font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--acc-lift);border:1px solid color-mix(in srgb,var(--acc-lift) 55%,#fff);border-radius:6px;padding:5px 9px}
   .sc-btn{flex:1;min-height:52px;display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:800;font-size:15px;color:#fff;text-decoration:none;background:linear-gradient(180deg,var(--accent),var(--accent-dark));border-radius:12px;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 8px 18px -8px var(--glow)}
+  .role-links{margin:20px 0;padding:12px 16px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+  .role-links summary{min-height:44px;align-content:center;cursor:pointer;font-weight:750}
+  .role-links ul{padding-inline-start:1.25em}
+  .role-links li + li{margin-top:8px}
+  .role-links a{color:var(--accent-dark);text-underline-offset:3px}
 </style>
-<script defer src="measurement.js?v=20261203-medical-consultation"></script>
+<script defer src="measurement.js?v=20261203-medical-role"></script>
 <link rel="canonical" href="https://novacore-lab.github.io/tenshoku-shindan/medical.html">
 </head>
 <body>
@@ -231,10 +228,15 @@ footer{background:var(--nk)}
   <p>3つの質問に答えるだけ。あなたの資格を活かす転職のアドバイスと、職種に特化した転職サービスを無料で診断します。</p>
 </div></header>
 <main class="wrap">
+  <details class="role-links" id="medical-specialists">
+    <summary>職種が決まっている方は、相談先を選ぶ（PR）</summary>
+    <ul id="specialist-links"></ul>
+    <p>看護師・リハビリ職・医療事務の方は、<a href="kango.html">看護師</a>・<a href="reha.html">リハビリ職</a>・<a href="iryojimu.html">医療事務</a>の診断へ進めます。</p>
+  </details>
   <div class="progress" id="progress"></div>
   <div id="quiz"></div>
   <div class="loading" id="loading"><div class="spinner"></div><p style="font-weight:700">あなたにぴったりの転職プランを診断中…</p></div>
-  <div class="result" id="result"></div>
+  <div class="result" id="result" role="region" aria-label="診断結果" tabindex="-1"></div>
 </main>
 <footer><div class="wrap">
   <p class="disc">※本ページはアフィリエイトプログラムを利用しており、サービスへの登録・利用により当サイトが報酬を得る場合があります。掲載内容は各サービスの公式情報をもとに作成しています。最新・正確な情報は各公式サイトをご確認ください。</p>
@@ -242,25 +244,30 @@ footer{background:var(--nk)}
 </div><p style="margin-top:16px"><a href="privacy.html">アクセス解析・広告について</a></p></footer>
 <script>
 const SERVICES={
- pharma:{job:'薬剤師',logo:'💊',name:'ファルマスタッフ',tag:'薬剤師転職支援25年以上／相談満足度97.7%',
-   strength:'薬剤師資格は一生モノの強力な武器。薬局・病院・企業・ドラッグストアと活躍の場が広く、働き方も自由に選べるのが魅力です。',
-   feat:['薬剤師に特化した求人を全国規模で保有','薬局・病院・ドラッグストア・企業まで幅広く対応','派遣・正社員・パートなど働き方を選べる','高時給の派遣求人やブランク復職支援も充実'],
+ pharma:{job:'薬剤師',logo:'💊',name:'ファルマスタッフ',program:'pharmastaff',tag:'薬剤師の求人・転職支援',
+   strength:'薬局や病院など、手がけたい業務と働く場所の希望を分けて考えると、求人を比べやすくなります。',
+   feat:['薬局・病院・企業などの薬剤師求人','正社員・パート・派遣の希望を相談できる'],
+   prepare:'希望のエリア、勤務先の種類、雇用形態を整理しておくと相談を始めやすくなります。',
    url:'https://px.a8.net/svt/ejp?a8mat=3Z56RD+C8KUQY+276A+5ZEMQ',cta:'無料で薬剤師求人を相談する →'},
- doctor:{job:'医師',logo:'🩺',name:'医師転職ドットコム',tag:'医師向けの転職・求人サービス',
-   strength:'医師は常に高い需要があり、条件交渉の余地が大きい職種。表に出ない好条件の非公開求人を押さえられるかが、満足度を分けます。',
-   feat:['好条件の匿名・非公開求人が豊富','高年収・条件の良い常勤/非常勤求人多数','専任コンサルタントが年収・勤務条件を交渉','スポット勤務など柔軟な働き方にも対応'],
+ doctor:{job:'医師',logo:'🩺',name:'医師転職ドットコム',program:'doctor10',tag:'医師向けの転職・求人サービス',
+   strength:'診療科と担当したい業務に加え、当直やオンコールの頻度を確認すると、勤務条件を比較できます。',
+   feat:['常勤・非常勤の医師求人','専任コンサルタントに希望条件を相談できる'],
+   prepare:'希望する診療科、勤務日数、当直の可否を整理しておくと条件を伝えやすくなります。',
    url:'https://px.a8.net/svt/ejp?a8mat=3Z4RS9+276QJU+24CC+60OXD',cta:'無料で医師求人を相談する →'},
- dental:{job:'歯科衛生士',logo:'🦷',name:'歯科転職ナビ',tag:'歯科衛生士の求人・転職サービス',
-   strength:'歯科衛生士は専門性が高く、ブランクがあっても復帰しやすい職種。だからこそ「どの歯科医院を選ぶか」で働きやすさが大きく変わります。',
-   feat:['歯科衛生士の公開求人8,000件以上を掲載','好条件・働きやすい歯科医院の求人が見つかる','ブランクあり・復職希望の方もサポート','非公開求人を含め希望に合った職場を提案'],
+ dental:{job:'歯科衛生士',logo:'🦷',name:'歯科転職ナビ',program:'shikatenshoku',tag:'歯科衛生士の求人・転職サービス',
+   strength:'予防処置や診療補助など、入職後に実際に担当する業務を確認して職場を選びましょう。',
+   feat:['歯科衛生士向けの公開求人','勤務先や条件について無料で相談できる'],
+   prepare:'希望の勤務時間、担当したい業務、復職時に必要な研修などを先に確認しておきましょう。',
    url:'https://px.a8.net/svt/ejp?a8mat=3Z4RSA+K8TNU+55RS+5YJRM',cta:'無料で歯科衛生士求人を見る →'},
- nursery:{job:'保育士',logo:'👶',name:'ほいく畑',tag:'保育士求人専門サイト',
-   strength:'保育士資格は全国どこでも通用する強み。正社員・派遣・パートと働き方を選べるので、ライフスタイルに合わせた職場が必ず見つかります。',
-   feat:['保育士の求人2,000件以上を掲載（幼稚園教諭も）','無資格・未経験OKの求人も用意','派遣・パートなど自由な働き方が選べる','専任コーディネーターが一人ひとりをサポート'],
+ nursery:{job:'保育士・幼稚園教諭',logo:'👶',name:'ほいく畑',program:'hoikubatake',tag:'保育の求人・就職支援',
+   strength:'担当する年齢や担任・保育補助の違いは、求人ごとに確かめておくと安心です。',
+   feat:['保育士や幼稚園教諭などの求人','勤務条件や必要な資格を相談できる'],
+   prepare:'保有する資格・免許と、早番や遅番に対応できる時間を伝えましょう。',
    url:'https://t.afi-b.com/visit.php?a=b8201i-X2754644&p=3919027v',cta:'無料で保育士求人を相談する →'},
- kaigo:{job:'介護士',logo:'🧑‍⚕️',name:'かいご畑',tag:'介護職の求人専門サイト',
-   strength:'介護の経験・資格は、これからますます必要とされる強み。無資格・未経験からでも始められ、資格取得の支援を受けながら着実にキャリアを積めます。',
-   feat:['介護職の公開求人6,000件以上を全国で保有','無資格・未経験OK。働きながら資格取得も目指せる','正社員・派遣・パートなど働き方を選べる','専任コーディネーターが職場探しをサポート'],
+ kaigo:{job:'介護職',logo:'🧑‍⚕️',name:'かいご畑',program:'kaigobatake',tag:'介護職の求人・就職支援',
+   strength:'続けやすい働き方を選ぶには、施設の種類や日勤・夜勤の回数を求人ごとに比べましょう。',
+   feat:['無資格・未経験でも相談できる介護求人','就業後に使える資格取得支援は対象条件を確認'],
+   prepare:'希望する施設、夜勤に入れる回数、資格取得を考えているかを伝えましょう。',
    url:'https://t.afi-b.com/visit.php?a=r8200t-z275456V&p=3919027v',cta:'無料で介護求人を相談する →'}
 };
 const QUESTIONS=[
@@ -293,30 +300,36 @@ const ADV_STATE={
 };
 let current=0;const answers=[];
 const progress=document.getElementById('progress'),quiz=document.getElementById('quiz');
+function specialistLinksHTML() {
+  return Object.values(SERVICES).map(service =>
+    `<li><a href="${service.url}" data-program="${service.program}" data-cta="medicalRoleOffer" rel="sponsored nofollow">${service.job}の相談先を見る（${service.name}）</a></li>`
+  ).join('');
+}
+document.getElementById('specialist-links').innerHTML = specialistLinksHTML();
+if (window.location.hash === '#medical-specialists') document.getElementById('medical-specialists').open = true;
 function renderProgress(){progress.innerHTML='';QUESTIONS.forEach((_,i)=>{const d=document.createElement('div');d.className='dot'+(i<current?' done':i===current?' active':'');progress.appendChild(d);});}
-function renderQuestion(){renderProgress();const q=QUESTIONS[current];quiz.innerHTML='';const card=document.createElement('div');card.className='q-card';card.innerHTML='<div class="q-step">'+q.step+' / '+QUESTIONS.length+'問</div><div class="q-text">'+q.text+'</div>';const opts=document.createElement('div');opts.className='opts';q.opts.forEach(o=>{const b=document.createElement('button');b.className='opt';b.innerHTML='<span class="ic">'+o.ic+'</span><span>'+o.label+'</span>';b.onclick=()=>{answers[current]=o.v;current++;(current<QUESTIONS.length)?renderQuestion():finish();};opts.appendChild(b);});card.appendChild(opts);if(current>0){const back=document.createElement('button');back.className='back';back.textContent='← 前の質問に戻る';back.onclick=()=>{current--;renderQuestion();};card.appendChild(back);}quiz.appendChild(card);document.getElementById('progress').scrollIntoView({behavior:'smooth',block:'start'});}
+function renderQuestion(scroll=true){renderProgress();const q=QUESTIONS[current];quiz.innerHTML='';const card=document.createElement('div');card.className='q-card';card.innerHTML='<div class="q-step">'+q.step+' / '+QUESTIONS.length+'問</div><div class="q-text">'+q.text+'</div>';const opts=document.createElement('div');opts.className='opts';q.opts.forEach(o=>{const b=document.createElement('button');b.className='opt';b.innerHTML='<span class="ic">'+o.ic+'</span><span>'+o.label+'</span>';b.onclick=()=>{answers[current]=o.v;current++;(current<QUESTIONS.length)?renderQuestion():finish();};opts.appendChild(b);});card.appendChild(opts);if(current>0){const back=document.createElement('button');back.className='back';back.textContent='← 前の質問に戻る';back.onclick=()=>{current--;renderQuestion();};card.appendChild(back);}quiz.appendChild(card);if(scroll) progress.scrollIntoView({behavior:'smooth',block:'start'});}
 function finish(){renderProgress();quiz.innerHTML='';document.getElementById('loading').classList.add('show');setTimeout(showResult,1500);}
 function adviceHTML(a){const items=[ADV_FOCUS[a[1]],ADV_STATE[a[2]]].filter(Boolean);return items.map(x=>'<div class="advice-item"><span class="ic">'+x.ic+'</span><div><b>'+x.t+'</b><span>'+x.s+'</span></div></div>').join('');}
+function specialistCard(service) {
+  return `<div class="card"><div class="card-top"><div class="card-logo">${service.logo}</div><div class="card-tt"><b>${service.name}（PR）</b><span>${service.tag}</span></div></div>
+    <div class="card-body"><ul class="feat">${service.feat.map(feature => `<li>${feature}</li>`).join('')}</ul>
+    <p class="cta-lead">${service.prepare}</p>
+    <a href="${service.url}" class="cta" data-program="${service.program}" data-cta="medicalResultOffer" rel="sponsored nofollow">${service.cta}</a></div></div>`;
+}
 function showResult(){document.getElementById('loading').classList.remove('show');const s=SERVICES[answers[0]]||SERVICES.pharma;const res=document.getElementById('result');
  const consultation = answers[2] === 'undecided'
   ? '<aside class="strength" aria-labelledby="medical-consultation-title"><h3 id="medical-consultation-title">今の職場に残るか、別の職種も考えるか迷っている方へ</h3><p>20〜34歳の方は、キャリナビの初回無料面談で、今の仕事で続けたいことと変えたい働き方を整理できます。</p><p><a href="careerconsultation.html#karinavi" data-cta="medicalConsultationGuide">キャリナビの無料相談の予約手順を見る（PR）</a></p></aside>'
   : '';
  res.innerHTML=
-  '<div class="type-box"><div class="lead">あなたにおすすめなのは</div><div class="type-name">'+s.job+'専門の転職サポート</div><div class="type-desc">'+s.job+'は専門資格職。だからこそ、職種に特化したサービスを使うのが成功の近道です。一般的な転職サイトより、専門求人や好条件の非公開求人に出会えます。</div></div>'+
-  '<div class="block-label">💪 あなたの“強み”はこれ<span class="ln"></span></div>'+
-  '<div class="strength"><span class="tag">'+s.job+'という専門性</span><p>'+s.strength+'</p></div>'+
+  '<div class="type-box"><div class="type-name">'+s.job+'の転職を考える</div><div class="type-desc">'+s.strength+'</div></div>'+consultation+specialistCard(s)+
   '<div class="block-label">🧭 あなたへのアドバイス<span class="ln"></span></div>'+
-  '<div class="advice">'+adviceHTML(answers)+'</div>'+consultation+
-  '<div class="funnel-lead">強みが言語化できた“今”が、いちばん動きやすいタイミングです。</div>'+
-  '<div class="funnel-sub">'+s.job+'専門のアドバイザーが、あなたの希望に合った職場探しを無料でサポートします。</div>'+
-  '<div class="card"><div class="card-top"><div class="card-logo">'+s.logo+'</div><div class="card-tt"><b>'+s.name+'</b><span>'+s.tag+'</span></div></div>'+
-  '<div class="card-body"><ul class="feat">'+s.feat.map(f=>'<li>'+f+'</li>').join('')+'</ul>'+
-  '<a href="'+s.url+'" class="cta">'+s.cta+'</a>'+
-  '<p class="note">登録・相談・求人紹介はすべて無料です</p></div></div>'+(answers[0]==='kaigo'?'<div class="card" style="margin-top:14px"><div class="card-top"><div class="card-logo">🏠</div><div class="card-tt"><b>クリックジョブ介護</b><span>介護職の求人専門サイト</span></div></div><div class="card-body"><ul class="feat"><li>介護職に特化した求人サイト</li><li>かいご畑と合わせて登録すると出会える求人の幅が広がる</li><li>正社員・派遣・パートなど働き方を選べる</li><li>無料で登録・相談ができる</li></ul><a href="https://t.afi-b.com/visit.php?a=i11057j-h373426u&p=3919027v" class="cta">無料で介護の求人を見る →</a><p class="note">登録・利用はすべて無料です</p></div></div>':'')+
-  '<div style="font-weight:800;font-size:16px;margin:30px 0 5px">🗂️ どの業界でも“定番”の総合サービス</div>'+'<div style="font-size:12.5px;color:var(--muted);margin-bottom:14px">求人の多くは一般に公開されていません。登録しておくほど、出会える選択肢が増えます（すべて無料）。</div>'+'<a href="https://t.afi-b.com/visit.php?a=r6873w-6276811K&p=3919027v" style="display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 15px;text-decoration:none;color:var(--ink);margin-bottom:10px"><span style="font-size:13.8px"><b>リクナビNEXT</b><br><span style="color:var(--muted);font-size:12px">求人数トップクラス。まず登録して市場を把握</span></span><span style="color:var(--accent);font-weight:800;font-size:18px">→</span></a>'+'<a href="https://t.afi-b.com/visit.php?a=968723-W528197J&p=3919027v" style="display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 15px;text-decoration:none;color:var(--ink);margin-bottom:10px"><span style="font-size:13.8px"><b>リクルートエージェント</b><br><span style="color:var(--muted);font-size:12px">非公開25万件以上＋公開約75万件。選考・交渉も代行</span></span><span style="color:var(--accent);font-weight:800;font-size:18px">→</span></a>'+'<a href="https://t.afi-b.com/visit.php?a=u9385W-K317675N&p=3919027v" style="display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 15px;text-decoration:none;color:var(--ink);margin-bottom:10px"><span style="font-size:13.8px"><b>リクルートダイレクトスカウト</b><br><span style="color:var(--muted);font-size:12px">登録して待つだけ。企業から直接スカウトが届く</span></span><span style="color:var(--accent);font-weight:800;font-size:18px">→</span></a>'+'<a href="https://t.afi-b.com/visit.php?a=X14973i-e488671W&p=3919027v" style="display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 15px;text-decoration:none;color:var(--ink);margin-bottom:10px"><span style="font-size:13.8px"><b>転職AGENT Navi</b><br><span style="color:var(--muted);font-size:12px">10万件以上の求人・300人超から相性の良い担当を紹介</span></span><span style="color:var(--accent);font-weight:800;font-size:18px">→</span></a>'+'<div style="text-align:center;font-weight:700;font-size:13.5px;color:var(--muted);margin:26px 0 12px">▼ あわせて使いたい｜応募前の企業リサーチ・選考対策に</div>'+'<div class="card"><div class="card-top"><div class="card-logo">💼</div><div class="card-tt"><b>ワンキャリア転職</b><span>企業の年収・口コミ・選考対策がわかる転職サイト</span></div></div><div class="card-body"><ul class="feat"><li>掲載企業の年収や社員クチコミを調べられます。閲覧できる範囲や条件は各ページで確認してください</li><li>実際の「選考体験談」で面接・選考の対策ができる</li><li>その企業への／からのキャリアパスがわかる</li><li>応募前の企業研究にぴったり。登録は無料</li></ul><a href="https://px.a8.net/svt/ejp?a8mat=4B650G+75SV4A+5O7E+BY642" class="cta">ワンキャリア転職の案内を見る（PR）</a><p class="note">登録・利用はすべて無料です</p></div></div>'+'<button class="restart" onclick="restart()">↺ もう一度診断する</button>';
- res.classList.add('show');window.scrollTo({top:0,behavior:'smooth'});}
+  '<div class="advice">'+adviceHTML(answers)+'</div>'+
+  (answers[0]==='kaigo'?'<div class="card" style="margin-top:14px"><div class="card-top"><div class="card-logo">🏠</div><div class="card-tt"><b>クリックジョブ介護（PR）</b><span>介護職の人材紹介</span></div></div><div class="card-body"><p>施設に直接雇用される正社員や非常勤の求人を相談できます。</p><a href="https://t.afi-b.com/visit.php?a=i11057j-h373426u&p=3919027v" class="cta" rel="sponsored nofollow">クリックジョブ介護で相談する</a></div></div>':'')+
+  '<details class="role-links"><summary>ほかの業界も含めて探す（PR）</summary><p>職種を絞らずに探したい方は、総合型の求人サービスも確認できます。</p>'+'<a href="https://t.afi-b.com/visit.php?a=r6873w-6276811K&p=3919027v" style="display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 15px;text-decoration:none;color:var(--ink);margin-bottom:10px"><span style="font-size:13.8px"><b>リクナビNEXT</b><br><span style="color:var(--muted);font-size:12px">求人数トップクラス。まず登録して市場を把握</span></span><span style="color:var(--accent);font-weight:800;font-size:18px">→</span></a>'+'<a href="https://t.afi-b.com/visit.php?a=968723-W528197J&p=3919027v" style="display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 15px;text-decoration:none;color:var(--ink);margin-bottom:10px"><span style="font-size:13.8px"><b>リクルートエージェント</b><br><span style="color:var(--muted);font-size:12px">非公開25万件以上＋公開約75万件。選考・交渉も代行</span></span><span style="color:var(--accent);font-weight:800;font-size:18px">→</span></a>'+'<a href="https://t.afi-b.com/visit.php?a=u9385W-K317675N&p=3919027v" style="display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 15px;text-decoration:none;color:var(--ink);margin-bottom:10px"><span style="font-size:13.8px"><b>リクルートダイレクトスカウト</b><br><span style="color:var(--muted);font-size:12px">登録して待つだけ。企業から直接スカウトが届く</span></span><span style="color:var(--accent);font-weight:800;font-size:18px">→</span></a>'+'<a href="https://t.afi-b.com/visit.php?a=X14973i-e488671W&p=3919027v" style="display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 15px;text-decoration:none;color:var(--ink);margin-bottom:10px"><span style="font-size:13.8px"><b>転職AGENT Navi</b><br><span style="color:var(--muted);font-size:12px">10万件以上の求人・300人超から相性の良い担当を紹介</span></span><span style="color:var(--accent);font-weight:800;font-size:18px">→</span></a>'+'<div style="text-align:center;font-weight:700;font-size:13.5px;color:var(--muted);margin:26px 0 12px">▼ あわせて使いたい｜応募前の企業リサーチ・選考対策に</div>'+'<div class="card"><div class="card-top"><div class="card-logo">💼</div><div class="card-tt"><b>ワンキャリア転職</b><span>企業の年収・口コミ・選考対策がわかる転職サイト</span></div></div><div class="card-body"><ul class="feat"><li>掲載企業の年収や社員クチコミを調べられます。閲覧できる範囲や条件は各ページで確認してください</li><li>実際の「選考体験談」で面接・選考の対策ができる</li><li>その企業への／からのキャリアパスがわかる</li><li>応募前の企業研究にぴったり。登録は無料</li></ul><a href="https://px.a8.net/svt/ejp?a8mat=4B650G+75SV4A+5O7E+BY642" class="cta">ワンキャリア転職の案内を見る（PR）</a><p class="note">登録・利用はすべて無料です</p></div></div>'+'</details>'+'<button class="restart" onclick="restart()">↺ もう一度診断する</button>';
+ res.classList.add('show');res.focus({preventScroll:true});res.scrollIntoView({behavior:'smooth',block:'start'});}
 function restart(){current=0;answers.length=0;document.getElementById('result').classList.remove('show');renderQuestion();}
-renderQuestion();
+renderQuestion(false);
 </script>
 <script>
 /* cro-cvr */
@@ -329,10 +342,10 @@ renderQuestion();
   if(!result)return;
   var bar=document.createElement('div');bar.className='sticky-cta';bar.setAttribute('aria-hidden','true');
   var tag=document.createElement('span');tag.className='sc-tag';tag.textContent='無料';
-  var btn=document.createElement('a');btn.className='sc-btn';btn.setAttribute('href','#');
+  var btn=document.createElement('a');btn.className='sc-btn';btn.tabIndex=-1;btn.rel='sponsored nofollow';btn.dataset.cta='medicalStickyOffer';
   bar.appendChild(tag);bar.appendChild(btn);document.body.appendChild(bar);
   var primaryEl=null,lastSticky=null;
-  function sticky(on){if(lastSticky===on)return;lastSticky=on;document.body.classList[on?'add':'remove']('show-sticky');bar.setAttribute('aria-hidden',on?'false':'true');}
+  function sticky(on){if(lastSticky===on)return;lastSticky=on;document.body.classList[on?'add':'remove']('show-sticky');bar.setAttribute('aria-hidden',on?'false':'true');btn.tabIndex=on?0:-1;}
   function updateSticky(){
     if(!result.classList.contains('show')||!primaryEl){sticky(false);return;}
     var rc=primaryEl.getBoundingClientRect();
@@ -341,24 +354,14 @@ renderQuestion();
   }
   window.addEventListener('scroll',updateSticky,{passive:true});
   window.addEventListener('resize',updateSticky,{passive:true});
-  function firstCta(card){var b=card.querySelector('.card-body');if(!b)return null;var k=b.children;for(var i=0;i<k.length;i++){if(k[i].classList&&k[i].classList.contains('cta'))return k[i];}return null;}
   function decorate(){
-    if(!result.classList.contains('show')){primaryEl=null;sticky(false);return;}
-    var cards=result.querySelectorAll('.card');
-    for(var i=0;i<cards.length;i++){
-      var body=cards[i].querySelector('.card-body');if(!body)continue;
-      var cta=firstCta(cards[i]);if(!cta)continue;
-      if(i===0&&!body.querySelector('.cta-lead')){cta.insertAdjacentHTML('beforebegin','<p class="cta-lead">希望する働き方・対象条件・サポート内容を確認してから、利用するサービスを選びましょう。</p>');}
-      if(!body.querySelector('.cta-sub')){var s=document.createElement('a');s.className='cta-sub';s.setAttribute('href',cta.getAttribute('href'));s.textContent='▶ 利用条件・申し込み手順を確認する';cta.insertAdjacentElement('afterend',s);}
-      var note=body.querySelector('.note');
-      if(note&&!body.querySelector('.assure')){note.insertAdjacentHTML('beforebegin','<div class="assure"><span>無料</span><span>在職中でもOK</span><span>手順は公式サイトで確認</span></div>');note.textContent='掲載内容は各サービスの公式情報をもとに記載しています';}
-    }
-    var tb=result.querySelector('.type-box');
-    if(tb&&!result.querySelector('.jump-service')){var j=document.createElement('button');j.type='button';j.className='jump-service';j.textContent='▶ あなたに合うサービスを今すぐ見る';j.addEventListener('click',function(){var c=result.querySelector('.card');if(c)c.scrollIntoView({behavior:'smooth',block:'start'});});tb.insertAdjacentElement('afterend',j);}
-    var primary=null,cs=result.querySelectorAll('.card');
-    for(var p=0;p<cs.length;p++){primary=firstCta(cs[p]);if(primary)break;}
-    if(primary){btn.setAttribute('href',primary.getAttribute('href'));btn.textContent=(primary.textContent||'無料で見てみる').replace(/\s+/g,' ').trim();primaryEl=primary;lastSticky=null;updateSticky();}
-    else{primaryEl=null;sticky(false);}
+    primaryEl=result.classList.contains('show') ? result.querySelector('[data-cta="medicalResultOffer"]') : null;
+    if(!primaryEl){btn.removeAttribute('href');sticky(false);return;}
+    btn.setAttribute('href',primaryEl.getAttribute('href'));
+    btn.dataset.program=primaryEl.dataset.program;
+    btn.textContent=primaryEl.textContent.trim();
+    lastSticky=null;
+    updateSticky();
   }
   new MutationObserver(function(){decorate();}).observe(result,{attributes:true,attributeFilter:['class']});
   if(result.classList.contains('show'))decorate();

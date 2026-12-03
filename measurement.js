@@ -208,14 +208,16 @@
   const measuredPlacements = new Set([
     'homeItk', 'quizEarlyItk', 'quizResultItk', 'guideItk', 'shiftCheckItk', 'shiftCheckHours', 'shiftCheckTokyo', 'tokyoGuideItk', 'tokyoDirectItk', 'tokyoProcessItk', 'svGuideItk', 'firstJobItk',
     'homeRegionFoods', 'guideFoods', 'quizGuideFoods', 'firstJobGuideFoods', 'shiftGuideFoods', 'shiftCheckFoods', 'tokyoGuideFoods', 'tokyoGuideFoodsHelp', 'svGuideFoods', 'firstJobFoods', 'earlyConsult', 'resultRegionFoods', 'resultConsult', 'stickyConsult',
+    'medicalRoleOffer', 'medicalResultOffer',
     'articleTop', 'articleBottom', 'dainiResearchTop', 'dainiResearchBottom', 'selectionSignupOffer', 'dainiSelectionSignupOffer', 'consultationOffer', 'homeConsultationOffer', 'dainiConsultationOffer', 'generalConsultationOffer', 'hanbaiConsultationOffer', 'medicalConsultationOffer', 'sanjudaiConsultationOffer', 'quizResearchOffer', 'quizPrimaryMiidas', 'quizCompareMiidas',
   ]);
   const seenPlacements = new Set();
   const observedLinks = new WeakSet();
   function recordPlacement(a, info) {
     const id = ctaId(a);
-    if (!measuredPlacements.has(id) || seenPlacements.has(id)) return;
-    seenPlacements.add(id);
+    const placement = id + '/' + info.program;
+    if (!measuredPlacements.has(id) || seenPlacements.has(placement)) return;
+    seenPlacements.add(placement);
     event('affiliate_cta_view',{network:info.network,program_id:info.program,cta_id:id});
   }
   const placementObserver = !disabled && typeof IntersectionObserver === 'function' ? new IntersectionObserver(entries=>{
