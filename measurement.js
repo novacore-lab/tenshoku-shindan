@@ -107,7 +107,7 @@
     'inshoku-sv-career': { cta: 'svGuideItk', reportPage: 'inshokuSvCareer' },
     'inshoku-first-job': { cta: 'firstJobItk', reportPage: 'inshokuFirstJob' },
   }[page];
-  const foodsConsultationPages = new Set(['inshoku', 'inshoku-working-hours', 'inshoku-sv-career', 'inshoku-first-job']);
+  const foodsConsultationPages = new Set(['inshoku', 'inshoku-working-hours', 'inshoku-tokyo', 'inshoku-sv-career', 'inshoku-first-job']);
   const afbQuizPage = new Map([['daini', 'secondcareer'], ['sanjudai', 'earlythirties']]).get(page);
   function affiliate(a) {
     try {
@@ -152,6 +152,7 @@
       if (previousPage === 'inshoku.html') return 'quizGuideFoods';
       if (previousPage === 'inshoku-first-job.html') return 'firstJobGuideFoods';
       if (previousPage === 'inshoku-shift-check.html') return 'shiftGuideFoods';
+      if (fromTokyoGuide) return 'tokyoGuideFoodsHelp';
     }
     if (page === 'inshoku-shift-check' && placement === 'shiftCheckItk') {
       if (fromRestaurantGuide) return 'shiftCheckHours';
@@ -204,7 +205,8 @@
     if (a.getAttribute('href') !== href) a.setAttribute('href',href);
   }
   const measuredPlacements = new Set([
-    'homeItk', 'quizEarlyItk', 'quizResultItk', 'guideItk', 'shiftCheckItk', 'shiftCheckHours', 'shiftCheckTokyo', 'tokyoGuideItk', 'tokyoDirectItk', 'tokyoProcessItk', 'svGuideItk', 'firstJobItk', 'guideFoods', 'quizGuideFoods', 'firstJobGuideFoods', 'shiftGuideFoods', 'svGuideFoods', 'firstJobFoods', 'earlyConsult', 'resultRegionFoods', 'resultConsult', 'stickyConsult',
+    'homeItk', 'quizEarlyItk', 'quizResultItk', 'guideItk', 'shiftCheckItk', 'shiftCheckHours', 'shiftCheckTokyo', 'tokyoGuideItk', 'tokyoDirectItk', 'tokyoProcessItk', 'svGuideItk', 'firstJobItk',
+    'guideFoods', 'quizGuideFoods', 'firstJobGuideFoods', 'shiftGuideFoods', 'tokyoGuideFoods', 'tokyoGuideFoodsHelp', 'svGuideFoods', 'firstJobFoods', 'earlyConsult', 'resultRegionFoods', 'resultConsult', 'stickyConsult',
     'articleTop', 'articleBottom', 'dainiResearchTop', 'dainiResearchBottom', 'selectionSignupOffer', 'dainiSelectionSignupOffer', 'consultationOffer', 'homeConsultationOffer', 'dainiConsultationOffer', 'hanbaiConsultationOffer', 'medicalConsultationOffer', 'sanjudaiConsultationOffer', 'quizResearchOffer', 'quizPrimaryMiidas', 'quizCompareMiidas',
   ]);
   const seenPlacements = new Set();
