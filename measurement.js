@@ -39,7 +39,8 @@
   const consultationPilot = page === 'careerconsultation' && isConsultationCampaign(campaign) && isPilotAd(content);
   const restaurantGuidePilot = isRestaurantCampaign(campaign) && isRestaurantPath(location) &&
     (page === 'inshoku-working-hours' || page === 'inshoku-shift-check' || isRestaurantPath(ref));
-  if (source === 'google' && medium === 'cpc' && (companyResearchPilot || restaurantGuidePilot || consultationPilot)) {
+  const shiftConsultationPilot = page === 'inshoku-shift-consult' && isRestaurantCampaign(campaign) && isPilotAd(content);
+  if (source === 'google' && medium === 'cpc' && (companyResearchPilot || restaurantGuidePilot || shiftConsultationPilot || consultationPilot)) {
     attribution = {source, medium, campaign, post:isPilotAd(content) ? content : 'none', time:now};
   } else if (['x','twitter','note'].includes(source)) {
     const normalizedSource = source === 'twitter' ? 'x' : source;
@@ -105,6 +106,7 @@
     inshoku: { cta: 'quizEarlyItk', resultCta: 'quizResultItk', reportPage: 'inshoku' },
     'inshoku-working-hours': { cta: 'guideItk', reportPage: 'inshokuWorkingHours' },
     'inshoku-shift-check': { cta: 'shiftCheckItk', reportPage: 'inshokuShiftCheck' },
+    'inshoku-shift-consult': { cta: 'shiftPilotItk', reportPage: 'inshokuShiftConsult' },
     'inshoku-tokyo': { cta: 'tokyoDirectItk', resultCta: 'tokyoProcessItk', reportPage: 'inshokuTokyo' },
     'inshoku-sv-career': { cta: 'svGuideItk', reportPage: 'inshokuSvCareer' },
     'inshoku-first-job': { cta: 'firstJobItk', reportPage: 'inshokuFirstJob' },
@@ -212,7 +214,7 @@
     if (a.getAttribute('href') !== href) a.setAttribute('href',href);
   }
   const measuredPlacements = new Set([
-    'homeItk', 'quizEarlyItk', 'quizResultItk', 'guideItk', 'shiftCheckItk', 'shiftCheckHours', 'shiftCheckTokyo', 'tokyoGuideItk', 'tokyoDirectItk', 'tokyoProcessItk', 'svGuideItk', 'firstJobItk', 'workingInterviewItk', 'workingInterviewFoods',
+    'homeItk', 'quizEarlyItk', 'quizResultItk', 'guideItk', 'shiftCheckItk', 'shiftPilotItk', 'shiftCheckHours', 'shiftCheckTokyo', 'tokyoGuideItk', 'tokyoDirectItk', 'tokyoProcessItk', 'svGuideItk', 'firstJobItk', 'workingInterviewItk', 'workingInterviewFoods',
     'homeRegionFoods', 'guideFoods', 'quizGuideFoods', 'firstJobGuideFoods', 'shiftGuideFoods', 'shiftCheckFoods', 'tokyoGuideFoods', 'tokyoProcessFoods', 'tokyoGuideFoodsHelp', 'osakaGuideFoods', 'osakaShiftFoods', 'svGuideFoods', 'firstJobFoods', 'earlyConsult', 'resultRegionFoods', 'resultConsult', 'stickyConsult',
     'medicalRoleOffer', 'medicalResultOffer',
     'chihouConsultationOffer', 'joseiConsultationOffer', 'rehaConsultationOffer',
@@ -251,8 +253,8 @@
   }
   scan();
   new MutationObserver(scan).observe(document.body,{childList:true,subtree:true});
-  if (page === 'inshoku-shift-check') {
-    const resultContext = params.get('area') === 'osaka' ? {cta_id:'osakaShiftFoods'} : undefined;
+  if (page === 'inshoku-shift-check' || page === 'inshoku-shift-consult') {
+    const resultContext = page === 'inshoku-shift-check' && params.get('area') === 'osaka' ? {cta_id:'osakaShiftFoods'} : undefined;
     document.addEventListener('shift-calculated', () => event('shift_calculator_complete',resultContext), { once:true });
   }
   if (page === 'inshoku-working-hours') {

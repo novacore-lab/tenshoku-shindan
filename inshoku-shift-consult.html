@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="東京・神奈川・千葉・埼玉で飲食の仕事を探す方へ。片づけや移動を含む帰宅時刻と終電までの余裕を試算し、応募前に確認することを整理します。">
+  <title>飲食の遅番と帰宅時刻を比べる｜首都圏の飲食転職</title>
+  <link rel="canonical" href="https://novacore-lab.github.io/tenshoku-shindan/inshoku-shift-check.html">
+  <link rel="stylesheet" href="guide.css?v=20261202-2">
+  <link rel="stylesheet" href="shift-calculator.css?v=20261204">
+  <script defer src="measurement.js?v=20261204-shift-consult"></script>
+  <script defer src="shift-calculator.js?v=20261204"></script>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <p>転職タイプ診断</p>
+      <h1>飲食の遅番から、帰宅時刻と終電までの余裕を試算する</h1>
+      <p>東京・神奈川・千葉・埼玉で求人を見比べる方へ。シフト表にある時刻に、片づけ・着替え・移動を足して、実際に帰れそうな時刻を確かめます。</p>
+    </div>
+  </header>
+  <main class="wrap">
+    <section aria-labelledby="shift-calculation">
+      <h2 id="shift-calculation">シフト終了から帰宅までを計算する</h2>
+      <form id="shift-form">
+        <p class="shift-help" id="shift-help">表示は例です。片づけまでシフトに含まれる場合は、追加時間を0分にします。深夜のシフトは、勤務が終わる日の時刻で入力してください。</p>
+        <div class="shift-fields" aria-describedby="shift-help">
+          <label>シフト表の終了時刻<input id="shift-end" type="time" step="60" value="22:30" required></label>
+          <label>片づけ・着替えの追加時間（分）<input id="shift-extra" type="number" min="0" step="1" value="30" required></label>
+          <label>職場から自宅まで（分）<input id="shift-commute" type="number" min="0" step="1" value="35" required></label>
+        </div>
+        <fieldset class="shift-train" id="last-train" aria-describedby="train-help">
+          <legend>終電までの余裕も試算する（任意）</legend>
+          <p class="shift-help" id="train-help">乗りたい電車の発車時刻と、お店を出てホームに着くまでの時間を入れます。終電の日付は、上に入力したシフト終了日を基準に選びます。</p>
+          <div class="shift-fields">
+            <label>お店の出口からホームまで（分）<input id="shift-platform" type="number" min="0" step="1"></label>
+            <label>終電の発車時刻<input id="shift-train-time" type="time" step="60"></label>
+            <label>終電が発車する日<select id="shift-train-day">
+              <option value="0">シフト終了と同じ日</option>
+              <option value="1">シフト終了の翌日</option>
+              <option value="-1">シフト終了の前日</option>
+            </select></label>
+          </div>
+        </fieldset>
+        <p><button type="submit" class="button" disabled>帰宅時刻を試算する</button></p>
+        <p id="shift-result" class="shift-result" role="status" aria-atomic="true"></p>
+      </form>
+      <div id="shift-next" hidden>
+        <p id="shift-target"></p>
+        <p><a href="#consult" data-cta="shiftPilotResultConsult">試算した退勤時刻をもとに、無料相談の案内を見る（PR）</a></p>
+        <div class="shift-memo">
+          <label for="shift-consult-memo">担当者に伝える条件のメモ</label>
+          <textarea id="shift-consult-memo" rows="4" readonly></textarea>
+          <button type="button" class="button" id="shift-copy-memo">相談メモをコピー</button>
+          <p id="shift-copy-status" class="shift-help" role="status"></p>
+        </div>
+      </div>
+      <noscript><p>例として、22時30分にシフトが終わり、片づけに30分、帰宅に35分かかると、退勤は23時、帰宅は23時35分です。</p></noscript>
+    </section>
+    <aside id="consult" class="consult" aria-labelledby="consult-title">
+      <p class="tag">【PR】この相談案内にはアフィリエイトリンクが含まれます。</p>
+      <h2 id="consult-title">希望する駅と退勤時刻から飲食の求人を相談する</h2>
+      <div data-a8-material data-program="itk" data-cta="shiftPilotItk">
+        <p>東京・神奈川・千葉・埼玉にお住まいで、この4都県で求人を探す方が対象です。この紹介は21〜48歳で日本国籍をお持ちの方が対象です。</p>
+        <p>就業中の方も選べます。転職時期が決まっていなければ、フォームで「良い求人があればいつでも」を選び、LINE・電話・SMSのいずれかでエントリーできます。</p>
+        <p><a class="button" href="https://px.a8.net/svt/ejp?a8mat=4B684F+94NG3U+3JBM+64C3M" rel="nofollow">itkの無料転職相談の案内を見る</a> <img border="0" width="1" height="1" src="https://www15.a8.net/0.gif?a8mat=4B684F+94NG3U+3JBM+64C3M" alt=""></p>
+      </div>
+      <p>担当者からの連絡があったら、働きたい駅、店を出たい時刻、連絡を確認しやすい時間帯を伝えてください。</p>
+    </aside>
+    <section aria-labelledby="shift-questions">
+      <h2 id="shift-questions">面接前に聞いておくと比べやすいこと</h2>
+      <ul>
+        <li>求人票の終業時刻に、片づけや締め作業が含まれますか？</li>
+        <li>金曜や土曜は、店を出る時刻がどのくらい遅くなりますか？</li>
+        <li>配属先や他店の応援が変わる場合は、いつ分かりますか？</li>
+      </ul>
+      <p>終電に乗り継ぎがある日は、最後に乗る路線まで確認してください。試算では、ホームに着いてから終電が発車するまでに10分の余裕を取る場合の目安も表示します。</p>
+    </section>
+  </main>
+  <footer class="wrap"><p><a href="privacy.html">アクセス解析・広告について</a></p></footer>
+</body>
+</html>
