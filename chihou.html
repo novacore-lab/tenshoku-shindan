@@ -219,7 +219,7 @@ footer{background:var(--nk)}
   .sc-tag{flex:none;font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--acc-lift);border:1px solid color-mix(in srgb,var(--acc-lift) 55%,#fff);border-radius:6px;padding:5px 9px}
   .sc-btn{flex:1;min-height:52px;display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:800;font-size:15px;color:#fff;text-decoration:none;background:linear-gradient(180deg,var(--accent),var(--accent-dark));border-radius:12px;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 8px 18px -8px var(--glow)}
 </style>
-<script defer src="measurement.js"></script>
+<script defer src="measurement.js?v=20261203-consultation-context"></script>
 <link rel="canonical" href="https://novacore-lab.github.io/tenshoku-shindan/chihou.html">
 </head>
 <body>
@@ -296,12 +296,17 @@ function adviceHTML(a){const items=[ADV_FOCUS[a[1]],ADV_STATE[a[2]]].filter(Bool
 function fullCard(key){const s=SERVICES[key];return '<div class="card"><div class="card-top"><div class="card-logo">'+s.logo+'</div><div class="card-tt"><b>'+s.name+'</b><span>'+s.tag+'</span></div></div><div class="card-body"><ul class="feat">'+s.feat.map(f=>'<li>'+f+'</li>').join('')+'</ul><a href="'+s.url+'" class="cta" target="_self">'+s.cta+'</a><p class="note">登録・相談・利用はすべて無料です</p></div></div>';}
 function miniCard(key){const s=SERVICES[key];const st='display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 15px;text-decoration:none;color:var(--ink);margin-bottom:10px';return '<a href="'+s.url+'" style="'+st+'"><span style="font-size:13.8px"><b>'+s.name+'</b><br><span style="color:var(--muted);font-size:12px">'+s.line+'</span></span><span style="color:var(--accent);font-weight:800;font-size:18px">→</span></a>';}
 function showResult(){document.getElementById('loading').classList.remove('show');const sel=answers[0];const s=SERVICES[sel]||SERVICES.ragent;const others=ORDER.filter(k=>k!==sel);const res=document.getElementById('result');
+ const wantsConsultation=answers[2]==='undecided'&&(sel==='ragent'||sel==='agentnavi');
+ const consultation=wantsConsultation
+   ? '<aside class="strength" aria-label="転職と引っ越しの順番を相談したい方へ"><strong>転職と引っ越しの順番を相談したい方へ</strong><p>希望する勤務地や引っ越しの時期が未定でも、譲れない条件から整理できます。キャリナビのオンライン相談は全国対応で、この紹介は20〜34歳の方が対象です。</p><a id="context-consultation" class="cta" href="careerconsultation.html#karinavi" data-cta="chihouConsultationGuide">無料相談の予約手順を見る（PR）</a></aside>'
+   : '';
  res.innerHTML=
   '<div class="type-box"><div class="lead">あなたに合う進め方は</div><div class="type-name">'+s.type+'</div><div class="type-desc">地方の求人は「どこで探すか」で選択肢が大きく変わります。都市部の経験は地方で重宝されることも多い。進め方に合ったサービスから動きましょう。</div></div>'+
   '<div class="block-label">🧭 転職は「情報量」で決まる<span class="ln"></span></div>'+
   '<div class="strength"><span class="tag">経験を地方で活かす</span><p>都市部で培ったスキルや職種経験は、地方では希少で歓迎されることが少なくありません。まずは全国対応の転職サービスに登録し、自分の市場価値と地方の求人状況を知ることから始めましょう。</p></div>'+
   '<div class="block-label">🧭 あなたへのアドバイス<span class="ln"></span></div>'+
   '<div class="advice">'+adviceHTML(answers)+'</div>'+
+  consultation+
   '<div class="funnel-lead">まずは、あなたに合うこの1社から。</div>'+
   '<div class="funnel-sub">登録も相談もすべて無料。今の仕事を続けながら情報を集めるだけでも大丈夫です。</div>'+
   fullCard(sel)+
@@ -326,10 +331,10 @@ renderQuestion();
   if(!result)return;
   var bar=document.createElement('div');bar.className='sticky-cta';bar.setAttribute('aria-hidden','true');
   var tag=document.createElement('span');tag.className='sc-tag';tag.textContent='無料';
-  var btn=document.createElement('a');btn.className='sc-btn';btn.setAttribute('href','#');
+  var btn=document.createElement('a');btn.className='sc-btn';btn.setAttribute('href','#');btn.tabIndex=-1;
   bar.appendChild(tag);bar.appendChild(btn);document.body.appendChild(bar);
   var primaryEl=null,lastSticky=null;
-  function sticky(on){if(lastSticky===on)return;lastSticky=on;document.body.classList[on?'add':'remove']('show-sticky');bar.setAttribute('aria-hidden',on?'false':'true');}
+  function sticky(on){if(lastSticky===on)return;lastSticky=on;document.body.classList[on?'add':'remove']('show-sticky');bar.setAttribute('aria-hidden',on?'false':'true');btn.tabIndex=on?0:-1;}
   function updateSticky(){
     if(!result.classList.contains('show')||!primaryEl){sticky(false);return;}
     var rc=primaryEl.getBoundingClientRect();
@@ -351,10 +356,10 @@ renderQuestion();
       if(note&&!body.querySelector('.assure')){note.insertAdjacentHTML('beforebegin','<div class="assure"><span>無料</span><span>在職中でもOK</span><span>手順は公式サイトで確認</span></div>');note.textContent='掲載内容は各サービスの公式情報をもとに記載しています';}
     }
     var tb=result.querySelector('.type-box');
-    if(tb&&!result.querySelector('.jump-service')){var j=document.createElement('button');j.type='button';j.className='jump-service';j.textContent='▶ あなたに合うサービスを今すぐ見る';j.addEventListener('click',function(){var c=result.querySelector('.card');if(c)c.scrollIntoView({behavior:'smooth',block:'start'});});tb.insertAdjacentElement('afterend',j);}
-    var primary=null,cs=result.querySelectorAll('.card');
-    for(var p=0;p<cs.length;p++){primary=firstCta(cs[p]);if(primary)break;}
-    if(primary){btn.setAttribute('href',primary.getAttribute('href'));btn.textContent=(primary.textContent||'無料で見てみる').replace(/\s+/g,' ').trim();primaryEl=primary;lastSticky=null;updateSticky();}
+    if(tb&&!result.querySelector('.jump-service')){var j=document.createElement('button');j.type='button';j.className='jump-service';j.textContent='あなたに合うサービスを見る';j.addEventListener('click',function(){var c=result.querySelector('#context-consultation')||result.querySelector('.card');if(c)c.scrollIntoView({behavior:'smooth',block:'start'});});tb.insertAdjacentElement('afterend',j);}
+    var primary=result.querySelector('#context-consultation'),cs=result.querySelectorAll('.card');
+    for(var p=0;!primary&&p<cs.length;p++){primary=firstCta(cs[p]);}
+    if(primary){btn.setAttribute('href',primary.getAttribute('href'));btn.dataset.cta=primary.dataset.cta||'';btn.textContent=(primary.textContent||'無料で見てみる').replace(/\s+/g,' ').trim();primaryEl=primary;lastSticky=null;updateSticky();}
     else{primaryEl=null;sticky(false);}
   }
   new MutationObserver(function(){decorate();}).observe(result,{attributes:true,attributeFilter:['class']});

@@ -135,6 +135,8 @@
     ['hanbai.html', 'hanbaiConsultationOffer'],
     ['medical.html', 'medicalConsultationOffer'],
     ['sanjudai.html', 'sanjudaiConsultationOffer'],
+    ['chihou.html', 'chihouConsultationOffer'],
+    ['josei.html', 'joseiConsultationOffer'],
   ]);
   function ctaId(a) {
     const placement = explicitPlacement(a);
@@ -209,6 +211,7 @@
     'homeItk', 'quizEarlyItk', 'quizResultItk', 'guideItk', 'shiftCheckItk', 'shiftCheckHours', 'shiftCheckTokyo', 'tokyoGuideItk', 'tokyoDirectItk', 'tokyoProcessItk', 'svGuideItk', 'firstJobItk',
     'homeRegionFoods', 'guideFoods', 'quizGuideFoods', 'firstJobGuideFoods', 'shiftGuideFoods', 'shiftCheckFoods', 'tokyoGuideFoods', 'tokyoGuideFoodsHelp', 'svGuideFoods', 'firstJobFoods', 'earlyConsult', 'resultRegionFoods', 'resultConsult', 'stickyConsult',
     'medicalRoleOffer', 'medicalResultOffer',
+    'chihouConsultationOffer', 'joseiConsultationOffer',
     'articleTop', 'articleBottom', 'dainiResearchTop', 'dainiResearchBottom', 'selectionSignupOffer', 'dainiSelectionSignupOffer', 'consultationOffer', 'homeConsultationOffer', 'dainiConsultationOffer', 'generalConsultationOffer', 'hanbaiConsultationOffer', 'medicalConsultationOffer', 'sanjudaiConsultationOffer', 'quizResearchOffer', 'quizPrimaryMiidas', 'quizCompareMiidas',
   ]);
   const seenPlacements = new Set();
