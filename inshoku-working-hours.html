@@ -13,8 +13,8 @@
   <meta property="og:image" content="https://novacore-lab.github.io/tenshoku-shindan/ogp.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="guide.css?v=20261202-2">
-  <script defer src="measurement.js?v=20261203-shift-consult"></script>
-  <script defer src="first-year-pay.js?v=20261204"></script>
+  <script defer src="measurement.js?v=20261204-pay-comparison"></script>
+  <script defer src="first-year-pay.js?v=20261204-pay-comparison"></script>
   <style>
     .pay-calculator { margin-block: 1rem; padding: 1rem; border: 1px solid #829a92; border-radius: .5rem; }
     .pay-calculator summary { cursor: pointer; font-weight: 700; }
@@ -141,6 +141,7 @@
           <button class="button" type="submit">入社から12か月分を比べる</button>
           <output id="first-year-pay-result" aria-live="polite"></output>
         </form>
+        <p id="first-year-pay-next" hidden><a href="#consult" data-cta="firstYearPayResultConsult">試算を参考に、希望の給与を無料で相談する（PR）</a></p>
       </details>
       <p class="question">「試用期間中は月給と手当がどう変わりますか。今の入社予定月だと、初回の賞与の対象になりますか？」</p>
       <p><a href="#consult" data-cta="firstYearPayConsult">希望の月給と試用期間の条件を、地域別に無料で相談する（PR）</a></p>
