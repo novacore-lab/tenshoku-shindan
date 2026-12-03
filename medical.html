@@ -219,7 +219,7 @@ footer{background:var(--nk)}
   .sc-tag{flex:none;font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--acc-lift);border:1px solid color-mix(in srgb,var(--acc-lift) 55%,#fff);border-radius:6px;padding:5px 9px}
   .sc-btn{flex:1;min-height:52px;display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:800;font-size:15px;color:#fff;text-decoration:none;background:linear-gradient(180deg,var(--accent),var(--accent-dark));border-radius:12px;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 8px 18px -8px var(--glow)}
 </style>
-<script defer src="measurement.js"></script>
+<script defer src="measurement.js?v=20261203-medical-consultation"></script>
 <link rel="canonical" href="https://novacore-lab.github.io/tenshoku-shindan/medical.html">
 </head>
 <body>
@@ -298,12 +298,15 @@ function renderQuestion(){renderProgress();const q=QUESTIONS[current];quiz.inner
 function finish(){renderProgress();quiz.innerHTML='';document.getElementById('loading').classList.add('show');setTimeout(showResult,1500);}
 function adviceHTML(a){const items=[ADV_FOCUS[a[1]],ADV_STATE[a[2]]].filter(Boolean);return items.map(x=>'<div class="advice-item"><span class="ic">'+x.ic+'</span><div><b>'+x.t+'</b><span>'+x.s+'</span></div></div>').join('');}
 function showResult(){document.getElementById('loading').classList.remove('show');const s=SERVICES[answers[0]]||SERVICES.pharma;const res=document.getElementById('result');
+ const consultation = answers[2] === 'undecided'
+  ? '<aside class="strength" aria-labelledby="medical-consultation-title"><h3 id="medical-consultation-title">今の職場に残るか、別の職種も考えるか迷っている方へ</h3><p>20〜34歳の方は、キャリナビの初回無料面談で、今の仕事で続けたいことと変えたい働き方を整理できます。</p><p><a href="careerconsultation.html#karinavi" data-cta="medicalConsultationGuide">キャリナビの無料相談の予約手順を見る（PR）</a></p></aside>'
+  : '';
  res.innerHTML=
   '<div class="type-box"><div class="lead">あなたにおすすめなのは</div><div class="type-name">'+s.job+'専門の転職サポート</div><div class="type-desc">'+s.job+'は専門資格職。だからこそ、職種に特化したサービスを使うのが成功の近道です。一般的な転職サイトより、専門求人や好条件の非公開求人に出会えます。</div></div>'+
   '<div class="block-label">💪 あなたの“強み”はこれ<span class="ln"></span></div>'+
   '<div class="strength"><span class="tag">'+s.job+'という専門性</span><p>'+s.strength+'</p></div>'+
   '<div class="block-label">🧭 あなたへのアドバイス<span class="ln"></span></div>'+
-  '<div class="advice">'+adviceHTML(answers)+'</div>'+
+  '<div class="advice">'+adviceHTML(answers)+'</div>'+consultation+
   '<div class="funnel-lead">強みが言語化できた“今”が、いちばん動きやすいタイミングです。</div>'+
   '<div class="funnel-sub">'+s.job+'専門のアドバイザーが、あなたの希望に合った職場探しを無料でサポートします。</div>'+
   '<div class="card"><div class="card-top"><div class="card-logo">'+s.logo+'</div><div class="card-tt"><b>'+s.name+'</b><span>'+s.tag+'</span></div></div>'+
