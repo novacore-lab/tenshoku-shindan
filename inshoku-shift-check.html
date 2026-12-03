@@ -30,6 +30,10 @@
     form button:disabled { background: #64716b; cursor: default; }
     .shift-help { font-size: .9rem; }
     .shift-result { margin-block: .65rem; font-weight: 700; }
+    .shift-memo label { display: block; margin-block: .75rem .25rem; font-weight: 700; }
+    .shift-memo textarea { display: block; width: 100%; margin-bottom: .5rem; padding: .5rem; border: 1px solid #829a92; border-radius: .35rem; font: inherit; color: var(--ink); resize: vertical; }
+    .shift-memo button { min-height: 44px; border: 0; font: inherit; cursor: pointer; }
+    #shift-copy-status:empty { margin: 0; }
   </style>
 </head>
 <body>
@@ -65,11 +69,17 @@
         </fieldset>
         <p><button type="submit" class="button" disabled>帰宅時刻を試算する</button></p>
         <p id="shift-result" class="shift-result" role="status" aria-atomic="true"></p>
-        <div id="shift-next" hidden>
-          <p id="shift-target"></p>
-          <p><a href="#consult" data-cta="shiftResultConsult">この退勤条件で、地域別の無料相談先を見る（PR）</a></p>
-        </div>
       </form>
+      <div id="shift-next" hidden>
+        <p id="shift-target"></p>
+        <div class="shift-memo">
+          <label for="shift-consult-memo">担当者に伝える条件のメモ</label>
+          <textarea id="shift-consult-memo" rows="4" readonly></textarea>
+          <button type="button" class="button" id="shift-copy-memo">相談メモをコピー</button>
+          <p id="shift-copy-status" class="shift-help" role="status"></p>
+        </div>
+        <p><a href="#consult" data-cta="shiftResultConsult">この退勤条件で、地域別の無料相談先を見る（PR）</a></p>
+      </div>
       <noscript><p>例として、22時30分にシフトが終わり、片づけに30分、帰宅に35分かかると、退勤は23時、帰宅は23時35分です。</p></noscript>
       <p><a href="https://x.com/intent/tweet?text=%E3%80%90PR%E3%82%92%E5%90%AB%E3%81%BF%E3%81%BE%E3%81%99%E3%80%91%E9%A3%B2%E9%A3%9F%E3%81%AE%E6%B1%82%E4%BA%BA%E3%81%A7%E3%80%8C%E7%B5%82%E9%9B%BB%E8%80%83%E6%85%AE%E3%80%8D%E3%81%8C%E6%B0%97%E3%81%AB%E3%81%AA%E3%81%A3%E3%81%9F%E3%82%89%E3%80%82%E7%89%87%E3%81%A5%E3%81%91%E3%81%A8%E7%A7%BB%E5%8B%95%E3%81%AB%E3%81%8B%E3%81%8B%E3%82%8B%E6%99%82%E9%96%93%E3%82%82%E5%85%A5%E3%82%8C%E3%81%A6%E3%80%81%E9%80%80%E5%8B%A4%E3%83%BB%E5%B8%B0%E5%AE%85%E3%81%AE%E7%9B%AE%E5%AE%89%E3%82%92%E7%84%A1%E6%96%99%E3%81%A7%E8%A9%A6%E7%AE%97%E3%81%A7%E3%81%8D%E3%81%BE%E3%81%99%E3%80%82&amp;url=https%3A%2F%2Fnovacore-lab.github.io%2Ftenshoku-shindan%2Finshoku-shift-check.html%3Futm_source%3Dx%26utm_medium%3Dsocial%26utm_campaign%3Dshiftshare%26utm_content%3Dshiftshare%23shift-calculation" data-cta="shiftShareX" target="_blank" rel="noopener">この試算ページをXで共有する</a></p>
     </section>
@@ -81,9 +91,10 @@
         <div data-a8-material data-program="itk" data-cta="shiftCheckItk">
           <h3>東京・神奈川・千葉・埼玉にお住まいで、この4都県で探す方</h3>
           <p>この紹介は21〜48歳で日本国籍をお持ちの方が対象です。</p>
-          <p>申込み後は担当者から折り返しの連絡があります。フォームの最後で、連絡を確認しやすいLINE・電話・SMSを選び、画面の案内に沿ってエントリーまで進みます。紹介された求人に応募するかは、相談してから決められます。</p>
+          <p>公式フォームでは現在のお仕事、転職希望時期、居住地、携帯電話番号などを入力し、最後にLINE・電話・SMSからエントリー方法を選びます。申込み後は担当者からの折り返しに備え、選んだ連絡方法を確認できる状態にしておきましょう。紹介された求人に応募するかは、相談してから決められます。</p>
           <a class="button" href="https://px.a8.net/svt/ejp?a8mat=4B684F+94NG3U+3JBM+64C3M" rel="nofollow">itkの無料転職相談の案内を見る</a>
           <img border="0" width="1" height="1" src="https://www15.a8.net/0.gif?a8mat=4B684F+94NG3U+3JBM+64C3M" alt="">
+          <p class="shift-help">連絡が来たら、希望の駅や退勤時刻、返信できる時間帯を伝えます。</p>
         </div>
         <div>
           <h3>この4都県の外にお住まいの方、ほかの地域も探す方</h3>
@@ -120,6 +131,9 @@
       const result = document.getElementById('shift-result');
       const next = document.getElementById('shift-next');
       const target = document.getElementById('shift-target');
+      const memo = document.getElementById('shift-consult-memo');
+      const copy = document.getElementById('shift-copy-memo');
+      const copyStatus = document.getElementById('shift-copy-status');
 
       function minutes(value) {
         const [hour, minute] = value.split(':').map(Number);
@@ -136,13 +150,39 @@
         return `${date}${hour}時${String(minute).padStart(2, '0')}分`;
       }
 
+      function hideMemo() {
+        next.hidden = true;
+        target.textContent = '';
+        memo.value = '';
+        copyStatus.textContent = '';
+      }
+
+      function showMemo(exitTime) {
+        memo.value = `希望勤務地・駅：［記入］\n退勤の目安：${clock(exitTime)}までに店を出られる働き方を相談したいです。\n連絡を確認しやすい時間帯：［記入］`;
+        next.hidden = false;
+      }
+
+      copy.addEventListener('click', async () => {
+        const draft = memo.value;
+        if (next.hidden || !draft) return;
+        try {
+          await navigator.clipboard.writeText(draft);
+          if (memo.value === draft) copyStatus.textContent = 'コピーしました。［記入］を差し替えて使えます。';
+        } catch {
+          if (memo.value !== draft) return;
+          memo.focus();
+          memo.select();
+          copyStatus.textContent = 'メモを選択しました。端末のコピー操作で取り出せます。';
+        }
+      });
+
       form.addEventListener('input', () => {
         result.textContent = '';
-        next.hidden = true;
+        hideMemo();
       });
       form.addEventListener('submit', event => {
         event.preventDefault();
-        next.hidden = true;
+        hideMemo();
         const departure = minutes(end.value) + extra.valueAsNumber;
         const arrival = departure + commute.valueAsNumber;
         if (!form.checkValidity() || !Number.isSafeInteger(departure) || !Number.isSafeInteger(arrival)) {
@@ -153,6 +193,7 @@
         const comparingTrain = Boolean(platform.value || train.value);
         if (!comparingTrain) {
           result.textContent = home;
+          showMemo(departure);
         } else {
           const stationArrival = departure + platform.valueAsNumber;
           const trainDeparture = minutes(train.value) + 1440 * Number(trainDay.value);
@@ -167,7 +208,7 @@
           const latestShift = latestExit - extra.valueAsNumber;
           if (Number.isSafeInteger(latestShift)) {
             target.textContent = `終電の10分前にホームに着くには、お店を出るのは${clock(latestExit)}まで、シフト表の終了は${clock(latestShift)}までが目安です。相談するときは、希望の店舗や駅と併せてこの時刻を伝えられます。`;
-            next.hidden = false;
+            showMemo(latestExit);
           }
         }
         document.dispatchEvent(new Event('shift-calculated'));
