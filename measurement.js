@@ -15,7 +15,7 @@
   let ref = null;
   try { ref = new URL(document.referrer); } catch (_) {}
   const sameSite = url => url?.origin === location.origin && url.pathname.startsWith(ROOT);
-  const restaurantPaths = new Set(['', 'index.html', 'inshoku.html', 'inshoku-tokyo.html', 'inshoku-working-hours.html', 'inshoku-shift-check.html', 'inshoku-sv-career.html', 'inshoku-first-job.html']);
+  const restaurantPaths = new Set(['', 'index.html', 'inshoku.html', 'inshoku-tokyo.html', 'inshoku-osaka.html', 'inshoku-working-hours.html', 'inshoku-shift-check.html', 'inshoku-sv-career.html', 'inshoku-first-job.html']);
   const isRestaurantPath = url => sameSite(url) && restaurantPaths.has(url.pathname.slice(ROOT.length));
   const isRestaurantCampaign = campaign => /^itk\d{4}(0[1-9]|1[0-2])$/.test(campaign);
   const isConsultationCampaign = campaign => /^career\d{4}(0[1-9]|1[0-2])$/.test(campaign);
@@ -109,7 +109,7 @@
     'inshoku-sv-career': { cta: 'svGuideItk', reportPage: 'inshokuSvCareer' },
     'inshoku-first-job': { cta: 'firstJobItk', reportPage: 'inshokuFirstJob' },
   }[page];
-  const foodsConsultationPages = new Set(['index', 'inshoku', 'inshoku-working-hours', 'inshoku-shift-check', 'inshoku-tokyo', 'inshoku-sv-career', 'inshoku-first-job']);
+  const foodsConsultationPages = new Set(['index', 'inshoku', 'inshoku-working-hours', 'inshoku-shift-check', 'inshoku-tokyo', 'inshoku-osaka', 'inshoku-sv-career', 'inshoku-first-job']);
   const afbQuizPage = new Map([['daini', 'secondcareer'], ['sanjudai', 'earlythirties']]).get(page);
   function affiliate(a) {
     try {
@@ -212,7 +212,7 @@
   }
   const measuredPlacements = new Set([
     'homeItk', 'quizEarlyItk', 'quizResultItk', 'guideItk', 'shiftCheckItk', 'shiftCheckHours', 'shiftCheckTokyo', 'tokyoGuideItk', 'tokyoDirectItk', 'tokyoProcessItk', 'svGuideItk', 'firstJobItk',
-    'homeRegionFoods', 'guideFoods', 'quizGuideFoods', 'firstJobGuideFoods', 'shiftGuideFoods', 'shiftCheckFoods', 'tokyoGuideFoods', 'tokyoProcessFoods', 'tokyoGuideFoodsHelp', 'svGuideFoods', 'firstJobFoods', 'earlyConsult', 'resultRegionFoods', 'resultConsult', 'stickyConsult',
+    'homeRegionFoods', 'guideFoods', 'quizGuideFoods', 'firstJobGuideFoods', 'shiftGuideFoods', 'shiftCheckFoods', 'tokyoGuideFoods', 'tokyoProcessFoods', 'tokyoGuideFoodsHelp', 'osakaGuideFoods', 'svGuideFoods', 'firstJobFoods', 'earlyConsult', 'resultRegionFoods', 'resultConsult', 'stickyConsult',
     'medicalRoleOffer', 'medicalResultOffer',
     'chihouConsultationOffer', 'joseiConsultationOffer', 'rehaConsultationOffer',
     'articleTop', 'articleBottom', 'dainiResearchTop', 'dainiResearchBottom', 'selectionSignupOffer', 'dainiSelectionSignupOffer', 'consultationOffer', 'consultationAfterPrep', 'homeConsultationOffer', 'dainiConsultationOffer', 'generalConsultationOffer', 'hanbaiConsultationOffer', 'medicalConsultationOffer', 'sanjudaiConsultationOffer', 'quizResearchOffer', 'quizPrimaryMiidas', 'quizCompareMiidas',
