@@ -34,4 +34,8 @@ main section > p { margin: .55rem 0; }
 .offers .button { margin-top: auto; }
 .tag { font-size: .875rem; font-weight: 700; }
 .button { display: inline-block; padding: .65rem 1rem; border-radius: .45rem; background: var(--accent); color: #fff; font-weight: 700; }
+#consultation-memo { display: block; width: 100%; max-width: 34rem; padding: .65rem; resize: vertical; border: 1px solid var(--line); border-radius: .45rem; background: #fff; color: var(--ink); font: inherit; }
+#copy-consultation-memo { border: 0; font-family: inherit; font-size: 1rem; cursor: pointer; }
+#copy-consultation-memo[hidden] { display: none; }
+#consultation-memo:focus-visible, #copy-consultation-memo:focus-visible { outline: 3px solid #cb7c20; outline-offset: 4px; }
 footer { padding-bottom: 1.25rem; font-size: .875rem; }

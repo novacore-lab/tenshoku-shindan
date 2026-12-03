@@ -264,6 +264,9 @@
   if (page === 'inshoku-working-hours') {
     document.addEventListener('first-year-pay-calculated', () => event('first_year_pay_calculator_complete'), { once:true });
   }
+  if (page === 'careerconsultation') {
+    document.addEventListener('career-consultation-memo-copied', () => event('career_consultation_memo_copy'), { once:true });
+  }
   let started = false;
   document.addEventListener('click',function(e){
     if (e.target.closest('#quiz .opt')) {
