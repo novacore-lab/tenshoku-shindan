@@ -131,6 +131,7 @@
     ['', 'homeConsultationOffer'],
     ['index.html', 'homeConsultationOffer'],
     ['daini.html', 'dainiConsultationOffer'],
+    ['general.html', 'generalConsultationOffer'],
     ['hanbai.html', 'hanbaiConsultationOffer'],
     ['medical.html', 'medicalConsultationOffer'],
     ['sanjudai.html', 'sanjudaiConsultationOffer'],
@@ -207,7 +208,7 @@
   const measuredPlacements = new Set([
     'homeItk', 'quizEarlyItk', 'quizResultItk', 'guideItk', 'shiftCheckItk', 'shiftCheckHours', 'shiftCheckTokyo', 'tokyoGuideItk', 'tokyoDirectItk', 'tokyoProcessItk', 'svGuideItk', 'firstJobItk',
     'homeRegionFoods', 'guideFoods', 'quizGuideFoods', 'firstJobGuideFoods', 'shiftGuideFoods', 'tokyoGuideFoods', 'tokyoGuideFoodsHelp', 'svGuideFoods', 'firstJobFoods', 'earlyConsult', 'resultRegionFoods', 'resultConsult', 'stickyConsult',
-    'articleTop', 'articleBottom', 'dainiResearchTop', 'dainiResearchBottom', 'selectionSignupOffer', 'dainiSelectionSignupOffer', 'consultationOffer', 'homeConsultationOffer', 'dainiConsultationOffer', 'hanbaiConsultationOffer', 'medicalConsultationOffer', 'sanjudaiConsultationOffer', 'quizResearchOffer', 'quizPrimaryMiidas', 'quizCompareMiidas',
+    'articleTop', 'articleBottom', 'dainiResearchTop', 'dainiResearchBottom', 'selectionSignupOffer', 'dainiSelectionSignupOffer', 'consultationOffer', 'homeConsultationOffer', 'dainiConsultationOffer', 'generalConsultationOffer', 'hanbaiConsultationOffer', 'medicalConsultationOffer', 'sanjudaiConsultationOffer', 'quizResearchOffer', 'quizPrimaryMiidas', 'quizCompareMiidas',
   ]);
   const seenPlacements = new Set();
   const observedLinks = new WeakSet();
