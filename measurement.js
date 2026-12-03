@@ -124,7 +124,9 @@
   function explicitPlacement(a) {
     return a.dataset.cta || a.closest('[data-a8-material]')?.dataset.cta;
   }
-  const consultationQuizPlacements = new Map([
+  const consultationEntryPlacements = new Map([
+    ['', 'homeConsultationOffer'],
+    ['index.html', 'homeConsultationOffer'],
     ['daini.html', 'dainiConsultationOffer'],
     ['hanbai.html', 'hanbaiConsultationOffer'],
     ['sanjudai.html', 'sanjudaiConsultationOffer'],
@@ -132,8 +134,8 @@
   function ctaId(a) {
     const placement = explicitPlacement(a);
     const previousPage = sameSite(ref) ? ref.pathname.slice(ROOT.length) : '';
-    if (page === 'careerconsultation' && placement === 'consultationOffer') {
-      return consultationQuizPlacements.get(previousPage) || placement;
+    if (page === 'careerconsultation' && placement === 'consultationOffer' && sameSite(ref)) {
+      return consultationEntryPlacements.get(previousPage) || placement;
     }
     if (page === 'companyresearch' && previousPage === 'daini.html') {
       if (placement === 'articleTop') return 'dainiResearchTop';
@@ -194,7 +196,7 @@
   }
   const measuredPlacements = new Set([
     'homeItk', 'quizEarlyItk', 'quizResultItk', 'guideItk', 'shiftCheckItk', 'shiftCheckHours', 'shiftCheckTokyo', 'tokyoGuideItk', 'tokyoDirectItk', 'tokyoProcessItk', 'svGuideItk', 'firstJobItk', 'guideFoods', 'quizGuideFoods', 'svGuideFoods', 'firstJobFoods', 'earlyConsult', 'resultRegionFoods', 'resultConsult', 'stickyConsult',
-    'articleTop', 'articleBottom', 'dainiResearchTop', 'dainiResearchBottom', 'consultationOffer', 'dainiConsultationOffer', 'hanbaiConsultationOffer', 'sanjudaiConsultationOffer', 'quizResearchOffer', 'quizPrimaryMiidas', 'quizCompareMiidas',
+    'articleTop', 'articleBottom', 'dainiResearchTop', 'dainiResearchBottom', 'consultationOffer', 'homeConsultationOffer', 'dainiConsultationOffer', 'hanbaiConsultationOffer', 'sanjudaiConsultationOffer', 'quizResearchOffer', 'quizPrimaryMiidas', 'quizCompareMiidas',
   ]);
   const seenPlacements = new Set();
   const observedLinks = new WeakSet();
