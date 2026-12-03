@@ -246,9 +246,9 @@ footer{background:var(--nk)}
 </div><p style="margin-top:16px"><a href="privacy.html">アクセス解析・広告について</a></p></footer>
 <script>
 const SERVICES={
- miidas:{type:'まず自分を知りたい「自己分析」タイプ',logo:'🔎',name:'ミイダス',tag:'可能性診断で適職・市場価値がわかる',line:'診断で適職・市場価値がわかる',
-   feat:['コンピテンシー診断で「向いている仕事」が分かる','市場価値・適正年収を無料で診断できる','利用企業44万社以上','書類選考なしの面接確約オファーも届く'],
-   url:'https://px.a8.net/svt/ejp?a8mat=3T26WS+D5X7PM+3AW0+61RIA',cta:'無料で可能性診断を受ける →'},
+ miidas:{type:'まず自分を知りたい「自己分析」タイプ',logo:'🔎',name:'ミイダス',tag:'仕事で活かせる強みや行動の傾向を整理',line:'無料登録後に、仕事の特性を診断',
+   feat:['コンピテンシー診断で、仕事で活かせる強みや行動の傾向を整理できます','市場価値診断では、似た経歴の人の年収実績を参考にできます'],
+   url:'https://px.a8.net/svt/ejp?a8mat=3T26WS+D5X7PM+3AW0+61RIA',cta:'ミイダスの無料登録へ（PR）'},
  ragent:{type:'プロと二人三脚「じっくり相談」タイプ',logo:'🤝',name:'リクルートエージェント',tag:'非公開求人が豊富な総合エージェント',line:'非公開25万件以上。プロが伴走',
    feat:['非公開25万件以上＋公開約75万件','専任アドバイザーが選考対策・条件交渉を代行','転職決定数の実績が豊富','はじめての転職でも安心のサポート'],
    url:'https://t.afi-b.com/visit.php?a=968723-W528197J&p=3919027v',cta:'無料で求人を紹介してもらう →'},
@@ -297,8 +297,23 @@ function renderProgress(){progress.innerHTML='';QUESTIONS.forEach((_,i)=>{const 
 function renderQuestion(){renderProgress();const q=QUESTIONS[current];quiz.innerHTML='';const card=document.createElement('div');card.className='q-card';card.innerHTML='<div class="q-step">'+q.step+' / '+QUESTIONS.length+'問</div><div class="q-text">'+q.text+'</div>';const opts=document.createElement('div');opts.className='opts';q.opts.forEach(o=>{const b=document.createElement('button');b.className='opt';b.innerHTML='<span class="ic">'+o.ic+'</span><span>'+o.label+'</span>';b.onclick=()=>{answers[current]=o.v;current++;(current<QUESTIONS.length)?renderQuestion():finish();};opts.appendChild(b);});card.appendChild(opts);if(current>0){const back=document.createElement('button');back.className='back';back.textContent='← 前の質問に戻る';back.onclick=()=>{current--;renderQuestion();};card.appendChild(back);}quiz.appendChild(card);document.getElementById('progress').scrollIntoView({behavior:'smooth',block:'start'});}
 function finish(){renderProgress();quiz.innerHTML='';document.getElementById('loading').classList.add('show');setTimeout(showResult,1500);}
 function adviceHTML(a){const items=[ADV_FOCUS[a[1]],ADV_STATE[a[2]]].filter(Boolean);return items.map(x=>'<div class="advice-item"><span class="ic">'+x.ic+'</span><div><b>'+x.t+'</b><span>'+x.s+'</span></div></div>').join('');}
-function fullCard(key){const s=SERVICES[key];return '<div class="card"><div class="card-top"><div class="card-logo">'+s.logo+'</div><div class="card-tt"><b>'+s.name+'</b><span>'+s.tag+'</span></div></div><div class="card-body"><ul class="feat">'+s.feat.map(f=>'<li>'+f+'</li>').join('')+'</ul><a href="'+s.url+'" class="cta" target="_self">'+s.cta+'</a><p class="note">登録・相談・利用はすべて無料です</p></div></div>';}
-function miniCard(key){const s=SERVICES[key];const st='display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 15px;text-decoration:none;color:var(--ink);margin-bottom:10px';return '<a href="'+s.url+'" style="'+st+'"><span style="font-size:13.8px"><b>'+s.name+'</b><br><span style="color:var(--muted);font-size:12px">'+s.line+'</span></span><span style="color:var(--accent);font-weight:800;font-size:18px">→</span></a>';}
+function fullCard(key) {
+  const s = SERVICES[key];
+  const isMiidas = key === 'miidas';
+  const placement = isMiidas ? ' data-program="miidas" data-cta="quizPrimaryMiidas" rel="sponsored nofollow"' : '';
+  const instructions = isMiidas ? '<p class="cta-lead">無料登録を済ませたあと、マイページからコンピテンシー診断を受けられます。診断は20分が目安です。</p>' : '';
+  const note = isMiidas ? '公式サイトへ移動します。' : '登録・相談・利用はすべて無料です';
+  return `<div class="card"><div class="card-top"><div class="card-logo">${s.logo}</div><div class="card-tt"><b>${s.name}</b><span>${s.tag}</span></div></div>
+    <div class="card-body"><ul class="feat">${s.feat.map(feature => `<li>${feature}</li>`).join('')}</ul>${instructions}
+    <a href="${s.url}" class="cta" target="_self"${placement}>${s.cta}</a><p class="note">${note}</p></div></div>`;
+}
+function miniCard(key) {
+  const s = SERVICES[key];
+  const style = 'display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 15px;text-decoration:none;color:var(--ink);margin-bottom:10px';
+  const placement = key === 'miidas' ? ' data-program="miidas" data-cta="quizCompareMiidas" rel="sponsored nofollow"' : '';
+  const label = key === 'miidas' ? `${s.name}（PR）` : s.name;
+  return `<a href="${s.url}" style="${style}"${placement}><span style="font-size:13.8px"><b>${label}</b><br><span style="color:var(--muted);font-size:12px">${s.line}</span></span><span style="color:var(--accent);font-weight:800;font-size:18px">→</span></a>`;
+}
 function showResult(){document.getElementById('loading').classList.remove('show');const sel=answers[0];const s=SERVICES[sel]||SERVICES.ragent;const others=ORDER.filter(k=>k!==sel);const res=document.getElementById('result');
  const wantsConsultation = answers[2] === 'undecided' && (sel === 'ragent' || sel === 'agentnavi');
  const consultation = wantsConsultation ? `
@@ -357,6 +372,7 @@ renderQuestion();
     for(var i=0;i<cards.length;i++){
       var body=cards[i].querySelector('.card-body');if(!body)continue;
       var cta=firstCta(cards[i]);if(!cta)continue;
+      if(cta.dataset.program==='miidas')continue;
       if(i===0&&!body.querySelector('.cta-lead')){cta.insertAdjacentHTML('beforebegin','<p class="cta-lead">希望する働き方・対象条件・サポート内容を確認してから、利用するサービスを選びましょう。</p>');}
       if(!body.querySelector('.cta-sub')){var s=document.createElement('a');s.className='cta-sub';s.setAttribute('href',cta.getAttribute('href'));s.textContent='▶ 利用条件・申し込み手順を確認する';cta.insertAdjacentElement('afterend',s);}
       var note=body.querySelector('.note');
