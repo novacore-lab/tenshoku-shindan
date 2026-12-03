@@ -17,7 +17,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image:alt" content="夜の飲食店と「終電、間に合う？ 飲食の退勤時刻を試算」の文字">
   <link rel="stylesheet" href="guide.css?v=20261202-2">
-  <script defer src="measurement.js?v=20261203-shift-sharing"></script>
+  <script defer src="measurement.js?v=20261204-osaka-shift"></script>
   <style>
     .shift-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: .75rem; }
     .shift-fields label { display: grid; gap: .25rem; font-weight: 600; }
@@ -72,7 +72,11 @@
       </form>
       <div id="shift-next" hidden>
         <p id="shift-target"></p>
-        <p><a href="#consult" data-cta="shiftResultConsult">この退勤条件で、地域別の無料相談先を見る（PR）</a></p>
+        <div id="shift-osaka-next" hidden>
+          <p>大阪市で探す方は、希望のエリアと、この試算で出た退勤の目安を担当者に相談できます。</p>
+          <p><a class="button" data-program="foodslabo" data-cta="osakaShiftFoods" href="https://www.rentracks.jp/adx/r.html?idx=0.57954.382823.3623.5462&amp;dna=77604" rel="sponsored nofollow">フーズラボに大阪市の求人を無料で相談（PR）</a></p>
+        </div>
+        <p><a id="shift-region-link" href="#consult" data-cta="shiftResultConsult">この退勤条件で、地域別の無料相談先を見る（PR）</a></p>
         <div class="shift-memo">
           <label for="shift-consult-memo">担当者に伝える条件のメモ</label>
           <textarea id="shift-consult-memo" rows="4" readonly></textarea>
@@ -141,9 +145,16 @@
       const result = document.getElementById('shift-result');
       const next = document.getElementById('shift-next');
       const target = document.getElementById('shift-target');
+      const osaka = new URLSearchParams(location.search).get('area') === 'osaka';
+      const osakaNext = document.getElementById('shift-osaka-next');
+      const regionLink = document.getElementById('shift-region-link');
       const memo = document.getElementById('shift-consult-memo');
       const copy = document.getElementById('shift-copy-memo');
       const copyStatus = document.getElementById('shift-copy-status');
+      if (osaka) {
+        osakaNext.hidden = false;
+        regionLink.textContent = '地域別の無料相談先も見る（PR）';
+      }
 
       function minutes(value) {
         const [hour, minute] = value.split(':').map(Number);
@@ -168,7 +179,8 @@
       }
 
       function showMemo(exitTime) {
-        memo.value = `希望勤務地・駅：［記入］\n退勤の目安：${clock(exitTime)}までに店を出られる働き方を相談したいです。\n連絡を確認しやすい時間帯：［記入］`;
+        const workplace = osaka ? '大阪市［区・最寄り駅を記入］' : '［記入］';
+        memo.value = `希望勤務地・駅：${workplace}\n退勤の目安：${clock(exitTime)}までに店を出られる働き方を相談したいです。\n連絡を確認しやすい時間帯：［記入］`;
         next.hidden = false;
       }
 

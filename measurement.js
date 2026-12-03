@@ -212,7 +212,7 @@
   }
   const measuredPlacements = new Set([
     'homeItk', 'quizEarlyItk', 'quizResultItk', 'guideItk', 'shiftCheckItk', 'shiftCheckHours', 'shiftCheckTokyo', 'tokyoGuideItk', 'tokyoDirectItk', 'tokyoProcessItk', 'svGuideItk', 'firstJobItk',
-    'homeRegionFoods', 'guideFoods', 'quizGuideFoods', 'firstJobGuideFoods', 'shiftGuideFoods', 'shiftCheckFoods', 'tokyoGuideFoods', 'tokyoProcessFoods', 'tokyoGuideFoodsHelp', 'osakaGuideFoods', 'svGuideFoods', 'firstJobFoods', 'earlyConsult', 'resultRegionFoods', 'resultConsult', 'stickyConsult',
+    'homeRegionFoods', 'guideFoods', 'quizGuideFoods', 'firstJobGuideFoods', 'shiftGuideFoods', 'shiftCheckFoods', 'tokyoGuideFoods', 'tokyoProcessFoods', 'tokyoGuideFoodsHelp', 'osakaGuideFoods', 'osakaShiftFoods', 'svGuideFoods', 'firstJobFoods', 'earlyConsult', 'resultRegionFoods', 'resultConsult', 'stickyConsult',
     'medicalRoleOffer', 'medicalResultOffer',
     'chihouConsultationOffer', 'joseiConsultationOffer', 'rehaConsultationOffer',
     'articleTop', 'articleBottom', 'dainiResearchTop', 'dainiResearchBottom', 'selectionSignupOffer', 'dainiSelectionSignupOffer', 'consultationOffer', 'consultationAfterPrep', 'homeConsultationOffer', 'dainiConsultationOffer', 'generalConsultationOffer', 'hanbaiConsultationOffer', 'medicalConsultationOffer', 'sanjudaiConsultationOffer', 'quizResearchOffer', 'quizPrimaryMiidas', 'quizCompareMiidas',
@@ -251,7 +251,8 @@
   scan();
   new MutationObserver(scan).observe(document.body,{childList:true,subtree:true});
   if (page === 'inshoku-shift-check') {
-    document.addEventListener('shift-calculated', () => event('shift_calculator_complete'), { once:true });
+    const resultContext = params.get('area') === 'osaka' ? {cta_id:'osakaShiftFoods'} : undefined;
+    document.addEventListener('shift-calculated', () => event('shift_calculator_complete',resultContext), { once:true });
   }
   if (page === 'inshoku-working-hours') {
     document.addEventListener('first-year-pay-calculated', () => event('first_year_pay_calculator_complete'), { once:true });
