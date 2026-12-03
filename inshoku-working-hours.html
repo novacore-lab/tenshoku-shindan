@@ -14,7 +14,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="guide.css?v=20261202-2">
   <script defer src="measurement.js?v=20261204-pay-comparison"></script>
-  <script defer src="first-year-pay.js?v=20261204-pay-comparison"></script>
+  <script defer src="first-year-pay.js?v=20261204-pay-memo"></script>
   <style>
     .pay-calculator { margin-block: 1rem; padding: 1rem; border: 1px solid #829a92; border-radius: .5rem; }
     .pay-calculator summary { cursor: pointer; font-weight: 700; }
@@ -24,8 +24,10 @@
     .pay-grid label { display: grid; gap: .2rem; }
     .pay-grid input { width: 100%; min-height: 44px; padding: .35rem .5rem; border: 1px solid #829a92; border-radius: .35rem; font: inherit; color: var(--ink); }
     .pay-calculator button { min-height: 44px; border: 0; cursor: pointer; font: inherit; }
-    .pay-calculator :is(input, button, summary):focus-visible { outline: 3px solid #cb7c20; outline-offset: 4px; }
+    .pay-calculator :is(input, textarea, button, summary):focus-visible { outline: 3px solid #cb7c20; outline-offset: 4px; }
     .pay-calculator output { display: block; margin-top: .75rem; font-weight: 700; }
+    .pay-memo label { display: block; font-weight: 700; }
+    .pay-memo textarea { display: block; width: 100%; margin-block: .35rem .6rem; padding: .5rem; border: 1px solid #829a92; border-radius: .35rem; color: var(--ink); font: inherit; }
   </style>
 </head>
 <body>
@@ -141,7 +143,15 @@
           <button class="button" type="submit">入社から12か月分を比べる</button>
           <output id="first-year-pay-result" aria-live="polite"></output>
         </form>
-        <p id="first-year-pay-next" hidden><a href="#consult" data-cta="firstYearPayResultConsult">試算を参考に、希望の給与を無料で相談する（PR）</a></p>
+        <div id="first-year-pay-next" hidden>
+          <p><a href="#consult" data-cta="firstYearPayResultConsult">試算を参考に、希望の給与を無料で相談する（PR）</a></p>
+          <div class="pay-memo">
+            <label for="first-year-pay-memo">求人の相談や面接に使えるメモ</label>
+            <textarea id="first-year-pay-memo" rows="6" readonly></textarea>
+            <button id="copy-first-year-pay-memo" class="button" type="button">相談メモをコピー</button>
+            <p id="first-year-pay-copy-status" role="status" aria-atomic="true"></p>
+          </div>
+        </div>
       </details>
       <p class="question">「試用期間中は月給と手当がどう変わりますか。今の入社予定月だと、初回の賞与の対象になりますか？」</p>
       <p><a href="#consult" data-cta="firstYearPayConsult">希望の月給と試用期間の条件を、地域別に無料で相談する（PR）</a></p>
