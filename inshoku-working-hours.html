@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>飲食の転職で確認したい退勤時間・休み・月給｜転職タイプ診断</title>
-  <meta name="description" content="飲食の求人で確認したい退勤時間、希望休の締切とシフトの通知日、年間休日、育児中の時短勤務、月給の内訳。面接で使える質問例も紹介します。">
+  <meta name="description" content="飲食の求人で確認したい退勤時間、休み、月給の内訳。試用期間と初年度の賞与を含めた2件の求人の給与を試算し、面接で聞くことを整理できます。">
   <link rel="canonical" href="https://novacore-lab.github.io/tenshoku-shindan/inshoku-working-hours.html">
   <meta property="og:type" content="article">
   <meta property="og:title" content="飲食の転職で確認したい退勤時間・休み・月給">
@@ -14,6 +14,19 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="guide.css?v=20261202-2">
   <script defer src="measurement.js?v=20261203-shift-consult"></script>
+  <script defer src="first-year-pay.js?v=20261204"></script>
+  <style>
+    .pay-calculator { margin-block: 1rem; padding: 1rem; border: 1px solid #829a92; border-radius: .5rem; }
+    .pay-calculator summary { cursor: pointer; font-weight: 700; }
+    .pay-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: .75rem; margin-block: .75rem; }
+    .pay-grid fieldset { display: grid; gap: .65rem; min-width: 0; border: 1px solid #829a92; border-radius: .4rem; padding: .75rem; }
+    .pay-grid legend { padding-inline: .25rem; font-weight: 700; }
+    .pay-grid label { display: grid; gap: .2rem; }
+    .pay-grid input { width: 100%; min-height: 44px; padding: .35rem .5rem; border: 1px solid #829a92; border-radius: .35rem; font: inherit; color: var(--ink); }
+    .pay-calculator button { min-height: 44px; border: 0; cursor: pointer; font: inherit; }
+    .pay-calculator :is(input, button, summary):focus-visible { outline: 3px solid #cb7c20; outline-offset: 4px; }
+    .pay-calculator output { display: block; margin-top: .75rem; font-weight: 700; }
+  </style>
 </head>
 <body>
   <header class="hero">
@@ -104,6 +117,31 @@
         </tbody>
       </table>
       <p>賞与の欄に「年2回」や「前年度実績」と書かれていても、初回に受け取れるかは、入社時期や算定期間などで変わります。支給額が分からない間は給与の比較表に入れず、分かったときに加えましょう。<a href="https://www.hellowork.mhlw.go.jp/enterprise/ent_inputmethod03.html">ハローワークの求人票の入力項目を見る</a></p>
+      <details class="pay-calculator" id="first-year-pay-calculator" hidden>
+        <summary>気になる2件の求人で、初年度の給与を試算する</summary>
+        <p id="first-year-pay-help">比較表の例が入っています。求人票に合わせて、月単位で税や社会保険料を引く前の金額を入力します。初年度に受け取れる賞与が確認できた場合は、その合計額を入れます。入力値はこの画面内だけで計算します。</p>
+        <form id="first-year-pay-form" aria-describedby="first-year-pay-help" novalidate>
+          <div class="pay-grid">
+            <fieldset>
+              <legend>求人A</legend>
+              <label>試用期間（か月）<input data-pay-months type="number" min="0" max="12" step="1" inputmode="numeric" value="3" required></label>
+              <label>試用期間の月給（円）<input data-pay-trial type="number" min="0" step="1" inputmode="numeric" value="260000"></label>
+              <label>試用期間後の月給（円）<input data-pay-regular type="number" min="0" step="1" inputmode="numeric" value="300000"></label>
+              <label>初年度の賞与合計（円・任意）<input data-pay-bonus type="number" min="0" step="1" inputmode="numeric"></label>
+            </fieldset>
+            <fieldset>
+              <legend>求人B</legend>
+              <label>試用期間（か月）<input data-pay-months type="number" min="0" max="12" step="1" inputmode="numeric" value="0" required></label>
+              <label>試用期間の月給（円）<input data-pay-trial type="number" min="0" step="1" inputmode="numeric"></label>
+              <label>試用期間後の月給（円）<input data-pay-regular type="number" min="0" step="1" inputmode="numeric" value="290000"></label>
+              <label>初年度の賞与合計（円・任意）<input data-pay-bonus type="number" min="0" step="1" inputmode="numeric"></label>
+            </fieldset>
+          </div>
+          <p>試用期間がなければ0か月を入力します。初年度の賞与は支給額を確認できた場合に入力します。月の途中で月給が変わる場合は、日割りの方法を応募先に確認してください。</p>
+          <button class="button" type="submit">入社から12か月分を比べる</button>
+          <output id="first-year-pay-result" aria-live="polite"></output>
+        </form>
+      </details>
       <p class="question">「試用期間中は月給と手当がどう変わりますか。今の入社予定月だと、初回の賞与の対象になりますか？」</p>
       <p><a href="#consult" data-cta="firstYearPayConsult">希望の月給と試用期間の条件を、地域別に無料で相談する（PR）</a></p>
     </section>
