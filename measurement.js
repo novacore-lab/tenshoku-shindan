@@ -44,11 +44,13 @@
   } else if (['x','twitter','note'].includes(source)) {
     const normalizedSource = source === 'twitter' ? 'x' : source;
     const regularXCampaign = normalizedSource === 'x' && /^daily\d{4}(0[1-9]|1[0-2])$/.test(campaign);
+    const shiftShare = page === 'inshoku-shift-check' && normalizedSource === 'x' &&
+      medium === 'social' && campaign === 'shiftshare' && content === 'shiftshare';
     const post = normalizedSource === 'x' && /^\d{1,20}$/.test(content) ? 'p' + content : content;
     attribution = {source:normalizedSource,
       medium:['social','paidSocial'].includes(medium) ? medium : 'social',
-      campaign:/^test\d{6}$/.test(campaign) || regularXCampaign ? campaign : 'none',
-      post:/^(p\d{1,20}|profile|pinned)$/.test(post) ? post : 'none',time:now};
+      campaign:/^test\d{6}$/.test(campaign) || regularXCampaign || shiftShare ? campaign : 'none',
+      post:/^(p\d{1,20}|profile|pinned)$/.test(post) || shiftShare ? post : 'none',time:now};
   }
   attribution.time = now;
   try { if (!disabled) sessionStorage.setItem(KEY, JSON.stringify(attribution)); } catch (_) {}
@@ -261,6 +263,8 @@
     const a = e.target.closest('a'); if (!a) return;
     const info = affiliate(a);
     if (info) recordClick(a, info);
+    else if (page === 'inshoku-shift-check' && a.dataset.cta === 'shiftShareX' &&
+      a.origin === 'https://x.com' && a.pathname === '/intent/tweet') event('share_open',{platform:'x',transport_type:'beacon'});
     else if (a.origin === location.origin && /\.html$/.test(a.pathname)) event('internal_click',{destination_id:articleId(a.pathname.split('/').pop().replace(/\.html$/,'')),cta_id:clean(a.dataset.cta,'navigation')});
     else if (a.origin === location.origin && a.pathname === ROOT && a.hash === '#itk-quick-title') event('internal_click',{destination_id:'index',cta_id:clean(a.dataset.cta,'navigation'),transport_type:'beacon'});
   },true);
