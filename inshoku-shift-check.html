@@ -55,6 +55,10 @@
         </fieldset>
         <p><button type="submit" class="button" disabled>帰宅時刻を試算する</button></p>
         <p id="shift-result" class="shift-result" role="status" aria-atomic="true"></p>
+        <div id="shift-next" hidden>
+          <p id="shift-target"></p>
+          <p><a href="#consult" data-cta="shiftResultConsult">この退勤条件で、地域別の無料相談先を見る（PR）</a></p>
+        </div>
       </form>
       <noscript><p>例として、22時30分にシフトが終わり、片づけに30分、帰宅に35分かかると、退勤は23時、帰宅は23時35分です。</p></noscript>
     </section>
@@ -103,6 +107,8 @@
       const train = document.getElementById('shift-train-time');
       const trainDay = document.getElementById('shift-train-day');
       const result = document.getElementById('shift-result');
+      const next = document.getElementById('shift-next');
+      const target = document.getElementById('shift-target');
 
       function minutes(value) {
         const [hour, minute] = value.split(':').map(Number);
@@ -111,15 +117,21 @@
 
       function clock(total) {
         const day = Math.floor(total / 1440);
-        const hour = Math.floor(total % 1440 / 60);
-        const minute = total % 60;
-        const date = day === 0 ? '' : day === 1 ? '翌日' : `${day}日後の`;
+        const withinDay = ((total % 1440) + 1440) % 1440;
+        const hour = Math.floor(withinDay / 60);
+        const minute = withinDay % 60;
+        const date = day === 0 ? '' : day === 1 ? '翌日' : day === -1 ? '前日' :
+          day > 0 ? `${day}日後の` : `${-day}日前の`;
         return `${date}${hour}時${String(minute).padStart(2, '0')}分`;
       }
 
-      form.addEventListener('input', () => { result.textContent = ''; });
+      form.addEventListener('input', () => {
+        result.textContent = '';
+        next.hidden = true;
+      });
       form.addEventListener('submit', event => {
         event.preventDefault();
+        next.hidden = true;
         const departure = minutes(end.value) + extra.valueAsNumber;
         const arrival = departure + commute.valueAsNumber;
         if (!form.checkValidity() || !Number.isSafeInteger(departure) || !Number.isSafeInteger(arrival)) {
@@ -132,13 +144,20 @@
           result.textContent = home;
         } else {
           const stationArrival = departure + platform.valueAsNumber;
-          const margin = minutes(train.value) + 1440 * Number(trainDay.value) - stationArrival;
+          const trainDeparture = minutes(train.value) + 1440 * Number(trainDay.value);
+          const margin = trainDeparture - stationArrival;
           if (!platform.value || !train.value || !Number.isSafeInteger(stationArrival) || !Number.isSafeInteger(margin)) {
             result.textContent = `${home} 終電との比較には、ホームまでの分数と発車時刻を両方入れてください。`;
             return;
           }
           const trainResult = margin > 0 ? `終電まで${margin}分あります。` : margin === 0 ? '終電と同時刻で、乗車の余裕はありません。' : `終電の発車より${-margin}分遅い見込みです。`;
           result.textContent = `${home} ホームに着く目安は${clock(stationArrival)}。${trainResult}`;
+          const latestExit = trainDeparture - platform.valueAsNumber - 10;
+          const latestShift = latestExit - extra.valueAsNumber;
+          if (Number.isSafeInteger(latestShift)) {
+            target.textContent = `終電の10分前にホームに着くには、お店を出るのは${clock(latestExit)}まで、シフト表の終了は${clock(latestShift)}までが目安です。相談するときは、希望の店舗や駅と併せてこの時刻を伝えられます。`;
+            next.hidden = false;
+          }
         }
         document.dispatchEvent(new Event('shift-calculated'));
       });
