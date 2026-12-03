@@ -1,0 +1,24 @@
+name: Notify IndexNow of career site updates
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '*.html'
+
+permissions:
+  contents: read
+
+jobs:
+  notify:
+    if: github.repository == 'novacore-lab/tenshoku-shindan' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: novacore-lab/restaurant-diagnosis/.github/actions/notify-indexnow@b746d59d577833875100c1f957ad195ffaae1047
+        with:
+          before-commit: ${{ github.event.before }}
