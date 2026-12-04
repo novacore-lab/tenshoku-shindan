@@ -15,7 +15,7 @@
   let ref = null;
   try { ref = new URL(document.referrer); } catch (_) {}
   const sameSite = url => url?.origin === location.origin && url.pathname.startsWith(ROOT);
-  const restaurantPaths = new Set(['', 'index.html', 'inshoku.html', 'inshoku-tokyo.html', 'inshoku-osaka.html', 'inshoku-yokohama.html', 'inshoku-saitama.html', 'inshoku-chiba.html', 'inshoku-working-hours.html', 'inshoku-shift-check.html', 'inshoku-sv-career.html', 'inshoku-first-job.html', 'inshoku-interview-schedule.html']);
+  const restaurantPaths = new Set(['', 'index.html', 'inshoku.html', 'inshoku-tokyo.html', 'inshoku-osaka.html', 'inshoku-yokohama.html', 'inshoku-saitama.html', 'inshoku-chiba.html', 'inshoku-nagoya.html', 'inshoku-working-hours.html', 'inshoku-shift-check.html', 'inshoku-sv-career.html', 'inshoku-first-job.html', 'inshoku-interview-schedule.html']);
   const isRestaurantPath = url => sameSite(url) && restaurantPaths.has(url.pathname.slice(ROOT.length));
   const isRestaurantCampaign = campaign => /^itk\d{4}(0[1-9]|1[0-2])$/.test(campaign);
   const isConsultationCampaign = campaign => /^career\d{4}(0[1-9]|1[0-2])$/.test(campaign);
@@ -115,7 +115,7 @@
     'inshoku-first-job': { cta: 'firstJobItk', reportPage: 'inshokuFirstJob' },
     'inshoku-interview-schedule': { cta: 'workingInterviewItk', reportPage: 'inshokuInterviewSchedule' },
   }[page];
-  const foodsConsultationPages = new Set(['index', 'inshoku', 'inshoku-working-hours', 'inshoku-shift-check', 'inshoku-tokyo', 'inshoku-osaka', 'inshoku-yokohama', 'inshoku-saitama', 'inshoku-chiba', 'inshoku-sv-career', 'inshoku-first-job', 'inshoku-interview-schedule']);
+  const foodsConsultationPages = new Set(['index', 'inshoku', 'inshoku-working-hours', 'inshoku-shift-check', 'inshoku-tokyo', 'inshoku-osaka', 'inshoku-yokohama', 'inshoku-saitama', 'inshoku-chiba', 'inshoku-nagoya', 'inshoku-sv-career', 'inshoku-first-job', 'inshoku-interview-schedule']);
   const afbQuizPage = new Map([['daini', 'secondcareer'], ['sanjudai', 'earlythirties']]).get(page);
   function affiliate(a) {
     try {
@@ -169,6 +169,7 @@
       if (fromTokyoGuide) return 'tokyoGuideFoodsHelp';
       if (fromYokohamaGuide) return 'yokohamaGuideFoodsHelp';
       if (fromChibaGuide) return 'chibaGuideFoodsHelp';
+      if (previousPage === 'inshoku-nagoya.html') return 'nagoyaGuideFoodsHelp';
     }
     if (page === 'inshoku-shift-check' && placement === 'shiftCheckItk') {
       if (fromRestaurantGuide) return 'shiftCheckHours';
@@ -229,6 +230,7 @@
     'medicalRoleOffer', 'medicalResultOffer',
     'saitamaGuideItk', 'saitamaGuideFoods',
     'chibaGuideItk', 'chibaGuideFoods', 'chibaGuideItkHelp', 'chibaGuideFoodsHelp', 'shiftCheckChiba',
+    'nagoyaGuideFoods', 'nagoyaGuideFoodsHelp', 'sapporoGuideFoods',
     'chihouConsultationOffer', 'joseiConsultationOffer', 'rehaConsultationOffer',
     'articleTop', 'articleBottom', 'dainiResearchTop', 'dainiResearchBottom', 'selectionSignupOffer', 'dainiSelectionSignupOffer', 'consultationOffer', 'consultationAfterPrep', 'homeConsultationOffer', 'dainiConsultationOffer', 'generalConsultationOffer', 'hanbaiConsultationOffer', 'medicalConsultationOffer', 'sanjudaiConsultationOffer', 'quizResearchOffer', 'quizPrimaryMiidas', 'quizCompareMiidas',
   ]);
