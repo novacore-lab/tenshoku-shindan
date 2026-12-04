@@ -29,11 +29,8 @@
   .hero{background:linear-gradient(135deg,var(--accent),var(--accent-dark));color:#fff;padding:40px 0 46px;text-align:center;position:relative;overflow:hidden}
   .hero::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 82% -10%,rgba(255,255,255,.18),transparent 45%)}
   .hero .wrap{position:relative;z-index:1}
-  .hero .emoji{font-size:48px;filter:drop-shadow(0 4px 8px rgba(0,0,0,.15))}
   .hero h1{font-size:25px;font-weight:800;margin:10px 0 8px}
-  .hero h1 .big{display:block;font-size:31px;margin-top:2px}
   .hero p{font-size:14.5px;opacity:.95;max-width:500px;margin:0 auto}
-  .badge{display:inline-block;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.35);color:#fff;font-size:12.5px;font-weight:700;padding:5px 14px;border-radius:999px;margin-bottom:14px;margin-top:14px}
   main{padding:30px 0 50px}
   .progress{display:flex;align-items:center;gap:8px;justify-content:center;margin-bottom:22px}
   .dot{width:10px;height:10px;border-radius:50%;background:var(--line);transition:.3s}
@@ -48,9 +45,6 @@
   .opt .ic{font-size:24px;flex-shrink:0}
   .back{display:block;margin:18px auto 0;background:none;border:none;color:var(--muted);font-size:13.5px;cursor:pointer;text-decoration:underline;font-family:inherit}
   .result{display:none;animation:fade .4s}.result.show{display:block}
-  .loading{text-align:center;padding:50px 0;display:none}.loading.show{display:block}
-  .spinner{width:46px;height:46px;border:5px solid var(--line);border-top-color:var(--accent);border-radius:50%;margin:0 auto 18px;animation:spin 1s linear infinite}
-  @keyframes spin{to{transform:rotate(360deg)}}
   .type-box{background:linear-gradient(135deg,var(--accent),var(--accent-dark));color:#fff;border-radius:var(--radius);padding:26px 22px;text-align:center;box-shadow:var(--shadow)}
   .type-box .lead{font-size:13px;font-weight:700;opacity:.9;letter-spacing:.08em}
   .type-box .type-name{font-size:25px;font-weight:800;margin:8px 0 10px;line-height:1.4}
@@ -83,11 +77,10 @@
   .restart{display:block;margin:24px auto 0;background:none;border:1px solid var(--line);color:var(--muted);font-size:13.5px;padding:9px 20px;border-radius:999px;cursor:pointer;font-family:inherit}
   footer{background:#2b2320;color:#cdbfb6;padding:28px 0;text-align:center;font-size:12.5px;line-height:1.9;margin-top:10px}
   footer .disc{max-width:600px;margin:0 auto 12px;opacity:.8}
-  @media(max-width:480px){.hero h1{font-size:21px}.hero h1 .big{font-size:26px}.q-text{font-size:18px}}
+  @media(max-width:480px){.q-text{font-size:18px}}
   /* biz-upgrade: 信頼感ビジネスデザイン統一 */
   .hero{box-shadow:0 8px 24px rgba(16,24,40,.09)}
   .hero::before{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.25);z-index:1}
-  .hero .emoji{width:72px;height:72px;display:flex;align-items:center;justify-content:center;margin:0 auto;font-size:36px;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.28);border-radius:20px}
   .q-card{box-shadow:0 1px 2px rgba(16,24,40,.04),0 14px 30px rgba(16,24,40,.06)}
   .card{position:relative;box-shadow:0 1px 2px rgba(16,24,40,.04),0 14px 30px rgba(16,24,40,.07)}
   .card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent),var(--accent-dark));z-index:3}
@@ -107,8 +100,6 @@
   body{font-family:"Noto Sans JP",-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif;letter-spacing:.01em}
   .hero h1{letter-spacing:.03em;font-weight:800}
   .hero p{letter-spacing:.02em}
-  .badge{letter-spacing:.05em;font-weight:700}
-  .hero .emoji{box-shadow:0 8px 20px rgba(0,0,0,.14),inset 0 1px 0 rgba(255,255,255,.35)}
   .q-step{letter-spacing:.16em}
   .q-text{letter-spacing:.005em}
   .q-card{border-radius:20px;box-shadow:0 1px 3px rgba(16,24,40,.05),0 18px 40px -12px rgba(16,24,40,.14)}
@@ -150,14 +141,6 @@
 .hero{background:linear-gradient(160deg,var(--nk),color-mix(in srgb,var(--acc-lift) 30%,var(--nk)));box-shadow:0 10px 30px rgba(8,10,16,.30)}
 .hero::after{opacity:.55}                                    /* 白radialは弱める */
 .hero::before{background:var(--accent);height:4px;opacity:.95}/* 下端アクセント罫線（既存4px白帯を上書き） */
-.hero .emoji{background:rgba(255,255,255,.06);border:1px solid color-mix(in srgb,var(--acc-lift) 60%,#fff);border-radius:14px}
-.hero h1{position:relative;display:inline-block;padding-bottom:13px}
-.hero h1::after{content:"";position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:46px;height:3px;background:var(--accent);border-radius:2px}
-/* ヒーローだけ英字キッカー。emojiより前に出るのを利用し“採用メディアの冠”に */
-.hero .wrap::before{content:"CAREER DIAGNOSIS";display:block;font-size:10.5px;font-weight:700;letter-spacing:.26em;color:var(--acc-lift);margin-bottom:14px;text-align:center}
-/* バッジ：塗り→outlineチップ＋英字感 */
-.badge{background:transparent;border:1px solid color-mix(in srgb,var(--acc-lift) 62%,#fff);color:#fff;letter-spacing:.10em;border-radius:8px}
-.badge::before{content:"▪";color:var(--accent);margin-right:7px}
 
 /* 進捗ドット：activeはaccent、doneは中性色で工程感 ------------------------- */
 .dot.done{background:color-mix(in srgb,var(--accent) 50%,var(--nk))}
@@ -217,8 +200,6 @@ footer{background:var(--nk)}
   .cta-lead{text-align:center;font-size:13px;font-weight:700;color:var(--accent-dark);margin:0 0 11px;line-height:1.65}
   .assure{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:11px}
   .assure span{font-size:11.5px;color:var(--muted);border:1px solid var(--hair);border-radius:999px;padding:3px 10px}
-  .hero-assure{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin-top:16px}
-  .hero-assure span{font-size:11.5px;font-weight:600;letter-spacing:.02em;color:#fff;background:rgba(255,255,255,.06);border:1px solid color-mix(in srgb,var(--acc-lift) 45%,#fff);border-radius:999px;padding:5px 11px}
   .front-consult{padding:13px 16px;margin:0 0 16px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
   .front-consult[hidden]{display:none}
   .front-consult small{display:block;color:var(--muted);font-size:12px}
@@ -239,18 +220,43 @@ footer{background:var(--nk)}
   body.show-sticky main{padding-bottom:108px}
   .sc-tag{flex:none;font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--acc-lift);border:1px solid color-mix(in srgb,var(--acc-lift) 55%,#fff);border-radius:6px;padding:5px 9px}
   .sc-btn{flex:1;min-height:52px;display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:800;font-size:15px;color:#fff;text-decoration:none;background:linear-gradient(180deg,var(--accent),var(--accent-dark));border-radius:12px;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 8px 18px -8px var(--glow)}
+  .hero{padding:20px 0 16px;text-align:left}
+  .hero h1{display:block;padding:0;margin:0 0 4px;font-size:clamp(23px,5vw,32px);line-height:1.4}
+  .hero p{margin:0;max-width:none}
+  #fast-consult{display:inline-flex;align-items:center;min-height:44px;color:#fff;text-underline-offset:4px;font-weight:700;font-size:14px}
+  #fast-consult[hidden]{display:none}
+  main{padding-top:12px}
+  .progress{margin-bottom:8px}
+  .q-card{padding:16px}
+  .q-text{margin-bottom:12px}
+  .opts{gap:8px}
+  .opt{min-height:48px;padding:10px 12px}
+  .back{min-height:44px;margin-top:9px}
+  .q-text:focus-visible,.opt:focus-visible,.back:focus-visible,#fast-consult:focus-visible{outline:3px solid var(--accent-dark);outline-offset:4px}
+  #fast-consult:focus-visible{outline-color:#fff}
+  #start-consult{scroll-margin-top:12px}
+  #front-consult{margin-top:16px}
+  #result-regional-consult{margin:12px 0 16px;scroll-margin-top:12px}
+  #result .funnel-lead{margin-top:18px;padding-top:12px}
+  @media(prefers-reduced-motion:reduce){
+    .q-card,.result{animation:none}
+    .opt,.dot,.sticky-cta{transition:none}
+  }
 </style>
 <script defer src="measurement.js?v=20261204-guide-report"></script>
 </head>
 <body>
 <div class="pr-bar">【PR】本ページにはアフィリエイトリンクが含まれます</div>
 <header class="hero"><div class="wrap">
-  <div class="emoji">🍴</div>
-  <span class="badge">かんたん4問・無料診断</span>
-  <h1>飲食で培ったあなたの<span class="big">“強み”診断</span></h1>
-  <p>4つの質問で、得意なことと、求人や面接で次に確認することを整理できます。初めて飲食の正社員を目指す方にも使えます。</p>
+  <h1>飲食の転職・強み診断</h1>
+  <p>4問で、得意なことと求人選びの確認点を整理できます。無料・登録不要です。</p>
+  <a id="fast-consult" href="#start-consult">求人の相談先をすぐに見る（PR）</a>
 </div></header>
-<main class="wrap" id="start-consult">
+<main class="wrap">
+  <div class="progress" id="progress" aria-hidden="true"></div>
+  <div id="quiz"></div>
+  <div class="result" id="result" role="region" aria-label="診断結果" tabindex="-1"></div>
+  <div id="start-consult" tabindex="-1">
   <aside class="front-consult" id="front-consult" aria-label="飲食の転職相談">
     <small>【PR】飲食の転職相談</small><strong>お住まいと希望勤務地から、無料の相談先を選ぶ</strong>
     <div class="front-consult-links">
@@ -267,10 +273,7 @@ footer{background:var(--nk)}
     </div>
     <p><a href="inshoku-working-hours.html#public-job-search">公的な求人検索も使えます</a></p>
   </aside>
-  <div class="progress" id="progress"></div>
-  <div id="quiz"></div>
-  <div class="loading" id="loading"><div class="spinner"></div><p style="font-weight:700">あなたの強みと“次の一手”を診断中…</p></div>
-  <div class="result" id="result" role="region" aria-label="診断結果" tabindex="-1"></div>
+  </div>
   <aside class="restaurant-guide" aria-label="飲食の求人を読むときに">
     <p><a href="inshoku-working-hours.html" data-cta="quizHoursReference">飲食の求人票で退勤時間・休み・月給を比べる</a></p>
     <p><a href="inshoku-osaka.html" data-cta="quizOsakaGuide">大阪市の飲食求人で、梅田・なんばの通勤を比べる</a></p>
@@ -330,7 +333,7 @@ const ADV_MOTIVE={
  human:{ic:'🤝',t:'職場の「中の雰囲気」を事前に確かめる',s:'「入ってみたら違った」を防ぐには、内部事情に詳しいプロ経由で職場の実態を聞いておくのが安全です。'}
 };
 const ADV_DIR={
- in:{ic:'🍽️',t:'飲食内なら「非公開の好条件求人」を狙う',s:'同じ飲食でも、待遇や休みは店によって大違い。表に出ない好条件の求人を紹介してもらうのが、いちばんの近道です。'},
+ in:{ic:'🍽️',t:'希望する勤務地と働き方を先に伝える',s:'通える範囲と変えたい条件を一つずつ伝えると、求人を比較しやすくなります。公開求人に載っていない勤務条件も、担当者に確認しましょう。'},
  out:{ic:'🚀',t:'異業種なら「経験の翻訳」がカギ',s:'飲食での経験を、応募先が使う言葉に「翻訳」できれば未経験でも通ります。ここはプロと一緒に整理すると一気に進みます。'},
  undecided:{ic:'🗺️',t:'迷っているなら「相談しながら」決める',s:'方向性は一人で悩むより、たくさんの事例を知るプロと話す中で見えてきます。まずは気軽に話してみるのがおすすめです。'}
 };
@@ -344,8 +347,57 @@ const ADV_EXP={
 let current=0;const answers=[];
 const progress=document.getElementById('progress'),quiz=document.getElementById('quiz');
 function renderProgress(){progress.innerHTML='';QUESTIONS.forEach((_,i)=>{const d=document.createElement('div');d.className='dot'+(i<current?' done':i===current?' active':'');progress.appendChild(d);});}
-function renderQuestion(scroll=true){document.getElementById('front-consult').hidden=current!==0;renderProgress();const q=QUESTIONS[current];quiz.innerHTML='';const card=document.createElement('div');card.className='q-card';card.innerHTML='<div class="q-step">'+q.step+' / '+QUESTIONS.length+'問</div><div class="q-text">'+q.text+'</div>';const opts=document.createElement('div');opts.className='opts';q.opts.forEach(o=>{const b=document.createElement('button');b.className='opt';b.innerHTML='<span class="ic">'+o.ic+'</span><span>'+o.label+'</span>';b.onclick=()=>{answers[current]=o.v;current++;(current<QUESTIONS.length)?renderQuestion():finish();};opts.appendChild(b);});card.appendChild(opts);if(current>0){const back=document.createElement('button');back.className='back';back.textContent='← 前の質問に戻る';back.onclick=()=>{current--;renderQuestion();};card.appendChild(back);}quiz.appendChild(card);if(scroll)document.getElementById('progress').scrollIntoView({behavior:'smooth',block:'start'});}
-function finish(){renderProgress();quiz.innerHTML='';document.getElementById('loading').classList.add('show');setTimeout(showResult,1500);}
+function renderQuestion(focus = true) {
+  document.getElementById('front-consult').hidden = current !== 0;
+  document.getElementById('fast-consult').hidden = current !== 0;
+  renderProgress();
+  const question = QUESTIONS[current];
+  const card = document.createElement('section');
+  card.className = 'q-card';
+  card.setAttribute('aria-labelledby', 'quiz-question');
+  card.innerHTML = '<div class="q-step" id="quiz-step">' + question.step + ' / ' + QUESTIONS.length + '問</div>' +
+    '<h2 class="q-text" id="quiz-question" tabindex="-1" aria-describedby="quiz-step">' + question.text + '</h2>';
+  const options = document.createElement('div');
+  options.className = 'opts';
+  for (const choice of question.opts) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'opt';
+    const icon = document.createElement('span');
+    icon.className = 'ic';
+    icon.setAttribute('aria-hidden', 'true');
+    icon.textContent = choice.ic;
+    button.append(icon, document.createTextNode(choice.label));
+    button.onclick = () => {
+      answers[current] = choice.v;
+      current += 1;
+      if (current < QUESTIONS.length) renderQuestion();
+      else {
+        renderProgress();
+        quiz.replaceChildren();
+        showResult();
+      }
+    };
+    options.appendChild(button);
+  }
+  card.appendChild(options);
+  if (current > 0) {
+    const back = document.createElement('button');
+    back.type = 'button';
+    back.className = 'back';
+    back.textContent = '← 前の質問に戻る';
+    back.onclick = () => {
+      current -= 1;
+      renderQuestion();
+    };
+    card.appendChild(back);
+  }
+  quiz.replaceChildren(card);
+  if (focus) {
+    card.querySelector('#quiz-question').focus({ preventScroll: true });
+    card.scrollIntoView({ block: 'start' });
+  }
+}
 function adviceHTML(a){const items=[ADV_MOTIVE[a[0]],ADV_DIR[a[2]],ADV_EXP[a[3]]].filter(Boolean);return items.map(x=>'<div class="advice-item"><span class="ic">'+x.ic+'</span><div><b>'+x.t+'</b><span>'+x.s+'</span></div></div>').join('');}
 function miidasCardHTML() {
   return `<div class="card" id="result-miidas">
@@ -382,7 +434,7 @@ function showRegionalConsultation(result) {
   foods.dataset.cta = 'resultRegionFoods';
   slot.replaceWith(panel);
 }
-function showResult(){document.getElementById('loading').classList.remove('show');const st=STRENGTH[answers[1]]||STRENGTH.people;const dir=answers[2];const res=document.getElementById('result');
+function showResult(){const st=STRENGTH[answers[1]]||STRENGTH.people;const dir=answers[2];const res=document.getElementById('result');
  const first=answers[3]==='first';
  const intro=first?'選んだ得意なことを、応募先でどんな仕事に活かせるか考えてみましょう。':'飲食での経験から得た強みを、応募先でどんな仕事に活かせるか考えてみましょう。';
  const strengthTag=first&&answers[1]==='lead'?'チームをまとめる力':st.tag;
@@ -393,12 +445,12 @@ function showResult(){document.getElementById('loading').classList.remove('show'
   '<div class="type-box"><div class="lead">あなたの強みタイプは</div><div class="type-name">'+st.type+'</div><div class="type-desc">'+intro+'</div></div>'+
   '<div class="block-label">💪 あなたの“武器”はこれ<span class="ln"></span></div>'+
   '<div class="strength"><span class="tag">'+strengthTag+'</span><p>'+strengthText+'</p></div>'+
-  '<div class="block-label">🧭 あなたへのアドバイス<span class="ln"></span></div>'+
-  '<div class="advice">'+adviceHTML(answers)+'</div>'+
   '<div class="funnel-lead">'+lead+'</div>'+
   (dir==='out'?'':'<div data-region-consult></div>')+
-  nextRestaurantGuide(answers)+
   otherJobs+
+  nextRestaurantGuide(answers)+
+  '<div class="block-label">🧭 あなたへのアドバイス<span class="ln"></span></div>'+
+  '<div class="advice">'+adviceHTML(answers)+'</div>'+
   '<details class="related-services"><summary>ほかの転職サービス・企業研究（PR）</summary>'+
   '<div style="font-weight:800;font-size:16px;margin:30px 0 5px">🗂️ どの業界でも“定番”の総合サービス</div>'+'<div style="font-size:12.5px;color:var(--muted);margin-bottom:14px">求人の多くは一般に公開されていません。登録しておくほど、出会える選択肢が増えます（すべて無料）。</div>'+'<a href="https://t.afi-b.com/visit.php?a=r6873w-6276811K&p=3919027v" style="display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 15px;text-decoration:none;color:var(--ink);margin-bottom:10px"><span style="font-size:13.8px"><b>リクナビNEXT</b><br><span style="color:var(--muted);font-size:12px">求人数トップクラス。まず登録して市場を把握</span></span><span style="color:var(--accent);font-weight:800;font-size:18px">→</span></a>'+'<a href="https://t.afi-b.com/visit.php?a=968723-W528197J&p=3919027v" style="display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 15px;text-decoration:none;color:var(--ink);margin-bottom:10px"><span style="font-size:13.8px"><b>リクルートエージェント</b><br><span style="color:var(--muted);font-size:12px">非公開25万件以上＋公開約75万件。選考・交渉も代行</span></span><span style="color:var(--accent);font-weight:800;font-size:18px">→</span></a>'+'<a href="https://t.afi-b.com/visit.php?a=u9385W-K317675N&p=3919027v" style="display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 15px;text-decoration:none;color:var(--ink);margin-bottom:10px"><span style="font-size:13.8px"><b>リクルートダイレクトスカウト</b><br><span style="color:var(--muted);font-size:12px">登録して待つだけ。企業から直接スカウトが届く</span></span><span style="color:var(--accent);font-weight:800;font-size:18px">→</span></a>'+'<a href="https://t.afi-b.com/visit.php?a=X14973i-e488671W&p=3919027v" style="display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 15px;text-decoration:none;color:var(--ink);margin-bottom:10px"><span style="font-size:13.8px"><b>転職AGENT Navi</b><br><span style="color:var(--muted);font-size:12px">10万件以上の求人・300人超から相性の良い担当を紹介</span></span><span style="color:var(--accent);font-weight:800;font-size:18px">→</span></a>'+'<div style="text-align:center;font-weight:700;font-size:13.5px;color:var(--muted);margin:26px 0 12px">▼ あわせて使いたい｜応募前の企業リサーチ・選考対策に</div>'+'<div class="card"><div class="card-top"><div class="card-logo">💼</div><div class="card-tt"><b>ワンキャリア転職</b><span>企業の年収・口コミ・選考対策がわかる転職サイト</span></div></div><div class="card-body"><ul class="feat"><li>掲載企業の年収や社員クチコミを調べられます。閲覧できる範囲や条件は各ページで確認してください</li><li>実際の「選考体験談」で面接・選考の対策ができる</li><li>その企業への／からのキャリアパスがわかる</li><li>応募前の企業研究にぴったり。登録は無料</li></ul><a href="https://px.a8.net/svt/ejp?a8mat=4B650G+75SV4A+5O7E+BY642" class="cta">ワンキャリア転職の案内を見る（PR）</a><p class="note">登録・利用はすべて無料です</p></div></div>'+'</details><button class="restart" onclick="restart()">↺ もう一度診断する</button>';
  showRegionalConsultation(res);
@@ -412,10 +464,6 @@ renderQuestion(false);
 <script>
 /* cro-cvr */
 (function(){
-  var badge=document.querySelector('.badge');
-  if(badge&&badge.getAttribute('data-cro')!=='1'){badge.setAttribute('data-cro','1');badge.textContent=badge.textContent+'｜約1分・登録不要';}
-  var hw=document.querySelector('.hero .wrap');
-  if(hw&&!hw.querySelector('.hero-assure')){hw.insertAdjacentHTML('beforeend','<div class="hero-assure"><span>🔒 個人情報の入力なし</span><span>💴 登録も相談も無料</span><span>🕒 在職中でもOK</span></div>');}
   var result=document.getElementById('result');
   if(!result)return;
   var bar=document.createElement('div');bar.className='sticky-cta';bar.setAttribute('aria-hidden','true');
