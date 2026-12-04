@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="飲食店の求人票にある「終電考慮」を確かめたい方へ。シフト終了、片づけ、ホームまでの時間を入れて、帰宅時刻と終電まで何分あるかを無料で試算できます。日付をまたぐシフトにも対応しています。">
+  <meta name="description" content="飲食求人の「終電考慮」はどこを確認する？ シフト後の片づけや乗り継ぎを含めて、退勤・帰宅時刻と終電までの余裕を無料で試算。求人票の見方と面接での聞き方も紹介します。">
   <title>飲食店の終電考慮を確認｜帰宅時刻と終電の試算</title>
   <link rel="canonical" href="https://novacore-lab.github.io/tenshoku-shindan/inshoku-shift-check.html">
   <meta property="og:type" content="website">
@@ -24,7 +24,7 @@
 <body>
   <header class="hero">
     <div class="wrap">
-      <h1>飲食の求人票から帰宅時刻と終電を試算する</h1>
+      <h1>飲食求人の「終電考慮」を確認する</h1>
       <p>シフトの後に片づけや着替えにかかる時間も入れて、帰宅時刻を比べられます。終電で帰りたい方は、ホームに着いてから発車まで何分あるかも試算できます。</p>
     </div>
   </header>
@@ -41,7 +41,7 @@
         </div>
         <fieldset class="shift-train" id="last-train" aria-describedby="train-help">
           <legend>終電までの余裕も試算する（任意）</legend>
-          <p class="shift-help" id="train-help">乗りたい電車の発車時刻と、お店を出てホームに着くまでの時間を入れます。終電の日付は、上に入力したシフト終了日を基準に選びます。</p>
+          <p class="shift-help" id="train-help">最初に乗る電車の発車時刻と、お店を出てホームに着くまでの時間を入れます。日付はシフト終了日が基準です。乗り継ぐ場合は、<a href="#last-train-transfer">自宅まで帰れる最後の便の選び方</a>を先にご確認ください。</p>
           <div class="shift-fields">
             <label>お店の出口からホームまで（分）<input id="shift-platform" type="number" min="0" step="1"></label>
             <label>終電の発車時刻<input id="shift-train-time" type="time" step="60"></label>
@@ -104,14 +104,17 @@
       <p><a href="inshoku-working-hours.html#public-job-search">公的な求人検索も使えます</a></p>
     </aside>
     <section aria-labelledby="shift-questions">
-      <h2 id="shift-questions">面接では、忙しい日のシフト例も聞く</h2>
+      <h2 id="shift-questions">求人票の「終電考慮」を面接で確認する</h2>
+      <p>求人票では、終電についての記載に加え、<strong>自分の職種の勤務時間と配属先</strong>を確かめましょう。たとえば、マーチダイニングの募集では終電を考慮する旨に加え、勤務時間と曜日ごとの営業時間が別々に示されています。面接では、締め作業がある日も含めて、実際にお店を出る時刻を聞いてみてください。 <a href="https://arwrk.net/recruit/march-dining/12635138/">採用ページの記載例</a></p>
       <p>たとえば、シフト終了が23時30分、片づけ20分、ホームまで12分なら、ホームに着くのは翌0時02分です。終電が翌0時07分なら、発車まで5分。10分の余裕を取りたい場合は、23時45分までに店を出られるか確認します。</p>
       <ul>
         <li>「この終業時刻は、締め作業と着替えを終えてお店を出る時刻ですか？」</li>
         <li>「金曜・土曜の遅番は、普段より何分くらい後ろにずれますか？」</li>
         <li>「遅番の翌日に早番になることはありますか？」</li>
       </ul>
-      <p>「終電考慮」とある求人でも、金曜や繁忙日に誰が締め作業を引き継ぐかを聞いておきましょう。試算には乗り換えや遅延を含めていません。実際に使う曜日の時刻表と、乗り換え先の終電も確認してください。</p>
+      <h3 id="last-train-transfer">乗り継ぎがあるときは、自宅まで帰れる最後の便を使う</h3>
+      <p>使う曜日で、乗換駅のホーム間の移動も含めて調べます。たとえば乗換先の終電が0時17分で、ホーム間の移動に8分かかるなら、乗換駅には0時09分までに着く必要があります。最初の路線で0時04分発の便が乗換駅に0時18分着、23時54分発の便が0時08分着なら、この例では試算に23時54分発を使います。時刻は説明用の例です。</p>
+      <p><a href="#last-train">自宅まで帰れる便の時刻で試算する</a></p>
       <p>閉店作業が22時を過ぎる日は、<a href="inshoku-working-hours.html#night-shift-pay" data-cta="shiftNightPay">深夜手当と勤務時間の記録方法</a>も確かめましょう。</p>
       <p>入社前には面接で聞いた勤務時間、休憩、休日を書面で確認します。 <a href="https://www.hellowork.mhlw.go.jp/enterprise/ent_inputmethod03.html">ハローワークの求人情報の入力例</a></p>
       <p><a href="inshoku-working-hours.html#foodslabo-consult">首都圏以外からの相談先を見る（PR）</a></p>
