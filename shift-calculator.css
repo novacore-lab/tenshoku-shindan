@@ -9,7 +9,19 @@ form button { min-height: 44px; border: 0; font: inherit; cursor: pointer; }
 form button:disabled { background: #64716b; cursor: default; }
 .shift-help { font-size: .9rem; }
 .shift-result { margin-block: .65rem; font-weight: 700; }
+.shift-consult-action { margin-block: .8rem .55rem; }
+.shift-consult-action a, .shift-alternative { display: inline-flex; align-items: center; min-height: 44px; }
+.shift-consult-action a { text-decoration: none; }
+.shift-consult-action a:hover { text-decoration: underline; }
+.shift-memo { padding: 0 .8rem .35rem; border: 1px solid #bacfc5; border-radius: .55rem; background: #fff; }
+.shift-memo summary { min-height: 44px; padding-block: .48rem; color: var(--accent); font-weight: 700; cursor: pointer; }
+.shift-memo :is(summary, textarea, button):focus-visible { outline: 3px solid #cb7c20; outline-offset: 3px; }
+.shift-memo label.shift-memo-label { margin-top: .35rem; }
+#consult, #shift-foods-offer { scroll-margin-top: 1rem; }
 .shift-memo label { display: block; margin-block: .75rem .25rem; font-weight: 700; }
 .shift-memo textarea { display: block; width: 100%; margin-bottom: .5rem; padding: .5rem; border: 1px solid #829a92; border-radius: .35rem; font: inherit; color: var(--ink); resize: vertical; }
 .shift-memo button { min-height: 44px; border: 0; font: inherit; cursor: pointer; }
 #shift-copy-status:empty { margin: 0; }
+@media (max-width: 480px) {
+  .shift-consult-action a { width: 100%; justify-content: center; text-align: center; }
+}
