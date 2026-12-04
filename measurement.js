@@ -291,7 +291,12 @@
     if (info) recordClick(a, info);
     else if (page === 'inshoku-shift-check' && a.dataset.cta === 'shiftShareX' &&
       a.origin === 'https://x.com' && a.pathname === '/intent/tweet') event('share_open',{platform:'x',transport_type:'beacon'});
-    else if (a.origin === location.origin && /\.html$/.test(a.pathname)) event('internal_click',{destination_id:articleId(a.pathname.split('/').pop().replace(/\.html$/,'')),cta_id:clean(a.dataset.cta,'navigation')});
+    else if (a.origin === location.origin && /\.html$/.test(a.pathname)) {
+      const id = clean(a.dataset.cta, 'navigation');
+      const destination = articleId(a.pathname.split('/').pop().replace(/\.html$/, ''));
+      const link = page === 'index' && a.pathname === ROOT + 'inshoku.html' && id === 'homeRestaurantQuiz' ? { link_id: id } : {};
+      event('internal_click', { destination_id: destination, cta_id: id, ...link });
+    }
     else if (a.origin === location.origin && a.pathname === ROOT && a.hash === '#itk-quick-title') event('internal_click',{destination_id:'index',cta_id:clean(a.dataset.cta,'navigation'),transport_type:'beacon'});
   },true);
   document.addEventListener('auxclick',function(e){if(e.button!==1)return;const a=e.target.closest('a');if(!a)return;const info=affiliate(a);if(info)recordClick(a, info);},true);
