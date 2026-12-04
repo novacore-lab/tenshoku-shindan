@@ -11,14 +11,11 @@
   const target = document.getElementById('shift-target');
   const osakaNext = document.getElementById('shift-osaka-next');
   const osaka = osakaNext !== null && new URLSearchParams(location.search).get('area') === 'osaka';
-  const regionLink = document.getElementById('shift-region-link');
+  const memoPanel = document.getElementById('shift-consult-note');
   const memo = document.getElementById('shift-consult-memo');
   const copy = document.getElementById('shift-copy-memo');
   const copyStatus = document.getElementById('shift-copy-status');
-  if (osaka) {
-    osakaNext.hidden = false;
-    regionLink.textContent = '地域別の無料相談先も見る（PR）';
-  }
+  if (osaka) osakaNext.hidden = false;
 
   function minutes(value) {
     const [hour, minute] = value.split(':').map(Number);
@@ -37,6 +34,7 @@
 
   function hideMemo() {
     next.hidden = true;
+    memoPanel.hidden = true;
     target.textContent = '';
     memo.value = '';
     copyStatus.textContent = '';
@@ -46,11 +44,12 @@
     const workplace = osaka ? '大阪市［区・最寄り駅を記入］' : '［記入］';
     memo.value = `希望勤務地・駅：${workplace}\n退勤の目安：${clock(exitTime)}までに店を出られる働き方を相談したいです。\n連絡を確認しやすい時間帯：［記入］`;
     next.hidden = false;
+    memoPanel.hidden = false;
   }
 
   copy.addEventListener('click', async () => {
     const draft = memo.value;
-    if (next.hidden || !draft) return;
+    if (memoPanel.hidden || !draft) return;
     try {
       await navigator.clipboard.writeText(draft);
       if (memo.value === draft) copyStatus.textContent = 'コピーしました。［記入］を差し替えて使えます。';
@@ -95,7 +94,7 @@
       const latestExit = trainDeparture - platform.valueAsNumber - 10;
       const latestShift = latestExit - extra.valueAsNumber;
       if (Number.isSafeInteger(latestShift)) {
-        target.textContent = `終電の10分前にホームに着くには、お店を出るのは${clock(latestExit)}まで、シフト表の終了は${clock(latestShift)}までが目安です。相談するときは、希望の店舗や駅と併せてこの時刻を伝えられます。`;
+        target.textContent = `終電の10分前にホームに着くには、お店を出るのは${clock(latestExit)}まで、シフト表の終了は${clock(latestShift)}までが目安です。`;
         showMemo(latestExit);
       }
     }

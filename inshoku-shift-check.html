@@ -18,8 +18,8 @@
   <meta name="twitter:image:alt" content="夜の飲食店と「終電、間に合う？ 飲食の退勤時刻を試算」の文字">
   <link rel="stylesheet" href="guide.css?v=20261202-2">
   <script defer src="measurement.js?v=20261204-chiba-guide"></script>
-  <link rel="stylesheet" href="shift-calculator.css?v=20261205-consult">
-  <script defer src="shift-calculator.js?v=20261204"></script>
+  <link rel="stylesheet" href="shift-calculator.css?v=20261205-direct-consult">
+  <script defer src="shift-calculator.js?v=20261205-direct-consult"></script>
 </head>
 <body>
   <header class="hero">
@@ -61,32 +61,25 @@
           <p>大阪市で探す方は、希望のエリアと、この試算で出た退勤の目安を担当者に相談できます。</p>
           <p><a class="button" data-program="foodslabo" data-cta="osakaShiftFoods" href="https://www.rentracks.jp/adx/r.html?idx=0.57954.382823.3623.5462&amp;dna=77604" rel="sponsored nofollow">フーズラボに大阪市の求人を無料で相談（PR）</a></p>
         </div>
-        <p class="shift-consult-action"><a class="button" id="shift-region-link" href="#consult" data-cta="shiftResultConsult">地域に合う無料相談先を見る（PR）</a></p>
-        <details class="shift-memo">
-          <summary>担当者に伝える相談メモを開く</summary>
-          <label class="shift-memo-label" for="shift-consult-memo">希望の勤務地と退勤時刻</label>
-          <textarea id="shift-consult-memo" rows="4" readonly></textarea>
-          <button type="button" class="button" id="shift-copy-memo">相談メモをコピー</button>
-          <p id="shift-copy-status" class="shift-help" role="status"></p>
-        </details>
       </div>
       <noscript><p>例として、22時30分にシフトが終わり、片づけに30分、帰宅に35分かかると、退勤は23時、帰宅は23時35分です。</p></noscript>
     </section>
     <aside id="consult" class="consult" aria-labelledby="consult-title" tabindex="-1">
-      <h2 id="consult-title">希望する退勤時刻から飲食の求人を相談する</h2>
-      <p class="tag">【PR】</p>
-      <p>「働きたい駅」と「何時までにお店を出たいか」を控えて、お住まいと希望勤務地に合う相談先を選んでください。</p>
+      <div class="shift-consult-heading">
+        <h2 id="consult-title">退勤時刻から求人を相談</h2>
+        <p class="tag">【PR】</p>
+      </div>
+      <p>お住まいと希望勤務地に合う相談先を選べます。</p>
       <div class="offers">
         <div data-a8-material data-program="itk" data-cta="shiftCheckItk">
-          <h3>東京・神奈川・千葉・埼玉にお住まいで、この4都県で探す方</h3>
-          <p>この紹介は21〜48歳で日本国籍をお持ちの方が対象です。</p>
-          <p>転職する時期が決まっていなければ、申込フォームの希望時期で「良い求人があればいつでも」を選べます。</p>
+          <h3>首都圏の飲食求人を相談する</h3>
+          <p>東京・神奈川・千葉・埼玉にお住まいで、この4都県で探す21〜48歳の日本国籍の方が紹介対象です。</p>
           <a class="button" href="https://px.a8.net/svt/ejp?a8mat=4B684F+94NG3U+3JBM+64C3M" rel="nofollow sponsored">itkの無料転職相談の案内を見る</a>
           <img border="0" width="1" height="1" src="https://www15.a8.net/0.gif?a8mat=4B684F+94NG3U+3JBM+64C3M" alt="">
           <details id="itk-application-steps">
             <summary>公式フォームで聞かれることと、相談までの流れ</summary>
             <ol>
-              <li>就業状況・希望する転職時期・居住地を選ぶ。</li>
+              <li>就業状況・希望する転職時期・居住地を選ぶ。時期が未定なら「良い求人があればいつでも」を選べます。</li>
               <li>氏名・年齢・携帯電話番号を入力し、LINE・電話・SMSからエントリー方法を選ぶ。</li>
               <li>担当者から連絡が来たら、希望の駅、退勤時刻、返信できる時間帯を伝える。紹介を受けた求人への応募は、相談してから決められます。</li>
             </ol>
@@ -99,6 +92,13 @@
           <a class="button" data-program="foodslabo" data-cta="shiftCheckFoods" href="https://www.rentracks.jp/adx/r.html?idx=0.57954.382823.3623.5462&amp;dna=77604" rel="sponsored nofollow">フーズラボの無料相談へ</a>
         </div>
       </div>
+      <details class="shift-memo" id="shift-consult-note" hidden>
+        <summary>担当者に伝える相談メモを開く</summary>
+        <label class="shift-memo-label" for="shift-consult-memo">希望の勤務地と退勤時刻</label>
+        <textarea id="shift-consult-memo" rows="4" readonly></textarea>
+        <button type="button" class="button" id="shift-copy-memo">相談メモをコピー</button>
+        <p id="shift-copy-status" class="shift-help" role="status"></p>
+      </details>
       <p>首都圏で探す方でitkの紹介条件が合わない場合も、<a href="inshoku-working-hours.html#foodslabo-consult" data-cta="shiftOtherAreaGuide">フーズラボの申込手順と求人検索を確認できます</a>。</p>
       <p><a href="https://i-t-k.co.jp/service">itk公式のサービスの流れ</a></p>
       <p><a href="inshoku-working-hours.html#public-job-search">公的な求人検索も使えます</a></p>
