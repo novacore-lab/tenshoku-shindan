@@ -145,41 +145,69 @@ footer{background:#0e1116}
   .tile.flagship::after{background:linear-gradient(135deg,#e8c874,#c9a84c);color:#1a1400;box-shadow:0 4px 10px rgba(201,168,76,.45)}
   @media(max-width:480px){.tile{padding-right:44px}.tile::after{width:30px;height:30px;font-size:14px;right:10px}}
   @media(max-width:400px){.lead{font-size:16px;letter-spacing:.01em}}
-  .itk-quick{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px 24px;margin:0 0 14px;padding:16px 20px;border:1px solid #a8c9c4;border-radius:14px;background:#eef8f6;color:#173a35}
-  .itk-quick h2{margin:2px 0;font-size:clamp(17px,3vw,22px);line-height:1.35}
-  .itk-quick p{margin:0;font-size:13px}
-  .itk-quick a{display:inline-flex;justify-content:center;align-items:center;min-height:44px;padding:7px 14px;border-radius:9px;background:#1b5b51;color:#fff;font-size:14px;font-weight:800;text-decoration:underline;text-underline-offset:3px}
-  .itk-quick a:focus-visible{outline:3px solid #1b5b51;outline-offset:3px}
-  .itk-quick .region-copy{border-top:1px solid #a8c9c4;padding-top:10px}
-  .itk-quick .region-link{border:1px solid #a8c9c4;background:#fff;color:#1b5b51}
-  .itk-quick .public-search{grid-column:1/-1}
-  .itk-quick .public-search a{width:auto;padding:0;background:none;color:#1b5b51}
+  .career-entry { padding-top: 14px; }
+  .career-entry-header { margin-bottom: 14px; padding: 17px clamp(14px, 4vw, 24px); color: #edf8f5; background: #173731; border-radius: 14px; }
+  .career-entry-header h1 { font-size: clamp(23px, 5vw, 34px); line-height: 1.35; }
+  .career-entry-header p { margin: 6px 0 12px; font-size: 14px; }
+  .career-entry-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 14px; }
+  .career-entry-actions a, .itk-quick .consult-options a { display: inline-flex; justify-content: center; align-items: center; text-align: center; min-height: 44px; padding: 7px 14px; border-radius: 8px; font-size: 14px; font-weight: 800; line-height: 1.45; }
+  .career-entry-actions .career-primary { color: #173731; background: #d6efe4; text-decoration: none; }
+  .career-entry-actions .career-secondary { color: #edf8f5; padding-inline: 4px; text-decoration: underline; text-underline-offset: .2em; }
+  .career-entry-header a:focus-visible { outline: 2px solid #e7d697; outline-offset: 3px; }
+  .itk-quick { margin-bottom: 14px; padding: 16px clamp(13px, 4vw, 20px); color: #173a35; background: #eef8f6; border: 1px solid #a8c9c4; border-radius: 14px; }
+  .itk-quick h2 { margin: 2px 0; font-size: clamp(17px, 3vw, 22px); line-height: 1.35; }
+  .itk-quick p { font-size: 13px; line-height: 1.6; }
+  .itk-quick .consult-pr { color: #386357; font-size: 12px; font-weight: 700; }
+  .consult-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-block: 10px; }
+  .consult-option { position: relative; display: flex; flex-direction: column; gap: 6px; padding: 11px 12px; background: #fff; border: 1px solid #c8e0d8; border-radius: 10px; }
+  .consult-option h3 { color: #173a35; font-size: 15px; line-height: 1.4; }
+  .itk-quick .consult-options a { width: 100%; margin-top: auto; color: #fff; background: #1b5b51; text-decoration: none; }
+  .consult-option[data-a8-material] > img { position: absolute; inset: auto 0 0 auto; }
+  .itk-quick .consult-options .region-link { color: #1b5b51; background: #fff; border: 1px solid #7aaca0; }
+  .itk-quick :is(a, summary):focus-visible { outline: 2px solid #1b5b51; outline-offset: 3px; }
+  .itk-quick .consult-reference { color: #1b5b51; border-top: 1px solid #c8e0d8; }
+  .itk-quick .consult-reference summary { padding-block: 8px 4px; min-height: 40px; cursor: pointer; font-size: 13px; font-weight: 700; }
+  .itk-quick .consult-reference a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: .2em; }
   .career-choice{margin-top:14px;padding:14px;border:1px solid #e3d19a;border-radius:10px;background:#fffdf7;color:var(--ink)}
   .career-choice h2{margin:0;font-size:clamp(17px,3vw,21px)}
   .career-choice p{margin:6px 0 0}
   .career-choice a{display:inline-flex;align-items:center;min-height:44px;color:#115e59;text-decoration:underline;text-underline-offset:.2em}
-  @media(max-width:540px){.itk-quick{grid-template-columns:1fr;gap:9px;padding:12px 14px}.itk-quick a{width:100%;box-sizing:border-box}}
+  @media (max-width: 540px) { .consult-options { grid-template-columns: 1fr; } }
 </style>
 <script defer src="measurement.js?v=20261203-home-restaurant-region"></script>
 </head>
 <body>
 <div class="pr-bar">【PR】本ページにはアフィリエイトリンクが含まれます</div>
-<div class="wrap" style="padding-top:16px">
+<div class="wrap career-entry">
+  <header class="career-entry-header">
+    <h1>業界別・転職タイプ診断</h1>
+    <p>今の仕事で身についた強みを、無料の診断で整理できます。</p>
+    <div class="career-entry-actions">
+      <a class="career-primary" href="inshoku.html" data-cta="homeRestaurantQuiz">飲食の強みを診断する（4問）</a>
+      <a class="career-secondary" href="#start">ほかの転職診断を見る</a>
+    </div>
+  </header>
   <section class="itk-quick" aria-labelledby="itk-quick-title">
-    <div>
-      <p>【PR】itk</p>
-      <h2 id="itk-quick-title">飲食の転職先を、働きたい地域で探す</h2>
-      <p>東京・神奈川・千葉・埼玉にお住まいで、同じ地域で探す方へ。itkの申込みではLINE・電話・SMSから連絡方法を選べます。</p>
-      <p>この紹介は21〜48歳で日本国籍をお持ちの方が対象です。</p>
+    <p class="consult-pr">【PR】飲食の転職相談</p>
+    <h2 id="itk-quick-title">お住まいと希望勤務地で、無料相談先を選ぶ</h2>
+    <div class="consult-options">
+      <div class="consult-option" data-a8-material data-program="itk" data-cta="homeItk">
+        <h3>東京・神奈川・千葉・埼玉で探す方</h3>
+        <p>この4都県にお住まいで、同じ4都県で探す方へ。この紹介は21〜48歳で日本国籍をお持ちの方が対象です。</p>
+        <p>申込み時にLINE・電話・SMSから連絡方法を選べます。</p>
+        <A HREF="https://px.a8.net/svt/ejp?a8mat=4B684F+94NG3U+3JBM+64C3M" rel="nofollow">itkの転職支援サービスはこちら</A> <img border="0" width="1" height="1" src="https://www15.a8.net/0.gif?a8mat=4B684F+94NG3U+3JBM+64C3M" alt="">
+      </div>
+      <div class="consult-option">
+        <h3>フーズラボで探す</h3>
+        <p class="region-copy">1都3県の外にお住まいの方、ほかの地域も含めて探す方、itkの紹介条件に合わない方へ。</p>
+        <a class="region-link" data-program="foodslabo" data-cta="homeRegionFoods" href="https://www.rentracks.jp/adx/r.html?idx=0.57954.382823.3623.5462&amp;dna=77604" rel="sponsored nofollow">フーズラボの無料相談へ</a>
+      </div>
     </div>
-    <div data-a8-material data-program="itk" data-cta="homeItk">
-      <A HREF="https://px.a8.net/svt/ejp?a8mat=4B684F+94NG3U+3JBM+64C3M" rel="nofollow">itkの転職支援サービスはこちら</A> <img border="0" width="1" height="1" src="https://www15.a8.net/0.gif?a8mat=4B684F+94NG3U+3JBM+64C3M" alt="">
-    </div>
-    <p class="region-copy">1都3県の外にお住まいの方、ほかの地域も含めて探す方、itkの紹介条件に合わない方へ。</p>
-    <a class="region-link" data-program="foodslabo" data-cta="homeRegionFoods" href="https://www.rentracks.jp/adx/r.html?idx=0.57954.382823.3623.5462&amp;dna=77604" rel="sponsored nofollow">フーズラボの無料相談へ</a>
-    <p class="public-search">首都圏で探す方でitkの紹介条件が合わない場合も、<a href="inshoku-working-hours.html#foodslabo-consult">フーズラボの相談方法と求人検索を確認できます（PRを含む）</a>。</p>
-    <p class="public-search"><a href="inshoku.html" data-cta="homeRestaurantQuiz">相談する前に、飲食で身についた強みを整理する（無料・4問）</a></p>
-    <p class="public-search"><a href="inshoku-working-hours.html#public-job-search">公的な求人検索も使えます</a></p>
+    <details class="consult-reference">
+      <summary>相談前に求人を自分で見ておきたい方</summary>
+      <p><a href="inshoku-working-hours.html#foodslabo-consult">フーズラボの相談方法と求人検索を見る（PRを含む）</a></p>
+      <p><a href="inshoku-working-hours.html#public-job-search">公的な求人検索を見る</a></p>
+    </details>
   </section>
   <a class="hero-banner" href="#start"><img src="eyecatch-top.png" alt="あなたの強みがわかる、転職成功ルートが見つかる。20代後半〜30代前半向け・漫画でわかる転職診断サイト"></a>
 </div>
