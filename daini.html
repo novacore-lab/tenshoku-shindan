@@ -16,7 +16,7 @@
 <meta name="twitter:title" content="第二新卒・フリーターの転職タイプ診断｜未経験から正社員へ">
 <meta name="twitter:description" content="第二新卒・フリーター・既卒向けの無料転職診断。3問で転職の進め方を整理し、応募前の企業研究や無料相談の準備に進めます。">
 <meta name="twitter:image" content="https://novacore-lab.github.io/tenshoku-shindan/ogp.png">
-<script defer src="measurement.js?v=20261203-afb-quiz"></script>
+<script defer src="measurement.js?v=20261204-daini-consult"></script>
 <style>
   :root{--accent:#16a34a;--accent-dark:#166534;--accent-soft:#f0fdf4;--ink:#1e2430;--muted:#64748b;--line:#e5e9f0;--bg:#f8fafc;--card:#fff;--radius:18px;--shadow:0 10px 30px rgba(51,65,85,.13)}
   *{box-sizing:border-box;margin:0;padding:0}
@@ -234,7 +234,7 @@ footer{background:var(--nk)}
   <div class="progress" id="progress"></div>
   <div id="quiz"></div>
   <div class="loading" id="loading"><div class="spinner"></div><p style="font-weight:700">あなたに合う進め方を診断中…</p></div>
-  <div class="result" id="result"></div>
+  <div class="result" id="result" tabindex="-1" role="region" aria-label="診断結果"></div>
 </main>
 <footer><div class="wrap">
   <p class="disc">※本ページはアフィリエイトプログラムを利用しており、サービスへの登録・利用により当サイトが報酬を得る場合があります。掲載内容は各サービスの公式情報をもとに作成しています。最新・正確な情報は各公式サイトをご確認ください。</p>
@@ -289,8 +289,10 @@ function fullCard(key){const s=SERVICES[key];return '<div class="card"><div clas
 function miniCard(key){const s=SERVICES[key];const st='display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 15px;text-decoration:none;color:var(--ink);margin-bottom:10px';return '<a href="'+s.url+'" style="'+st+'"><span style="font-size:13.8px"><b>'+s.name+'</b><br><span style="color:var(--muted);font-size:12px">'+s.line+'</span></span><span style="color:var(--accent);font-weight:800;font-size:18px">→</span></a>';}
 function undecidedConsultation() {
   return `<div class="strength">
-    <span class="tag">応募するか迷っている方へ</span>
-    <p>働き方を見直したい20〜34歳の方は、無料のオンライン面談で、今の仕事で変えたいことから相談できます。</p>
+    <span class="tag">PR｜応募するか迷っている方へ</span>
+    <p>キャリナビは、今の働き方を変えるか、転職するかを無料で相談できるオンライン面談です。この紹介は20〜34歳の方が対象です。申込み先で公式LINEを追加し、案内に沿って面談日を選びます。</p>
+    <a class="cta" data-program="karinavi" data-cta="dainiDirectKarinavi" href="https://px.a8.net/svt/ejp?a8mat=4B7WD2+AHGZPM+5WEE+5ZMCI" rel="sponsored nofollow">【完全無料】やりたいことが見つかる、伴走型キャリアコーチング【キャリナビ】</a>
+    <img border="0" width="1" height="1" src="https://www17.a8.net/0.gif?a8mat=4B7WD2+AHGZPM+5WEE+5ZMCI" alt="">
     <p><a href="careerconsultation.html#karinavi" data-cta="dainiConsultationGuide">面談の準備と予約方法を見る（PR）</a></p>
   </div>`;
 }
@@ -319,7 +321,7 @@ function showResult(){document.getElementById('loading').classList.remove('show'
   '<div style="text-align:center;font-weight:700;font-size:13.5px;color:var(--muted);margin:26px 0 12px">▼ あわせて使いたい｜応募前の企業リサーチ・選考対策に</div>'+
   '<div class="card"><div class="card-top"><div class="card-logo">💼</div><div class="card-tt"><b>ワンキャリア転職</b><span>企業の年収・口コミ・選考対策がわかる転職サイト</span></div></div><div class="card-body"><ul class="feat"><li>掲載企業の年収や社員クチコミを調べられます。閲覧できる範囲や条件は各ページで確認してください</li><li>実際の「選考体験談」で面接・選考の対策ができる</li><li>その企業への／からのキャリアパスがわかる</li><li>応募前の企業研究にぴったり。登録は無料</li></ul><a href="https://px.a8.net/svt/ejp?a8mat=4B650G+75SV4A+5O7E+BY642" class="cta">ワンキャリア転職の案内を見る（PR）</a><p class="note">登録・利用はすべて無料です</p></div></div>'+
   '<button class="restart" onclick="restart()">↺ もう一度診断する</button>';
- res.classList.add('show');window.scrollTo({top:0,behavior:'smooth'});}
+ res.classList.add('show');res.focus({preventScroll:true});res.scrollIntoView({block:'start'});}
 function restart(){current=0;answers.length=0;document.getElementById('result').classList.remove('show');renderQuestion();}
 renderQuestion();
 </script>

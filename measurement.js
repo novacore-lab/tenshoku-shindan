@@ -231,7 +231,7 @@
     'saitamaGuideItk', 'saitamaGuideFoods',
     'chibaGuideItk', 'chibaGuideFoods', 'chibaGuideItkHelp', 'chibaGuideFoodsHelp', 'shiftCheckChiba',
     'nagoyaGuideFoods', 'nagoyaGuideFoodsHelp', 'sapporoGuideFoods',
-    'chihouConsultationOffer', 'joseiConsultationOffer', 'rehaConsultationOffer',
+    'chihouConsultationOffer', 'joseiConsultationOffer', 'rehaConsultationOffer', 'dainiDirectKarinavi',
     'articleTop', 'articleBottom', 'dainiResearchTop', 'dainiResearchBottom', 'selectionSignupOffer', 'dainiSelectionSignupOffer', 'consultationOffer', 'consultationAfterPrep', 'homeConsultationOffer', 'dainiConsultationOffer', 'generalConsultationOffer', 'hanbaiConsultationOffer', 'medicalConsultationOffer', 'sanjudaiConsultationOffer', 'quizResearchOffer', 'quizPrimaryMiidas', 'quizCompareMiidas',
   ]);
   const seenPlacements = new Set();
