@@ -235,6 +235,13 @@
     'articleTop', 'articleBottom', 'dainiResearchTop', 'dainiResearchBottom', 'selectionSignupOffer', 'dainiSelectionSignupOffer', 'consultationOffer', 'consultationAfterPrep', 'homeConsultationOffer', 'dainiConsultationOffer', 'generalConsultationOffer', 'hanbaiConsultationOffer', 'medicalConsultationOffer', 'sanjudaiConsultationOffer', 'quizResearchOffer', 'quizPrimaryMiidas', 'quizCompareMiidas',
   ]);
   const seenPlacements = new Set();
+  const homeMeasuredNavigation = new Map([
+    ['homeRestaurantQuiz', 'inshoku'],
+    ['homeRegionTokyo', 'inshoku-tokyo'],
+    ['homeRegionYokohama', 'inshoku-yokohama'],
+    ['homeRegionSaitama', 'inshoku-saitama'],
+    ['homeRegionChiba', 'inshoku-chiba'],
+  ]);
   const observedLinks = new WeakSet();
   function recordPlacement(a, info) {
     const id = ctaId(a);
@@ -294,7 +301,8 @@
     else if (a.origin === location.origin && /\.html$/.test(a.pathname)) {
       const id = clean(a.dataset.cta, 'navigation');
       const destination = articleId(a.pathname.split('/').pop().replace(/\.html$/, ''));
-      const link = page === 'index' && a.pathname === ROOT + 'inshoku.html' && id === 'homeRestaurantQuiz' ? { link_id: id } : {};
+      const measuredPage = homeMeasuredNavigation.get(id);
+      const link = page === 'index' && measuredPage && a.pathname === ROOT + measuredPage + '.html' ? { link_id: id } : {};
       event('internal_click', { destination_id: destination, cta_id: id, ...link });
     }
     else if (a.origin === location.origin && a.pathname === ROOT && a.hash === '#itk-quick-title') event('internal_click',{destination_id:'index',cta_id:clean(a.dataset.cta,'navigation'),transport_type:'beacon'});
