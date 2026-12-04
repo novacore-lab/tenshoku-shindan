@@ -241,7 +241,7 @@
     const placement = id + '/' + info.program;
     if (!measuredPlacements.has(id) || seenPlacements.has(placement)) return;
     seenPlacements.add(placement);
-    event('affiliate_cta_view',{network:info.network,program_id:info.program,cta_id:id});
+    event('affiliate_cta_view',{network:info.network,program_id:info.program,cta_id:id,link_id:id});
   }
   const placementObserver = !disabled && typeof IntersectionObserver === 'function' ? new IntersectionObserver(entries=>{
     for (const entry of entries) {
@@ -263,7 +263,9 @@
   function recordClick(a, info) {
     decorate(a);
     recordPlacement(a, info);
-    event('affiliate_click',{network:info.network,program_id:info.program,cta_id:ctaId(a),transport_type:'beacon'});
+    const id = ctaId(a);
+    const link = measuredPlacements.has(id) ? {link_id:id} : {};
+    event('affiliate_click',{network:info.network,program_id:info.program,cta_id:id,transport_type:'beacon',...link});
   }
   scan();
   new MutationObserver(scan).observe(document.body,{childList:true,subtree:true});
