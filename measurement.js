@@ -286,6 +286,14 @@
   if (page === 'careerconsultation') {
     document.addEventListener('career-consultation-memo-copied', () => event('career_consultation_memo_copy'), { once:true });
   }
+  if (page === 'inshoku-interview-schedule') {
+    const copiedTemplates = new Set();
+    document.addEventListener('restaurant-interview-template-copied', ({ detail }) => {
+      if (!['shiftPending', 'candidatesReady'].includes(detail) || copiedTemplates.has(detail)) return;
+      copiedTemplates.add(detail);
+      event('restaurant_interview_template_copy', { cta_id:detail, link_id:detail });
+    });
+  }
   let started = false;
   document.addEventListener('click',function(e){
     if (e.target.closest('#quiz .opt')) {

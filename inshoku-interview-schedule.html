@@ -12,8 +12,9 @@
   <meta property="og:url" content="https://novacore-lab.github.io/tenshoku-shindan/inshoku-interview-schedule.html">
   <meta property="og:image" content="https://novacore-lab.github.io/tenshoku-shindan/ogp.png">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="guide.css?v=20261202-2">
-  <script defer src="measurement.js?v=20261204-interview-schedule"></script>
+  <link rel="stylesheet" href="guide.css?v=20261204-interview-copy">
+  <script defer src="measurement.js?v=20261204-interview-copy"></script>
+  <script defer src="career-consultation-memo.js?v=20261204-interview-copy"></script>
 </head>
 <body>
   <header class="hero">
@@ -21,20 +22,41 @@
       <a href="./">転職タイプ診断</a>
       <h1>飲食店で働きながら、転職の面接日程をどう決める？</h1>
       <p>まだシフトが出ていないなら、すでに空いている時間と、残りの候補日を伝えられる日を先に知らせましょう。すぐに使える返信例を用意しました。</p>
-      <p><a href="#consult" data-cta="interviewJumpConsult">在職中の転職を相談する（PR）</a></p>
+      <nav class="guide-jumps" aria-label="シフトの状況から返信例を選ぶ">
+        <a href="#pending-shift">シフトがまだ分からない</a>
+        <a href="#reply-example">候補日を出せる</a>
+      </nav>
+      <p><a href="#consult" data-cta="interviewJumpConsult">求人探しから相談する（PR）</a></p>
     </div>
   </header>
   <main class="wrap">
     <section aria-labelledby="pending-shift">
       <h2 id="pending-shift">シフトが未定なら、いつ返答できるかを伝える</h2>
       <p>次のシフトが出る日を確認し、候補日を出せる日を先方に伝えます。すでに空いている枠が一つあれば、先に添えると調整しやすくなります。</p>
-      <p class="question">面接のご案内をありがとうございます。現在の勤務先のシフトが［○月○日］に確定するため、追加の候補日時は［○月○日］までにお送りします。現時点では［○月○日 ○時〜○時］にお時間を取れます。ご都合はいかがでしょうか。</p>
+      <div class="reply-template" data-interview-template="shiftPending">
+        <label for="reply-shift-pending">いま空いている枠を先に伝える返信例</label>
+        <textarea id="reply-shift-pending" rows="6" readonly>面接のご案内をありがとうございます。
+現在の勤務先のシフトが［○月○日］に確定するため、追加の候補日時は［○月○日］までにお送りします。
+現時点では［○月○日 ○時〜○時］で調整できます。
+ご都合はいかがでしょうか。</textarea>
+        <button type="button" data-copy-button hidden>この返信例をコピー</button>
+        <p role="status" data-copy-status></p>
+      </div>
       <p>勤務先のシフトの確定日が読めない場合は、確約できる枠だけを伝えます。近い日が難しければ、オンライン面接が可能か尋ねる方法もあります。</p>
     </section>
     <section aria-labelledby="reply-example">
       <h2 id="reply-example">候補を出せるなら、前後の移動を見て時間帯で伝える</h2>
       <p>対面なら店からの移動時間、オンラインなら落ち着いて話せる場所を確保します。終業直後に入れると閉店作業が延びたときに間に合いにくいので、無理なく動ける時間を選びましょう。可能なら別の日も含めて複数の候補を出します。</p>
-      <p class="question">面接の日程につきまして、以下の時間帯で調整できます。<br>・［○月○日（月）11時〜14時］<br>・［○月○日（水）15時〜17時］<br>・［○月○日（金）10時〜12時］<br>ご都合のよい日時と、面接の場所または接続方法をお知らせいただけますと幸いです。</p>
+      <div class="reply-template" data-interview-template="candidatesReady">
+        <label for="reply-dates-ready">候補を複数伝える返信例</label>
+        <textarea id="reply-dates-ready" rows="6" readonly>面接の日程につきまして、以下の時間帯で調整できます。
+・［○月○日（月）11時〜14時］
+・［○月○日（水）15時〜17時］
+・［○月○日（金）10時〜12時］
+ご都合のよい日時と、面接の場所または接続方法をお知らせいただけますと幸いです。</textarea>
+        <button type="button" data-copy-button hidden>この返信例をコピー</button>
+        <p role="status" data-copy-status></p>
+      </div>
       <p>日程が決まったら、開始時刻と会場または接続方法を返信で確認します。 <a href="https://doda.jp/guide/mensetsu/mail/01.html">dodaの面接日程の返信ガイド</a></p>
     </section>
     <aside class="consult" aria-labelledby="consult">

@@ -38,4 +38,15 @@ main section > p { margin: .55rem 0; }
 #copy-consultation-memo { border: 0; font-family: inherit; font-size: 1rem; cursor: pointer; }
 #copy-consultation-memo[hidden] { display: none; }
 #consultation-memo:focus-visible, #copy-consultation-memo:focus-visible { outline: 3px solid #cb7c20; outline-offset: 4px; }
+.guide-jumps { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: 1rem; }
+.guide-jumps a { display: inline-flex; align-items: center; min-height: 44px; padding: .35rem .7rem; border: 1px solid #a0c3b7; border-radius: .45rem; font-weight: 700; text-decoration: none; }
+.guide-jumps a:hover { background: #216054; }
+.reply-template { margin: .7rem 0; padding: .85rem; border: 1px solid var(--line); border-radius: .65rem; background: #edf5f2; }
+.reply-template label { display: block; margin-bottom: .35rem; font-weight: 700; }
+.reply-template textarea { display: block; width: 100%; padding: .6rem; resize: vertical; border: 1px solid #a4bdb4; border-radius: .4rem; background: #fff; color: inherit; font: inherit; line-height: 1.55; }
+.reply-template button { min-height: 44px; margin-top: .55rem; padding: .35rem .7rem; border: 1px solid var(--accent); border-radius: .4rem; color: var(--accent); background: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+.reply-template button:hover { background: #dfede7; }
+.reply-template :is(textarea,button):focus-visible { outline: 3px solid #cb7c20; outline-offset: 3px; }
+.reply-template [role="status"] { margin: .35rem 0 0; font-size: .9rem; }
+.reply-template [role="status"]:empty { margin: 0; }
 footer { padding-bottom: 1.25rem; font-size: .875rem; }
