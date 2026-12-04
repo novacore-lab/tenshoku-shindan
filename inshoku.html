@@ -200,24 +200,29 @@ footer{background:var(--nk)}
   .cta-lead{text-align:center;font-size:13px;font-weight:700;color:var(--accent-dark);margin:0 0 11px;line-height:1.65}
   .assure{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:11px}
   .assure span{font-size:11.5px;color:var(--muted);border:1px solid var(--hair);border-radius:999px;padding:3px 10px}
-  .front-consult{padding:13px 16px;margin:0 0 16px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+  .front-consult{padding:clamp(14px,3vw,22px);margin:0 0 16px;border:1px solid var(--line);border-radius:14px;background:#fff;color:var(--ink)}
   .front-consult[hidden]{display:none}
-  .front-consult small{display:block;color:var(--muted);font-size:12px}
-  .front-consult strong{display:block;font-size:15px}
-  .front-consult-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:8px}
-  .front-consult-links p{margin:0 0 4px;font-size:13px;color:var(--muted)}
-  .front-consult a{display:block;padding:8px 12px;border:1px solid var(--accent-dark);border-radius:8px;color:var(--accent-dark);font-size:14px;font-weight:800;text-align:center;text-decoration:none}
-  .front-consult a:focus-visible{outline:3px solid var(--accent-dark);outline-offset:3px}
-  .front-consult .itk-follow-up{margin-top:6px;border-top:1px solid var(--line)}
+  .front-consult small{display:block;color:var(--muted);font-size:13px}
+  .front-consult h2{margin:3px 0 0;font-size:clamp(17px,3.3vw,21px);line-height:1.4}
+  .front-consult h3{margin:0 0 4px;font-size:16px}
+  .front-consult-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+  .front-consult-option{display:flex;flex-direction:column;padding:12px;border:1px solid var(--line);border-radius:10px;background:#faf9f7}
+  .front-consult-links p{margin:0 0 7px;font-size:14px;color:var(--muted)}
+  .front-consult a{color:var(--accent-dark);font-size:14px;font-weight:700;text-underline-offset:3px}
+  .front-consult a:focus-visible,.front-consult:focus-visible,.jump-service:focus-visible,.sc-btn:focus-visible{outline:3px solid var(--accent-dark);outline-offset:3px}
+  .front-consult .consult-action{display:flex;min-height:44px;align-items:center;justify-content:center;margin-top:auto;padding:8px 9px;border:1px solid var(--accent-dark);border-radius:8px;font-weight:800;text-align:center;text-decoration:none;background:#fff}
+  .front-consult .consult-action:hover{background:var(--accent-soft)}
+  .front-consult .itk-follow-up{margin-top:10px;border-top:1px solid var(--line)}
   .itk-follow-up summary{min-height:44px;padding-block:7px;color:var(--accent-dark);font-size:14px;font-weight:700;cursor:pointer}
   .itk-follow-up summary:focus-visible{outline:3px solid var(--accent-dark);outline-offset:3px}
   .front-consult .itk-follow-up p{margin-bottom:8px}
-  .front-consult .itk-follow-up a{display:inline-block;padding:8px 0;min-height:44px;border:0;text-align:left;text-decoration:underline;text-underline-offset:3px}
+  .front-consult :is(.itk-follow-up,.consult-alternative) a{display:inline-block;padding:8px 0;min-height:44px}
+  .consult-alternative{margin:0}
   .result:focus-visible{outline:3px solid var(--accent-dark);outline-offset:4px}
   .related-services{margin-top:18px;padding:6px 14px 12px;border:1px solid var(--line);border-radius:10px;background:#fff}
   .related-services summary{padding:12px 0;color:var(--ink);font-size:14px;font-weight:700;cursor:pointer}
   @media(max-width:480px){.front-consult-links{grid-template-columns:1fr}}
-  .jump-service{display:block;margin:14px auto 2px;background:none;border:none;color:var(--accent-dark);font-weight:800;font-size:14px;cursor:pointer;font-family:inherit;text-decoration:underline;text-underline-offset:3px}
+  .jump-service{display:block;min-height:44px;margin:5px auto 2px;background:none;border:none;color:var(--accent-dark);font-weight:800;font-size:14px;cursor:pointer;font-family:inherit;text-decoration:underline;text-underline-offset:3px}
   .restaurant-guide{margin-top:18px;padding:14px 16px;background:var(--accent-soft);border-radius:12px;font-size:14px}
   .restaurant-guide a{color:var(--accent-dark);font-weight:700;text-underline-offset:.18em}
   .sticky-cta{position:fixed;left:0;right:0;bottom:0;z-index:900;display:flex;align-items:center;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:var(--nk);border-top:1px solid var(--accent);box-shadow:0 -8px 24px rgba(8,10,16,.35);transform:translateY(125%);transition:transform .22s ease}
@@ -263,26 +268,29 @@ footer{background:var(--nk)}
   <div class="result" id="result" role="region" aria-label="診断結果" tabindex="-1"></div>
   <div id="start-consult" tabindex="-1">
   <aside class="front-consult" id="front-consult" aria-label="飲食の転職相談">
-    <small>【PR】飲食の転職相談</small><strong>お住まいと希望勤務地から、無料の相談先を選ぶ</strong>
+    <small>【PR】飲食の転職相談</small>
+    <h2>お住まいと希望勤務地から、無料の相談先を選ぶ</h2>
     <div class="front-consult-links">
-      <div data-a8-material data-program="itk" data-cta="quizEarlyItk">
+      <div class="front-consult-option" data-a8-material data-program="itk" data-cta="quizEarlyItk">
+        <h3>itk</h3>
         <p>東京・神奈川・千葉・埼玉にお住まいで、この4都県で探す方</p>
         <p>この紹介は21〜48歳で日本国籍をお持ちの方が対象です。</p>
-        <a href="https://px.a8.net/svt/ejp?a8mat=4B684F+94NG3U+3JBM+64C3M" rel="nofollow">itkの転職支援サービスはこちら</a> <img border="0" width="1" height="1" src="https://www15.a8.net/0.gif?a8mat=4B684F+94NG3U+3JBM+64C3M" alt="">
-        <details class="itk-follow-up">
-          <summary>申し込んだ後の連絡を確認する</summary>
-          <p>フォームの最後に、LINE・電話・SMSから自分が確認しやすい方法を選びます。送信後は、選んだ方法で担当者からの連絡を確認してください。</p>
-          <p>転職時期が決まっていない方も、フォームで「良い求人があればいつでも」を選べます。折り返しでは、希望の勤務地と連絡を確認しやすい時間帯を伝えてください。</p>
-          <a href="https://i-t-k.co.jp/service">itk公式の転職支援の流れを見る</a>
-        </details>
+        <a class="consult-action" href="https://px.a8.net/svt/ejp?a8mat=4B684F+94NG3U+3JBM+64C3M" rel="sponsored nofollow">itkの無料相談へ</a><img border="0" width="1" height="1" src="https://www15.a8.net/0.gif?a8mat=4B684F+94NG3U+3JBM+64C3M" alt="">
       </div>
-      <div>
+      <div class="front-consult-option">
+        <h3>フーズラボ</h3>
         <p>この4都県の外にお住まいの方、ほかの地域も探す方、itkの紹介条件に合わない方</p>
-        <a id="front-consult-link" data-program="foodslabo" data-cta="earlyConsult" href="https://www.rentracks.jp/adx/r.html?idx=0.57954.382823.3623.5462&amp;dna=77604" rel="sponsored nofollow">フーズラボの無料相談を見る</a>
-        <p>首都圏で探す方でitkの紹介条件が合わない場合は、<a href="inshoku-working-hours.html#foodslabo-consult" data-cta="quizFoodsProcess">フーズラボの相談方法と求人検索を確認できます</a>。</p>
+        <p>申込み後に日程を調整します。オンライン面談も相談できます。</p>
+        <a class="consult-action" id="front-consult-link" data-program="foodslabo" data-cta="earlyConsult" href="https://www.rentracks.jp/adx/r.html?idx=0.57954.382823.3623.5462&amp;dna=77604" rel="sponsored nofollow">フーズラボの無料相談へ</a>
       </div>
     </div>
-    <p><a href="inshoku-working-hours.html#public-job-search">公的な求人検索も使えます</a></p>
+    <details class="itk-follow-up">
+      <summary>申込み後の流れを見る</summary>
+      <p>itkは、申込フォームで選んだLINE・電話・SMSで担当者の連絡を確認します。転職時期が未定なら「良い求人があればいつでも」を選べます。</p>
+      <p><a href="https://i-t-k.co.jp/service">itk公式の転職支援の流れ</a></p>
+      <p><a href="inshoku-working-hours.html#foodslabo-consult" data-cta="quizFoodsProcess">フーズラボの相談方法と用意するもの</a></p>
+    </details>
+    <p class="consult-alternative"><a href="inshoku-working-hours.html#public-job-search">自分で探すなら公的な求人検索へ</a></p>
   </aside>
   </div>
   <aside class="restaurant-guide" aria-label="飲食の求人を読むときに">
@@ -439,6 +447,7 @@ function showRegionalConsultation(result) {
   const panel = document.getElementById('front-consult').cloneNode(true);
   panel.id = 'result-regional-consult';
   panel.hidden = false;
+  panel.tabIndex = -1;
   panel.querySelector('[data-a8-material]').dataset.cta = 'quizResultItk';
   const foods = panel.querySelector('#front-consult-link');
   foods.removeAttribute('id');
@@ -481,6 +490,11 @@ renderQuestion(false);
   var tag=document.createElement('span');tag.className='sc-tag';tag.textContent='無料';
   var btn=document.createElement('a');btn.className='sc-btn';btn.setAttribute('href','#');btn.tabIndex=-1;
   bar.appendChild(tag);bar.appendChild(btn);document.body.appendChild(bar);
+  btn.addEventListener('click',function(){
+    if(btn.hash==='#result-regional-consult'){
+      result.querySelector('#result-regional-consult')?.focus({preventScroll:true});
+    }
+  });
   var primaryEl=null,lastSticky=null;
   function sticky(on){if(lastSticky===on)return;lastSticky=on;document.body.classList[on?'add':'remove']('show-sticky');bar.setAttribute('aria-hidden',on?'false':'true');btn.tabIndex=on?0:-1;}
   function updateSticky(){
@@ -502,7 +516,11 @@ renderQuestion(false);
       shortcut.type='button';
       shortcut.className='jump-service';
       shortcut.textContent=regional?'地域別の無料相談を見る':'異業種向けの無料診断を見る';
-      shortcut.addEventListener('click',function(){shortcutTarget.scrollIntoView({block:'start'});});
+      shortcut.addEventListener('click',function(){
+        shortcutTarget.tabIndex=-1;
+        shortcutTarget.focus({preventScroll:true});
+        shortcutTarget.scrollIntoView({block:'start'});
+      });
       typeBox.insertAdjacentElement('afterend',shortcut);
     }
     if(regional){
