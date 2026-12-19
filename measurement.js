@@ -42,6 +42,10 @@
   const shiftConsultationPilot = page === 'inshoku-shift-consult' && isRestaurantCampaign(campaign) && isPilotAd(content);
   if (source === 'google' && medium === 'cpc' && (companyResearchPilot || restaurantGuidePilot || shiftConsultationPilot || consultationPilot)) {
     attribution = {source, medium, campaign, post:isPilotAd(content) ? content : 'none', time:now};
+  } else if (['instagram','threads'].includes(source) && medium === 'social' &&
+      ['sanjudai','careerconsultation'].includes(page) && /^careerSocial\d{4}(0[1-9]|1[0-2])$/.test(campaign) &&
+      /^(?:profile|p[1-9]\d{0,5}|story[1-9]\d{0,5}|reel[1-9]\d{0,5})$/.test(content)) {
+    attribution = {source, medium, campaign, post:content, time:now};
   } else if (['x','twitter','note'].includes(source)) {
     const normalizedSource = source === 'twitter' ? 'x' : source;
     const regularXCampaign = normalizedSource === 'x' && /^daily\d{4}(0[1-9]|1[0-2])$/.test(campaign);
@@ -84,7 +88,7 @@
   window.gtag = gtag;
   if (live && !disabled) {
     const safeUrl = new URL(location.origin + location.pathname);
-    if (['x','note'].includes(attribution.source) || attribution.source === 'google' && attribution.medium === 'cpc') {
+    if (['x','note','instagram','threads'].includes(attribution.source) || attribution.source === 'google' && attribution.medium === 'cpc') {
       for (const [name, value] of Object.entries(campaignParams)) safeUrl.searchParams.set(name, value);
     }
     gtag('js', new Date());
@@ -304,7 +308,9 @@
     const a = e.target.closest('a'); if (!a) return;
     const info = affiliate(a);
     if (info) recordClick(a, info);
-    else if (page === 'inshoku-shift-check' && a.dataset.cta === 'shiftShareX' &&
+    else if (page === 'sanjudai' && a.origin === location.origin && a.pathname === ROOT + 'careerconsultation.html' && a.hash === '#karinavi') {
+      event('quiz_offer_guide_click',{destination_id:'careerconsultation',transport_type:'beacon'});
+    } else if (page === 'inshoku-shift-check' && a.dataset.cta === 'shiftShareX' &&
       a.origin === 'https://x.com' && a.pathname === '/intent/tweet') event('share_open',{platform:'x',transport_type:'beacon'});
     else if (a.origin === location.origin && /\.html$/.test(a.pathname)) {
       const id = clean(a.dataset.cta, 'navigation');
