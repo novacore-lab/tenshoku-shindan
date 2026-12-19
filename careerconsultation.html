@@ -27,7 +27,10 @@
     </div>
   </header>
   <main class="wrap">
-    <aside class="consult" id="karinavi" aria-labelledby="karinavi-title">
+    <aside class="consult" id="karinavi" aria-labelledby="consult-age-title">
+<h2 id="consult-age-title">無料面談の案内条件</h2><p>面談は20〜34歳が対象です。</p><label for="guide-consult-age">年代（任意）</label> <select id="guide-consult-age"><option value="">選択しない</option><option value="yes">20〜34歳</option><option value="no">35歳以上</option><option value="under">20歳未満</option></select><p id="guide-age-status" aria-live="polite"></p>
+<p>年齢の条件に当てはまらない方や、LINE以外で相談したい方は、<a href="https://carigaku.mhlw.go.jp/icc/">厚生労働省委託の無料キャリア相談</a>も選べます。</p>
+<div data-consult-host></div><template data-consult-template>
       <p class="tag">【PR】キャリナビ</p>
       <h2 id="karinavi-title">LINEで予約して、オンラインで無料相談</h2>
       <p>この紹介は20〜34歳の方が対象です。オンライン面談は全国対応。転職するか決まっていなくても、無料で相談できます。</p>
@@ -38,7 +41,7 @@
       </ol>
       <a class="button" data-program="karinavi" data-cta="consultationOffer" href="https://px.a8.net/svt/ejp?a8mat=4B7WD2+AHGZPM+5WEE+5ZMCI" rel="sponsored nofollow">【完全無料】やりたいことが見つかる、伴走型キャリアコーチング【キャリナビ】</a>
       <img border="0" width="1" height="1" src="https://www17.a8.net/0.gif?a8mat=4B7WD2+AHGZPM+5WEE+5ZMCI" alt="">
-      <p>年齢の条件に当てはまらない方や、LINE以外で相談したい方は、<a href="https://carigaku.mhlw.go.jp/icc/">厚生労働省委託の無料キャリア相談</a>も選べます。</p>
+      
       <details id="karinavi-appointment">
         <summary>無料の理由・日程の決め方・面談の準備</summary>
         <p>今の仕事で困っていることの整理から、希望に合う求人の提案、面接対策まで相談できます。相談・転職支援は無料で、キャリナビは採用した企業からの紹介料で運営されています。働きながら相談したい方は、LINEで平日夜や土日を含めて候補日を伝えられます。</p>
@@ -50,7 +53,8 @@
         <p>企業への応募に進むときは、提出先と応募書類の内容を自分で確認できます。 <a href="https://carinavi.com/">キャリナビ公式の相談までの流れ</a></p>
       </details>
       <p><a href="#prepare">面談前に書いておく3つのメモ</a></p>
-    </aside>
+    </template>
+</aside>
 
     <section aria-labelledby="keep-or-change">
       <h2 id="keep-or-change">転職する前に、今の仕事で変えたいことを一つ選ぶ</h2>
@@ -92,14 +96,18 @@
 次の仕事で譲れない条件　［　］
 転職を考えている時期　［未定・時期が決まっている］</textarea>
       <p><button id="copy-consultation-memo" type="button" class="button" hidden>面談メモをコピー</button> <span id="consultation-memo-status" role="status"></span></p>
-      <aside class="consult" aria-labelledby="karinavi-after-prep">
+      <aside class="consult">
+<p><a href="#karinavi" data-cta="consultationGuideReturn">無料面談の案内条件を確認する</a></p>
+
+<div data-consult-host></div><template data-consult-template>
         <p class="tag">【PR】キャリナビ</p>
         <h3 id="karinavi-after-prep">メモを手元に、無料の初回面談を予約する</h3>
         <p>この紹介は20〜34歳の方が対象です。案内ページでLINEを追加し、事前の質問に答えて日程を決めます。</p>
         <a class="button" data-program="karinavi" data-cta="consultationAfterPrep" href="https://px.a8.net/svt/ejp?a8mat=4B7WD2+AHGZPM+5WEE+5ZMCI" rel="sponsored nofollow">【完全無料】やりたいことが見つかる、伴走型キャリアコーチング【キャリナビ】</a>
         <img border="0" width="1" height="1" src="https://www17.a8.net/0.gif?a8mat=4B7WD2+AHGZPM+5WEE+5ZMCI" alt="">
         <p><a href="#karinavi" data-cta="consultationGuideReturn">予約手順を確認する</a></p>
-      </aside>
+      </template>
+</aside>
     </section>
 
     <section aria-labelledby="customer-service">
@@ -123,5 +131,21 @@
     <p><a href="privacy.html">アクセス解析・広告について</a></p>
     <p>2026年12月4日確認。相談の流れや対応条件は、<a href="https://carinavi.com/">キャリナビの公式案内</a>をご確認ください。</p>
   </footer>
+<script>
+(() => {
+ const age=document.getElementById('guide-consult-age'); if(!age) return;
+ const hosts=[...document.querySelectorAll('[data-consult-host]')];
+ const status=document.getElementById('guide-age-status');
+ function sync(){
+  const eligible=age.value==='yes';
+  for(const host of hosts){
+   if(eligible&&!host.firstElementChild)host.append(host.nextElementSibling.content.cloneNode(true));
+   if(!eligible)host.replaceChildren();
+  }
+  status.textContent=eligible?'対象の方への案内を表示しました。':age.value?'この面談は対象年齢外です。下記の公的な相談先も確認できます。':'';
+ }
+ age.addEventListener('change',sync); sync();
+})();
+</script>
 </body>
 </html>

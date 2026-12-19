@@ -287,14 +287,8 @@ function finish(){renderProgress();quiz.innerHTML='';document.getElementById('lo
 function adviceHTML(a){const items=[ADV_FOCUS[a[1]],ADV_STATE[a[2]]].filter(Boolean);return items.map(x=>'<div class="advice-item"><span class="ic">'+x.ic+'</span><div><b>'+x.t+'</b><span>'+x.s+'</span></div></div>').join('');}
 function fullCard(key){const s=SERVICES[key];return '<div class="card"><div class="card-top"><div class="card-logo">'+s.logo+'</div><div class="card-tt"><b>'+s.name+'</b><span>'+s.tag+'</span></div></div><div class="card-body"><ul class="feat">'+s.feat.map(f=>'<li>'+f+'</li>').join('')+'</ul><a href="'+s.url+'" class="cta" target="_self">'+s.cta+'</a><p class="note">登録・相談・利用はすべて無料です</p></div></div>';}
 function miniCard(key){const s=SERVICES[key];const st='display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 15px;text-decoration:none;color:var(--ink);margin-bottom:10px';return '<a href="'+s.url+'" style="'+st+'"><span style="font-size:13.8px"><b>'+s.name+'</b><br><span style="color:var(--muted);font-size:12px">'+s.line+'</span></span><span style="color:var(--accent);font-weight:800;font-size:18px">→</span></a>';}
-function undecidedConsultation() {
-  return `<div class="strength">
-    <span class="tag">PR｜応募するか迷っている方へ</span>
-    <p>キャリナビは、今の働き方を変えるか、転職するかを無料で相談できるオンライン面談です。この紹介は20〜34歳の方が対象です。申込み先で公式LINEを追加し、案内に沿って面談日を選びます。</p>
-    <a class="cta" data-program="karinavi" data-cta="dainiDirectKarinavi" href="https://px.a8.net/svt/ejp?a8mat=4B7WD2+AHGZPM+5WEE+5ZMCI" rel="sponsored nofollow">【完全無料】やりたいことが見つかる、伴走型キャリアコーチング【キャリナビ】</a>
-    <img border="0" width="1" height="1" src="https://www17.a8.net/0.gif?a8mat=4B7WD2+AHGZPM+5WEE+5ZMCI" alt="">
-    <p><a href="careerconsultation.html#karinavi" data-cta="dainiConsultationGuide">面談の準備と予約方法を見る（PR）</a></p>
-  </div>`;
+function undecidedConsultation(){
+ return '<div class="strength"><span class="tag">応募するか迷っている方へ</span><p>仕事の条件を見直すときは、応募を決める前に情報を整理しておきましょう。</p><p><a href="careerconsultation.html#karinavi" data-cta="dainiConsultationGuide">年齢別の無料面談の案内条件を見る</a></p></div>';
 }
 function companyResearch() {
   return `<div class="strength">
