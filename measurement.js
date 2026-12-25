@@ -43,7 +43,7 @@
   if (source === 'google' && medium === 'cpc' && (companyResearchPilot || restaurantGuidePilot || shiftConsultationPilot || consultationPilot)) {
     attribution = {source, medium, campaign, post:isPilotAd(content) ? content : 'none', time:now};
   } else if (['instagram','threads'].includes(source) && medium === 'social' &&
-      ['sanjudai','careerconsultation'].includes(page) && /^careerSocial\d{4}(0[1-9]|1[0-2])$/.test(campaign) &&
+      ['sanjudai','careerconsultation','michi'].includes(page) && /^careerSocial\d{4}(0[1-9]|1[0-2])$/.test(campaign) &&
       /^(?:profile|p[1-9]\d{0,5}|story[1-9]\d{0,5}|reel[1-9]\d{0,5})$/.test(content)) {
     attribution = {source, medium, campaign, post:content, time:now};
   } else if (['x','twitter','note'].includes(source)) {
@@ -192,6 +192,7 @@
     return kind + Math.max(1,links.indexOf(a)+1);
   }
   function decorate(a) {
+    if (page === 'michi') return; // Keep approved Michi affiliate URLs intact.
     const info = affiliate(a);
     if (!info) return;
     const issuedMaterial = info.network === 'a8' && a.closest('[data-a8-material]');
@@ -236,7 +237,7 @@
     'chibaGuideItk', 'chibaGuideFoods', 'chibaGuideItkHelp', 'chibaGuideFoodsHelp', 'shiftCheckChiba',
     'nagoyaGuideFoods', 'nagoyaGuideFoodsHelp', 'sapporoGuideFoods',
     'chihouConsultationOffer', 'joseiConsultationOffer', 'rehaConsultationOffer', 'dainiDirectKarinavi',
-    'articleTop', 'articleBottom', 'dainiResearchTop', 'dainiResearchBottom', 'selectionSignupOffer', 'dainiSelectionSignupOffer', 'consultationOffer', 'consultationAfterPrep', 'homeConsultationOffer', 'dainiConsultationOffer', 'generalConsultationOffer', 'hanbaiConsultationOffer', 'medicalConsultationOffer', 'sanjudaiConsultationOffer', 'quizResearchOffer', 'quizPrimaryMiidas', 'quizCompareMiidas',
+    'articleTop', 'articleBottom', 'dainiResearchTop', 'dainiResearchBottom', 'selectionSignupOffer', 'dainiSelectionSignupOffer', 'consultationOffer', 'consultationAfterPrep', 'homeConsultationOffer', 'dainiConsultationOffer', 'generalConsultationOffer', 'hanbaiConsultationOffer', 'medicalConsultationOffer', 'sanjudaiConsultationOffer', 'quizResearchOffer', 'quizPrimaryMiidas', 'quizCompareMiidas', 'quizPrimaryResearch', 'quizCompareResearch',
   ]);
   const seenPlacements = new Set();
   const homeMeasuredNavigation = new Map([
@@ -323,6 +324,10 @@
       copiedTemplates.add(detail);
       event('restaurant_interview_template_copy', { cta_id:detail, link_id:detail });
     });
+  }
+  if (page === 'michi') {
+    document.addEventListener('michi-started', () => event('michi_start'), {once:true});
+    document.addEventListener('michi-result-shown', () => event('michi_result'), {once:true});
   }
   let started = false;
   document.addEventListener('click',function(e){
