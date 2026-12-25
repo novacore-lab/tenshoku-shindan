@@ -224,7 +224,7 @@ body .next-step :is(select,a){overflow-wrap:anywhere;max-width:100%}
   <img class="career-brand-icon" src="career-x-icon.webp" width="52" height="52" alt="">
   <span class="badge">無料・登録不要・全10問</span>
   <h1>30代の<span class="big">転職成功ルート診断</span></h1>
-  <p><b>対象：業種・職種は問いません。</b>性別を問わず使える30代向けの診断です。<br>今の職場で続けるか、求人を探すか。活かせる経験と次に確かめる条件を10問で整理します。</p>
+  <p>会社を選ぶ前に、次の仕事で何を大切にしたいか。<br>30代向けの10問で、活かせる経験と譲れない条件を整理できます。転職するかは、結果を見てから決めて大丈夫です。</p>
 </div></header>
 <main class="wrap">
   <div class="progress" id="progress"></div>
@@ -239,7 +239,7 @@ body .next-step :is(select,a){overflow-wrap:anywhere;max-width:100%}
   <div class="loading" id="loading"><div class="spinner"></div><p style="font-weight:700">あなたの転職成功ルートを診断中…</p></div>
   <div class="result" id="result" tabindex="-1"></div>
 </main>
-<footer><p style="text-align:center;padding:16px"><a href="./michi.html">迷ったら、ミチに聞いてみる（選択式）</a></p><div class="wrap">
+<footer><p style="text-align:center;padding:16px"><a href="./michi.html" data-cta="quizMichiFooter">今の悩みから整理する｜転職チャット「ミチ」（無料）</a></p><div class="wrap">
   <p class="disc">※本ページはアフィリエイトプログラムを利用しており、サービスへの登録・利用により当サイトが報酬を得る場合があります。掲載内容は各サービスの公式情報をもとに作成しています。最新・正確な情報は各公式サイトをご確認ください。診断結果は入力内容に基づく一般的な傾向のご案内であり、年収や転職の成功を保証するものではありません。</p>
   <p>© 30代の転職成功ルート診断<br></p>
 </div><p style="margin-top:16px"><a href="https://novacore-lab.github.io/tenshoku-shindan/privacy.html">アクセス解析・広告について</a></p></footer>
@@ -406,6 +406,7 @@ function showResult(){
     '<p class="note">'+(cmp===SERVICES.research?'PR ｜ 閲覧条件はリンク先でご確認ください':cmp === SERVICES.miidas ? 'PR ｜ 登録・診断は無料です' : '公式サイトへ移動します')+'</p></div></div>'+
     '</details>'+
     '<details class="strength next-step"><summary>無料面談の対象条件を確認する</summary><p>20〜34歳が対象です。年代の選択は任意で、診断の判定には使いません。</p><label for="consult-age">年代（任意）</label> <select id="consult-age"><option value="">選択しない</option><option value="eligible">20〜34歳</option><option value="outside">35歳以上</option><option value="under">20歳未満</option></select><div id="consult-next" aria-live="polite"><p>公的な相談先も検討できます。</p></div></details>'+
+    '<p class="note" style="margin-top:18px">まだ応募先を決めなくて大丈夫です。今の仕事で変えたいことから整理したい方は、無料の転職チャットへ。<br><a href="./michi.html" data-cta="quizMichiResult">ミチで働き方を整理する（無料）</a></p>'+
     '<button class="restart" onclick="restart()">↺ もう一度診断する</button>';
   beforeQuizGuide.hidden=true;
   res.classList.add('show');
