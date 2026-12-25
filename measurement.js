@@ -262,8 +262,34 @@
       placementObserver.unobserve(entry.target);
     }
   },{threshold:.5}) : null;
+  // The five expired afb creatives fall back to the service's official page, without attribution.
+  const expiredOfficial = new Map([
+    ['r6873w-6276811K','https://next.rikunabi.com/'],
+    ['968723-W528197J','https://www.r-agent.com/'],
+    ['u9385W-K317675N','https://directscout.recruit.co.jp/'],
+    ['d15277F-Q498798o','https://www.9e-career.com/'],
+    ['J15202R-z499062V','https://my-vision.co.jp/'],
+  ]);
+  function replaceExpiredOffer(a) {
+    let url;
+    try { url = new URL(a.href); } catch (_) { return; }
+    if (url.origin !== 'https://t.afi-b.com' || url.pathname !== '/visit.php' || url.searchParams.get('p') !== '3919027v') return;
+    const official = expiredOfficial.get(url.searchParams.get('a'));
+    if (!official) return;
+    a.href = official;
+    a.removeAttribute('data-program');
+    a.removeAttribute('data-network');
+    a.rel = 'noopener noreferrer';
+    a.title = '公式サイト（アフィリエイト報酬の対象外）';
+    const label = document.createElement('small');
+    label.textContent = '（公式サイト）';
+    label.style.fontSize = '0.78em';
+    const title = a.querySelector('b,strong');
+    if (title) title.appendChild(label); else a.appendChild(label);
+  }
   function scan() {
     document.querySelectorAll('a').forEach(a=>{
+      replaceExpiredOffer(a);
       carryAttributionToArticle(a);
       decorate(a);
       if (!placementObserver || !measuredPlacements.has(explicitPlacement(a)) || observedLinks.has(a) || !affiliate(a)) return;
