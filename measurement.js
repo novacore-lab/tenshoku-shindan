@@ -331,6 +331,10 @@
   }
   let started = false;
   document.addEventListener('click',function(e){
+    if (page === 'michi') {
+      const action = e.target.closest('#openChat, #entryQuiz');
+      if (action) event('michi_entry_choice', { cta_id:action.id === 'openChat' ? 'michiEntryChat' : 'michiEntryQuiz', transport_type:'beacon' });
+    }
     if (e.target.closest('#quiz .opt')) {
       if (!started) {event('quiz_start'); started = true;}
       event('quiz_step',{step_number:parseInt((document.querySelector('.q-step') || {}).textContent?.match(/\d+/)?.[0] || '0',10)});
