@@ -306,7 +306,7 @@ const QUESTIONS=[
 const TYPE_LABEL={taijin:'対人力で信頼を築く「関係構築」タイプ',suuji:'数字で結果を出す「成果直結」タイプ',senmonchi:'専門性で選ばれる「プロフェッショナル」タイプ',dandori:'段取りと調整で支える「オペレーション」タイプ'};
 const TYPE_DESC={taijin:'人と向き合い、信頼関係を築きながら成果を出してきた対人力は、転職市場でも評価されやすい武器です。',suuji:'数字で成果を語れる実績は、業界を問わず評価されやすい強力な武器です。',senmonchi:'専門知識・技術力は、経験を積むほど市場価値が上がりやすい資産です。',dandori:'複数の物事を同時に、正確に進めてきた段取り力は、組織の規模が大きくなるほど価値を増す力です。'};
 
-const URGENCY_LABEL={now:'今すぐ転職活動を始める段階',info:'まず求人情報を集める段階',build:'現職で実績を作ってから動く段階',improve:'転職より、まず現職の状況を整理する段階'};
+const URGENCY_LABEL={now:'希望条件を決めて、候補を比べる',info:'求人情報を集めて、今の仕事と比べる',build:'今の職場で経験を一つ積む',improve:'転職を急がず、今の状況を整理する'};
 
 const JOB_MAP={
  eigyo:{now:'法人営業・SaaS営業',mikei:'カスタマーサクセス・人材コーディネーター',future:'営業企画・事業開発'},
@@ -378,6 +378,8 @@ function showResult(){
   const method=SERVICES[methodKey];
   const cmp=SERVICES[PAIR[methodKey]];
   const showMiidasFirst = methodKey === 'miidas';
+  const nextAction = urgency === 'improve' ? '今の職場で続けたいことと、変えたいことを一つずつ書き出してみましょう。' : urgency === 'build' ? 'やってみたい業務を一つ選び、今の職場で小さく試せないか考えてみましょう。' : PRIORITY_ACTION[a[4]];
+  const reflect = urgency === 'improve' || urgency === 'build';
   const primaryOffer = '<div class="funnel-lead">PR ｜ 回答に合わせたご提案</div>'+
     '<div class="funnel-sub">'+suggestion(a,methodKey)+'</div>'+
     '<div class="card"><div class="card-top"><div class="card-logo">'+method.logo+'</div><div class="card-tt"><b>'+method.name+'</b><span>'+method.tag+'</span></div></div>'+
@@ -386,10 +388,8 @@ function showResult(){
     '<p class="note">'+(showMiidasFirst?'登録・診断は無料です':'閲覧条件はリンク先でご確認ください')+'</p></div></div>';
   res.innerHTML=
     '<div class="type-box"><div class="lead">あなたの転職タイプは</div><div class="type-name">'+TYPE_LABEL[strengthKey]+'</div><div class="type-desc">'+TYPE_DESC[strengthKey]+'</div></div>'+
-    '<div class="block-label">🧭 今、あなたはこの段階にいます<span class="ln"></span></div>'+
-    '<div class="strength"><span class="tag">'+URGENCY_LABEL[urgency]+'</span><p>'+PRIORITY_ACTION[a[4]]+' 現在の仕事と候補企業の条件を比較し、相談にかかる時間や連絡方法も確認しましょう。</p></div>'+
-    
-    primaryOffer+
+    '<div class="block-label">🧭 今の自分に合う次の一歩<span class="ln"></span></div>'+
+    '<div class="strength"><span class="tag">'+URGENCY_LABEL[urgency]+'</span><p>'+nextAction+'</p><p class="note">結果は回答に基づく目安です。転職するかは、自分がどう働きたいかを整理してから決めて大丈夫です。</p></div>'+
     '<div class="block-label">💼 現在の経験から狙える3つの方向<span class="ln"></span></div>'+
     '<div class="advice">'+
       '<div class="advice-item"><span class="ic">✅</span><div><b>今の経験を最も活かせる：'+jobs[0]+'</b><span>これまでの経験がそのまま評価されやすい、現実的な選択肢です。</span></div></div>'+
@@ -398,7 +398,10 @@ function showResult(){
     '</div>'+
     '<div class="block-label">⚠️ 今、不足しがちなこと<span class="ln"></span></div>'+
     '<div class="strength"><span class="tag">評価される前に整えたいポイント</span><p>'+gap+'</p></div>'+
-    '<details class="strength next-step"><summary>別の進め方や応募前の情報も見る</summary>'+
+    (reflect?'<div class="strength"><p>気持ちをもう少し整理したい方は、無料チャットへ。</p><a href="./michi.html" data-cta="quizMichiResult" class="cta">ミチの無料チャットを選ぶ</a></div>':'')+
+    '<div class="block-label">🔎 次の一歩に役立つサービス<span class="ln"></span></div>'+
+    primaryOffer+
+    '<details class="strength next-step"><summary>別のサービスも比較する</summary>'+
     '<div style="text-align:center;font-weight:700;font-size:13.5px;color:var(--muted);margin:24px 0 12px">▼ 比較したい方はこちら</div>'+
     '<div class="card"><div class="card-top"><div class="card-logo">'+cmp.logo+'</div><div class="card-tt"><b>'+cmp.name+'</b><span>'+cmp.tag+'</span></div></div>'+
     '<div class="card-body"><ul class="feat">'+cmp.feat.slice(0,2).map(f=>'<li>'+f+'</li>').join('')+'</ul>'+
@@ -406,7 +409,7 @@ function showResult(){
     '<p class="note">'+(cmp===SERVICES.research?'PR ｜ 閲覧条件はリンク先でご確認ください':cmp === SERVICES.miidas ? 'PR ｜ 登録・診断は無料です' : '公式サイトへ移動します')+'</p></div></div>'+
     '</details>'+
     '<details class="strength next-step"><summary>無料面談の対象条件を確認する</summary><p>20〜34歳が対象です。年代の選択は任意で、診断の判定には使いません。</p><label for="consult-age">年代（任意）</label> <select id="consult-age"><option value="">選択しない</option><option value="eligible">20〜34歳</option><option value="outside">35歳以上</option><option value="under">20歳未満</option></select><div id="consult-next" aria-live="polite"><p>公的な相談先も検討できます。</p></div></details>'+
-    '<p class="note" style="margin-top:18px">まだ応募先を決めなくて大丈夫です。今の仕事で変えたいことから整理したい方は、無料の転職チャットへ。<br><a href="./michi.html" data-cta="quizMichiResult">ミチで働き方を整理する（無料）</a></p>'+
+    (reflect?'':'<p class="note" style="margin-top:18px">今の気持ちをもう少し整理したい方は、無料チャットへ。<br><a href="./michi.html" data-cta="quizMichiResult">ミチの無料チャットを選ぶ</a></p>')+
     '<button class="restart" onclick="restart()">↺ もう一度診断する</button>';
   beforeQuizGuide.hidden=true;
   res.classList.add('show');
