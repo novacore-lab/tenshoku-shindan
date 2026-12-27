@@ -11,7 +11,7 @@
 <meta property="og:title" content="30代の転職成功ルート診断｜市場価値・活かせる経験・進め方がすべてわかる">
 <meta property="og:description" content="10問に答えるだけ。今のあなたの転職の緊急度・活かせる経験・不足しがちな点・回答から考えられる進め方まで、無料で診断します。">
 <meta property="og:url" content="https://novacore-lab.github.io/tenshoku-shindan/sanjudai.html">
-<meta property="og:image" content="https://novacore-lab.github.io/tenshoku-shindan/ogp.png">
+<meta property="og:image" content="https://novacore-lab.github.io/tenshoku-shindan/michi-10q-banner.webp">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="30代の転職成功ルート診断｜市場価値・活かせる経験・進め方がすべてわかる">
 <meta name="twitter:description" content="10問に答えるだけ。今のあなたの転職の緊急度・活かせる経験・不足しがちな点・回答から考えられる進め方まで、無料で診断します。">
@@ -204,6 +204,12 @@ footer{background:var(--nk)}
   .hero .wrap::before{content:"THE CAREER ROUTE"}
   .type-box .type-name{color:var(--acc-lift)}
   .q-step::before{box-shadow:0 0 10px -1px var(--glow)}
+
+  .career-result-banner{display:block;margin:22px auto 0;max-width:560px;width:100%;color:var(--ink);text-decoration:none;overflow:hidden;border-radius:12px;border:1px solid var(--line);background:white}
+  .career-result-banner img{display:block;width:100%;height:auto}
+  .career-result-banner>span{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:44px;padding:8px 14px;font-weight:700}
+  .career-result-banner:hover>span{text-decoration:underline}
+  .career-result-banner:focus-visible{outline:3px solid #155e75;outline-offset:3px}
 </style>
 <link rel="icon" type="image/webp" href="career-x-icon.webp"><style>
 .career-brand-icon{display:block;border-radius:50%;margin:0 auto 10px}
@@ -410,6 +416,7 @@ function showResult(){
     '</details>'+
     '<details class="strength next-step"><summary>無料面談の対象条件を確認する</summary><p>20〜34歳が対象です。年代の選択は任意で、診断の判定には使いません。</p><label for="consult-age">年代（任意）</label> <select id="consult-age"><option value="">選択しない</option><option value="eligible">20〜34歳</option><option value="outside">35歳以上</option><option value="under">20歳未満</option></select><div id="consult-next" aria-live="polite"><p>公的な相談先も検討できます。</p></div></details>'+
     (reflect?'':'<p class="note" style="margin-top:18px">今の気持ちをもう少し整理したい方は、無料チャットへ。<br><a href="./michi.html" data-cta="quizMichiResult">ミチの無料チャットを選ぶ</a></p>')+
+    '<a class="career-result-banner" href="./career-guide.html" data-cta="quizCareerGuide" aria-label="30代の転職ガイドを読む"><img src="./career-result-banner.webp" width="960" height="504" loading="lazy" decoding="async" alt=""><span>30代の転職ガイドを読む <span aria-hidden="true">→</span></span></a>'+
     '<button class="restart" onclick="restart()">↺ もう一度診断する</button>';
   beforeQuizGuide.hidden=true;
   res.classList.add('show');
