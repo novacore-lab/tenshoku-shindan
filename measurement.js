@@ -372,3 +372,13 @@
     });
   });
 })();
+
+/* Load site banner placements separately; analytics behavior above is unchanged. */
+(function(){
+  const src=document.currentScript?.src;
+  if(!src || location.hostname!=='novacore-lab.github.io' ||
+      !location.pathname.startsWith('/tenshoku-shindan/')) return;
+  const s=document.createElement('script');
+  s.src=new URL('./affiliate-banners.js?v=20261227-a8',src).href;
+  document.head.append(s);
+})();
