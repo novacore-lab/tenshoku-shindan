@@ -50,14 +50,67 @@ const registry={
 const path=location.pathname.split('/').pop();
 if (['sanjudai.html','careerconsultation.html','privacy.html'].includes(path)) return;
 const css=document.createElement('style');
-css.textContent='.site-official-banner{margin:16px 0;text-align:center;padding:10px 0;border-top:1px solid #e5e9f0}.site-official-banner figcaption{font-size:13px;font-weight:700;margin-bottom:8px}.site-official-banner>div{overflow-x:auto;text-align:center;padding:4px}.site-official-banner a{display:block;width:300px;max-width:none;margin-inline:auto}.site-official-banner a:focus-visible{outline:3px solid #155e75;outline-offset:2px}';
+css.textContent='.ad-previous-link{display:none!important}.site-official-banner img[width="300"]{max-width:100%;height:auto}.site-official-banner{margin:16px 0;text-align:center;padding:10px 0;border-top:1px solid #e5e9f0}.site-official-banner figcaption{font-size:13px;font-weight:700;margin-bottom:8px}.site-official-banner>div{overflow-x:auto;text-align:center;padding:4px}.site-official-banner a{display:block;width:300px;max-width:100%;margin-inline:auto}.site-official-banner a:focus-visible{outline:3px solid #155e75;outline-offset:2px}';
 document.head.append(css);
+// Site 008: verified official replacement creative for the same services.
+const a8Substitutes={"b8201i-X2754644":{"page":"medical.html","name":"ほいく畑","program":"hoikubatake","note":"保育の仕事を探す方向け。対象の都道府県・通勤条件は公式でご確認ください。","html":"<a href=\"https://px.a8.net/svt/ejp?a8mat=3ZK4YV+1THUQ2+1W34+I1V29\" rel=\"nofollow\">\n<img border=\"0\" width=\"300\" height=\"250\" alt=\"\" src=\"https://www25.a8.net/svt/bgt?aid=241124647110&wid=008&eno=01&mid=s00000008824003032000&mc=1\"></a>\n<img border=\"0\" width=\"1\" height=\"1\" src=\"https://www13.a8.net/0.gif?a8mat=3ZK4YV+1THUQ2+1W34+I1V29\" alt=\"\">"},"l14642y-J479994G":{"page":"it.html","name":"キッカケエージェント","program":"kikkake","note":"エンジニアの実務経験がある、50歳未満の方向け。","html":"<a href=\"https://px.a8.net/svt/ejp?a8mat=3Z4RS9+ECSF9M+591K+609HT\" rel=\"nofollow\">\n<img border=\"0\" width=\"300\" height=\"250\" alt=\"\" src=\"https://www20.a8.net/svt/bgt?aid=240407721868&wid=008&eno=01&mid=s00000024500001009000&mc=1\"></a>\n<img border=\"0\" width=\"1\" height=\"1\" src=\"https://www11.a8.net/0.gif?a8mat=3Z4RS9+ECSF9M+591K+609HT\" alt=\"\">"},"4151186-6494203q":{"page":"daini.html","name":"相性転職パーソナルファイル","program":"personalfile","note":"20〜29歳で3か月以内の転職を検討中の方へ。対象は東京・神奈川・埼玉・千葉・愛知・大阪。診断だけの利用を案内するものではありません。","html":"<a href=\"https://px.a8.net/svt/ejp?a8mat=4B67CJ+ALN0Y2+3SPO+7RVNRL\" rel=\"nofollow\">\n<img border=\"0\" width=\"300\" height=\"250\" alt=\"\" src=\"https://www26.a8.net/svt/bgt?aid=260629939641&wid=008&eno=01&mid=s00000017718047009000&mc=1\"></a>\n<img border=\"0\" width=\"1\" height=\"1\" src=\"https://www19.a8.net/0.gif?a8mat=4B67CJ+ALN0Y2+3SPO+7RVNRL\" alt=\"\">"}};
+const foodPages=new Set(["index.html","inshoku.html","inshoku-chiba.html","inshoku-first-job.html","inshoku-interview-schedule.html","inshoku-nagoya.html","inshoku-osaka.html","inshoku-saitama.html","inshoku-shift-check.html","inshoku-sv-career.html","inshoku-tokyo.html","inshoku-working-hours.html","inshoku-yokohama.html"]);
+const foodMaterial={name:'フーズラボ',program:'foodslabo',note:'飲食業界で転職を考えている18〜49歳向け。対象エリアは公式サイトでご確認ください。',html:"<a href=\"https://px.a8.net/svt/ejp?a8mat=3TDA1J+J21JE+3TJY+67C4H\" rel=\"nofollow\">\n<img border=\"0\" width=\"300\" height=\"250\" alt=\"\" src=\"https://www29.a8.net/svt/bgt?aid=230726935032&wid=008&eno=01&mid=s00000017827001042000&mc=1\"></a>\n<img border=\"0\" width=\"1\" height=\"1\" src=\"https://www18.a8.net/0.gif?a8mat=3TDA1J+J21JE+3TJY+67C4H\" alt=\"\">"};
+const replacedLinks=new WeakSet();
+function correctPlacementCopy(card,program){
+  if(!card) return;
+  const map=program==='kikkake' ? {
+    '満足度93%・利用者の年収アップは平均約72万円':'IT・Webエンジニアの転職をサポート',
+    '年間2,688名の転職を支援（リピート希望96%）':'求人選びや応募の進め方を相談できる',
+    '未経験からの挑戦も相談できる':'エンジニアの実務経験がある方が対象'
+  } : program==='personalfile' ? {'フリーター・高卒・既卒向けのAI適性診断':'20代向けの転職支援サービス','フリーター・高卒・既卒など未経験からの就職に特化':'3か月以内に転職を考えている方が対象'} : {};
+  for(const text of card.querySelectorAll('.feat li,.card-tt>span')){
+    if(Object.hasOwn(map,text.textContent.trim())) text.textContent=map[text.textContent.trim()];
+  }
+}
+function replacePriorNetworkAds(){
+  for(const link of document.querySelectorAll('a[href*="rentracks.jp/adx/r.html"],a[href*="t.afi-b.com/visit.php"]')){
+    if(replacedLinks.has(link) || !link.getClientRects().length) continue;
+    const url=new URL(link.href);
+    let material;
+    if(foodPages.has(path)&&['www.rentracks.jp','rentracks.jp'].includes(url.hostname)&&url.pathname==='/adx/r.html'&&/^\d+(?:\.\d+){3}\.5462$/.test(url.searchParams.get('idx')||'')) material=foodMaterial;
+    if(url.origin==='https://t.afi-b.com'&&url.pathname==='/visit.php'&&url.searchParams.get('p')==='3919027v'){
+      const candidate=a8Substitutes[url.searchParams.get('a')];
+      if(candidate?.page===path) material=candidate;
+    }
+    if(!material) continue;
+    replacedLinks.add(link);
+    const fig=document.createElement('figure');
+    fig.className='site-official-banner';
+    fig.setAttribute('data-a8-material','');
+    fig.dataset.program=material.program;
+    if(link.dataset.cta) fig.dataset.cta=link.dataset.cta;
+    const caption=document.createElement('figcaption');
+    caption.textContent='【PR】'+material.name;
+    const holder=document.createElement('div');
+    holder.innerHTML=material.html;
+    const img=holder.querySelector('a img');
+    const note=document.createElement('small');
+    note.textContent=material.note;
+    fig.append(caption,holder,note);
+    const onLoad=()=>{
+      link.classList.add('ad-previous-link');
+      const card=link.closest('.card');
+      correctPlacementCopy(card,material.program);
+    };
+    img.addEventListener('load',onLoad,{once:true});
+    img.addEventListener('error',()=>fig.remove(),{once:true});
+    (link.closest('p')||link).after(fig);
+    if(img.complete && img.naturalWidth) onLoad();
+  }
+}
 let queued=false;
 function alreadyIncluded(key){
   return Array.from(document.querySelectorAll('.site-official-banner')).some(x=>x.dataset.bannerKey===key && x.getClientRects().length);
 }
 function render(){
   queued=false;
+  replacePriorNetworkAds();
   const links=document.querySelectorAll('a[href^="https://px.a8.net/svt/ejp?"]');
   for(const a of links){
     const host=a.closest('details');
@@ -69,6 +122,7 @@ function render(){
     const fig=document.createElement('figure');
     fig.className='site-official-banner';
     fig.dataset.bannerKey=code;
+    fig.setAttribute('data-a8-material','');
     const caption=document.createElement('figcaption');
     caption.textContent='【PR】'+material.name+'の公式広告';
     const holder=document.createElement('div');
