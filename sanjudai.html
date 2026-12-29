@@ -404,9 +404,21 @@ function showResult(){
   const agentAdvice = a[3]==='mikagengo'
     ? 'すでに転職活動を始めていて、経験をどう伝えるか迷ったら、工夫した仕事を一つメモして、書類や面接での伝え方を聞いてみましょう。'
     : 'すでに転職活動を始めているので、活かしたい経験と譲れない条件を一つずつ伝え、どんな求人なら両方を満たせそうか聞いてみましょう。';
-  const recommended = readyToTalk
-    ? {name:'ユメキャリ転職エージェント', advice:agentAdvice, file:'vc-yumecareer-creative.html', height:250}
-    : {name:'転職会議', advice:reviewAdvice+' 応募を急ぐ必要はありません。気になる点は口コミだけで判断せず、求人票や面接でも確認しましょう。', file:'vc-tenshokukaigi-creative.html', height:200};
+  const researchRelevant = pickMethod(a)==='research' || a[6]==='acting' || a[6]==='info';
+  const skillsRelevant = pickMethod(a)==='miidas' || a[3]==='mikagengo' || a[5]==='unknown';
+  const cards=[];
+  const adCard=(id,name,why,body)=>'<section class="strength next-step" aria-labelledby="recommend-'+id+'"><h3 id="recommend-'+id+'">'+name+'【広告】</h3><p>'+why+'</p>'+body+'</section>';
+  const iframeCard=(id,name,why,file,height)=>adCard(id,name,why,'<iframe title="'+name+'の広告" src="'+file+'" width="300" height="'+height+'" loading="lazy" style="display:block;width:300px;max-width:100%;border:0;margin:8px auto"></iframe>');
+  if (researchRelevant){
+    cards.push(adCard('research','ワンキャリア転職',suggestion(a,'research')+' 選考体験談は、面接で聞きたいことを考える材料にもなります。','<div data-result-a8="research"></div>'));
+  }
+  cards.push(iframeCard('reviews','転職会議',reviewAdvice+' 応募を急ぐ必要はありません。気になる点は口コミだけで判断せず、求人票や面接でも確認しましょう。','vc-tenshokukaigi-creative.html',200));
+  if (skillsRelevant){
+    cards.push(adCard('miidas','ミイダス',suggestion(a,'miidas')+' サービス内の診断には無料登録が必要です。','<div data-result-a8="miidas"></div>'));
+  }
+  if (readyToTalk){
+    cards.push(iframeCard('agent','ユメキャリ転職エージェント',agentAdvice,'vc-yumecareer-creative.html',250));
+  }
   res.innerHTML=
     '<div class="type-box"><div class="lead">あなたの転職タイプは</div><div class="type-name">'+TYPE_LABEL[strengthKey]+'</div><div class="type-desc">'+TYPE_DESC[strengthKey]+'</div></div>'+
     '<div class="block-label">🧭 今の自分に合う次の一歩<span class="ln"></span></div>'+
@@ -419,8 +431,20 @@ function showResult(){
     '</div>'+
     '<div class="block-label">⚠️ 今、不足しがちなこと<span class="ln"></span></div>'+
     '<div class="strength"><span class="tag">評価される前に整えたいポイント</span><p>'+gap+'</p></div>'+
-    '<section class="strength next-step" aria-labelledby="vc-end-title"><h2 id="vc-end-title">次の一歩に役立つサービス【広告】</h2><h3>'+recommended.name+'</h3><p>'+recommended.advice+'</p><iframe title="'+recommended.name+'の広告" src="'+recommended.file+'" width="300" height="'+recommended.height+'" loading="lazy" style="display:block;width:300px;max-width:100%;border:0;margin:8px auto"></iframe></section>'+
+    '<div class="block-label">回答に合わせたサービス案内【広告】<span class="ln"></span></div>'+cards.join('')+
     '<button class="restart" onclick="restart()">↺ もう一度診断する</button>';
+  for(const host of res.querySelectorAll('[data-result-a8]')){
+    const key=host.getAttribute('data-result-a8');
+    host.replaceChildren(document.getElementById('official-ad-'+key).content.cloneNode(true));
+    const link=host.querySelector('.official-ad-slot a');
+    if(link){link.setAttribute('aria-label',SERVICES[key].name+'の公式広告');link.setAttribute('data-program',key==='research'?'onecareer':'miidas');}
+    const image=link && link.querySelector('img');
+    if(image){
+      const removeBroken=()=>host.closest('section')?.remove();
+      image.addEventListener('error',removeBroken,{once:true});
+      if(image.complete && !image.naturalWidth)removeBroken();
+    }
+  }
   beforeQuizGuide.hidden=true;
   res.classList.add('show');
   res.focus({preventScroll:true});
