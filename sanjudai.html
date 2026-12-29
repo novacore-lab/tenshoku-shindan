@@ -416,6 +416,17 @@ function showResult(){
   }
   const nextAction = urgency === 'improve' ? '今の職場で続けたいことと、変えたいことを一つずつ書き出してみましょう。' : urgency === 'build' ? 'やってみたい業務を一つ選び、今の職場で小さく試せないか考えてみましょう。' : PRIORITY_ACTION[a[4]];
   const reflect = urgency === 'improve' || urgency === 'build';
+  const reviewAdvice = ({
+    pay:'給与を重視するなら、気になる会社の口コミを複数読み、昇給や評価制度について共通する話があるか見てみましょう。',
+    wlb:'働く時間や休みを大切にしたいなら、希望職種に近い口コミを複数読み、残業や休みの取りやすさを見比べてみましょう。',
+    discretion:'仕事の裁量を大切にしたいなら、希望職種に近い口コミを複数読み、どこまで任されるのか、誰が決めるのかを見てみましょう。',
+    stability:'安定性を重視するなら、雇用形態や事業の状況を公式情報で確認し、口コミは職場の変化や働き方を知る参考にしましょう。'
+  })[a[4]];
+  const agentAdvice = reflect
+    ? '今は面談や登録をしなくても大丈夫です。あとで一人では整理しにくくなったら、変えたいことを一つメモして相談の材料にできます。'
+    : a[3]==='mikagengo'
+      ? '求人を探していて、自分の経験をどう伝えるか迷うなら、工夫した仕事を一つ持ち寄り、応募書類や面接でどう伝えるとよいか聞いてみましょう。'
+      : '求人を探していて、次に狙う仕事を絞りにくいなら、活かしたい経験と譲れない条件を一つずつ伝え、どんな求人があるか聞いてみましょう。';
   const primaryOffer = '<div class="funnel-lead">PR ｜ 回答に合わせたご提案</div>'+
     '<div class="funnel-sub">'+suggestion(a,methodKey)+'</div>'+
     '<div class="card"><div class="card-top"><div class="card-logo">'+method.logo+'</div><div class="card-tt"><b>'+method.name+'</b><span>'+method.tag+'</span></div></div>'+
@@ -438,25 +449,21 @@ function showResult(){
     (reflect?'<div class="strength"><p>気持ちをもう少し整理したい方は、無料チャットへ。</p><a href="./michi.html" data-cta="quizMichiResult" class="cta">ミチの無料チャットを選ぶ</a></div>':'')+
     '<div class="block-label">🔎 次の一歩に役立つサービス<span class="ln"></span></div>'+
     primaryOffer+
-    '<details class="strength next-step"><summary>別のサービスも比較する</summary>'+
+    '<section class="strength next-step" aria-label="別のサービスも比較する">'+
     '<div style="text-align:center;font-weight:700;font-size:13.5px;color:var(--muted);margin:24px 0 12px">▼ 比較したい方はこちら</div>'+
     '<div class="card"><div class="card-top"><div class="card-logo">'+cmp.logo+'</div><div class="card-tt"><b>'+cmp.name+'</b><span>'+cmp.tag+'</span></div></div>'+
     '<div class="card-body"><ul class="feat">'+cmp.feat.slice(0,2).map(f=>'<li>'+f+'</li>').join('')+'</ul>'+
     '<div id="comparison-official-ad"></div>'+
     '<a href="'+cmp.url+'" rel="sponsored nofollow noopener" class="cta"'+(cmp === SERVICES.miidas ? ' data-program="miidas" data-cta="quizCompareMiidas"' : ' data-program="onecareer" data-cta="quizCompareResearch"')+'>'+cmp.cta+'</a>'+
     '<p class="note">'+(cmp===SERVICES.research?'PR ｜ 閲覧条件はリンク先でご確認ください':cmp === SERVICES.miidas ? 'PR ｜ 登録・診断は無料です' : '公式サイトへ移動します')+'</p></div></div>'+
-    '</details>'+
-    '<details class="strength next-step"><summary>無料面談の対象条件を確認する</summary><p>20〜34歳が対象です。年代の選択は任意で、診断の判定には使いません。</p><label for="consult-age">年代（任意）</label> <select id="consult-age"><option value="">選択しない</option><option value="eligible">20〜34歳</option><option value="outside">35歳以上</option><option value="under">20歳未満</option></select><div id="consult-next" aria-live="polite"><p>公的な相談先も検討できます。</p></div></details>'+
+    '</section>'+
+    '<section class="strength next-step" aria-labelledby="consult-options-title"><h2 id="consult-options-title">無料面談の対象条件を確認する</h2><p>20〜34歳が対象です。年代の選択は任意で、診断の判定には使いません。</p><label for="consult-age">年代（任意）</label> <select id="consult-age"><option value="">選択しない</option><option value="eligible">20〜34歳</option><option value="outside">35歳以上</option><option value="under">20歳未満</option></select><div id="consult-next" aria-live="polite"><p>公的な相談先も検討できます。</p></div></section>'+
     (reflect?'':'<p class="note" style="margin-top:18px">今の気持ちをもう少し整理したい方は、無料チャットへ。<br><a href="./michi.html" data-cta="quizMichiResult">ミチの無料チャットを選ぶ</a></p>')+
     '<a class="career-result-banner" href="./career-guide.html" data-cta="quizCareerGuide" aria-label="30代の転職ガイドを読む"><img src="./career-result-banner.webp" width="960" height="504" loading="lazy" decoding="async" alt=""><span>30代の転職ガイドを読む <span aria-hidden="true">→</span></span></a>'+
+    '<section class="strength next-step" aria-labelledby="vc-end-title"><h2 id="vc-end-title">目的別のサービス案内【広告】</h2><p>診断結果を見るための登録は不要です。必要なときだけご覧ください。</p><h3>転職会議【広告】</h3><p>'+reviewAdvice+' 口コミだけで決めず、気になる点は求人票や面接でも確認してください。</p><iframe title="転職会議の広告" src="vc-tenshokukaigi-creative.html" width="300" height="200" loading="lazy" style="display:block;width:300px;max-width:100%;border:0;margin:8px auto 16px"></iframe><h3>ユメキャリ転職エージェント【広告】</h3><p>'+agentAdvice+'</p><iframe title="ユメキャリ転職エージェントの広告" src="vc-yumecareer-creative.html" width="300" height="250" loading="lazy" style="display:block;width:300px;max-width:100%;border:0;margin:8px auto"></iframe></section>'+
     '<button class="restart" onclick="restart()">↺ もう一度診断する</button>';
   renderOfficialAd(res.querySelector('#primary-official-ad'),methodKey);
-  const comparisonBanner=res.querySelector('#comparison-official-ad');
-  comparisonBanner.closest('details').addEventListener('toggle',()=>{
-    if(comparisonBanner.closest('details').open && !comparisonBanner.firstElementChild){
-      renderOfficialAd(comparisonBanner,PAIR[methodKey]);
-    }
-  });
+  renderOfficialAd(res.querySelector('#comparison-official-ad'),PAIR[methodKey]);
   beforeQuizGuide.hidden=true;
   res.classList.add('show');
   const age=res.querySelector('#consult-age'), next=res.querySelector('#consult-next');
@@ -477,4 +484,3 @@ renderQuestion({scroll:false});
 
 </body>
 </html>
-
